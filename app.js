@@ -1,0 +1,263 @@
+const express = require("express");
+const exphbs = require("express-handlebars");
+const mongoose = require("mongoose");
+const Formulario = require("./models/Formulario");
+const multer = require("multer");
+const fs = require("fs");
+const path = require("path");
+
+const app = express();
+
+// Configuración de Handlebars
+app.engine("handlebars", exphbs.engine({
+    partialsDir: "views/partials/",
+    defaultLayout: false,
+    runtimeOptions: {
+	allowProtoPropertiesByDefault: true,
+    	allowProtoMethodsByDefault: true	
+    }
+}));
+
+const handlebars = require("handlebars");
+
+handlebars.registerHelper("equals", function (a, b, options) {
+    return a === b ? options.fn(this) : options.inverse(this);
+});
+
+
+app.set("view engine", "handlebars");
+app.set("views", "./views");
+
+// Configurar almacenamiento de imágenes en carpetas por número de historia
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        const numeroHistoria = req.body.numero_historia || "desconocido";
+        const folderPath = `uploads/${numeroHistoria}/`;
+
+        // Crear la carpeta si no existe
+        if (!fs.existsSync(folderPath)) {
+            fs.mkdirSync(folderPath, { recursive: true });
+        }
+
+        cb(null, folderPath);
+    },
+    filename: function (req, file, cb) {
+        cb(null, Date.now() + path.extname(file.originalname)); // Nombre único basado en la fecha
+    }
+});
+
+
+
+const upload = multer({ storage: storage });
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.static("public"));
+
+
+
+// Conectar con MongoDB antes de iniciar el servidor
+mongoose.connect("mongodb://127.0.0.1:27017/ecocardio_vexus")
+    .then(() => console.log("Conectado a MongoDB"))
+    .catch(err => console.error("Error de conexión a MongoDB:", err));
+
+// Ruta principal
+app.get("/", (req, res) => {
+    res.render("formulario");
+});
+
+// Ruta para guardar el formulario en MongoDB con imágenes
+app.post("/submit", upload.fields([
+    { name: "ecocardiografia_imagenes", maxCount: 10 },
+    { name: "vexus_imagenes", maxCount: 10 },
+    { name: "ecografia_pulmonar_imagenes", maxCount: 10 }
+]), async (req, res) => {
+
+	console.log("req.body:", req.body);
+        console.log("req.files:", req.files);
+
+    try {
+        // Validación de datos obligatorios
+        if (!req.body.numero_historia || !req.body.usuario) {
+            return res.status(400).send("Error: Número de historia y usuario son obligatorios.");
+        }
+
+        const numeroHistoria = req.body.numero_historia;
+        const usuario = req.body.usuario;
+
+        // Limpiar datos antes de guardarlos
+        const datosFormulario = {};
+        for (const campo in req.body) {
+            if (Array.isArray(req.body[campo])) {
+                datosFormulario[campo] = req.body[campo].filter(valor => valor !== ""); // Elimina valores vacíos en arrays
+            } else {
+                datosFormulario[campo] = req.body[campo] === "" ? null : req.body[campo]; // Convierte "" a null
+            }
+        }
+
+	// **Corrección para `intervenido`, que llega como array**
+	if (Array.isArray(req.body.intervenido)) {
+    		datosFormulario.intervenido = req.body.intervenido.includes("intervenido_si");
+	} else {
+    		datosFormulario.intervenido = req.body.intervenido === "true";
+	}
+
+        // **Correcciones para los campos booleanos**
+        const camposBooleanos = [
+            "hernia_hiato", "rge", "enfermedad_ulcerosa", "litiasis_biliar", "tratamiento_NI", "sintomatologia_ansiosa_depresiva", 
+	     "trastornos_depresivos", "trastornos_bipolares", "esquizofrenias",  "trastornos_fobicos", "trastornos_obsesivos", "sindrome_sjogren",
+	     "tratamiento_endoscopico_hd", "tratamiento_endoscopico_varices",
+    	     "hipotiroidismo", "hiperparatiroidismo", "hipoparatiroidismo", "diabetes_insipida",
+             "ssiadh", "feocromocitoma", "tumor_carcinoide", "purpura_trombopenica_idiopatica",
+             "purpura_trombopenica_trombotica", "enfermedad_von_willebrand", "otras_trombocitopatias",
+             "hemofilia_a", "neutropenia", "tratamiento_EPOC", "asma", "cor_pulmonale",
+             "parkinson", "miastenia_gravis", "esclerosis_multiple", "ela",
+             "otras_miopatias", "hidrocefalia", "neoplasia", "hemorragia_intracraneal",
+             "mielomeningocele", "paralisis_cerebral", "trasplante_renal", "artritis_reumatoide",
+             "lupus_eritematoso", "espondilitis_anquilosante", "polimiositis_dermatomio",
+             "granulomatosis_wegener", "enfermedad_behcet", "tromboangeitis_abliterante",
+             "osteoartrosis"
+        ];
+        camposBooleanos.forEach(campo => {
+            datosFormulario[campo] = req.body[campo] === "on"; // Si viene de un checkbox
+        });
+
+ 	camposBooleanos.forEach(campo => {
+            if (req.body[campo] === "true") {
+                datosFormulario[campo] = true;
+            } else if (req.body[campo] === "false") {
+                datosFormulario[campo] = false;
+            } else {
+                datosFormulario[campo] = false; // Valor por defecto si es inesperado
+            }
+        });
+
+        // **Corrección para `control_HTA`**
+        const valoresValidosHTA = ["buen_control", "mal_control"];
+        if (!valoresValidosHTA.includes(req.body.control_HTA)) {
+            datosFormulario.control_HTA = ""; // Valor por defecto si el recibido no es válido
+        } else {
+            datosFormulario.control_HTA = req.body.control_HTA;
+        }
+
+	// **Corrección para `otras_neumopatias`, que llega como array**
+	if (Array.isArray(req.body.otras_neumopatias)) {
+    		datosFormulario.otras_neumopatias = req.body.otras_neumopatias.join(", "); // Convierte array a una cadena separada por comas
+	} else {
+    		datosFormulario.otras_neumopatias = req.body.otras_neumopatias || "";
+	}
+
+	// **Si ventilación es espontánea, eliminar parámetros de ventilación mecánica**
+        if (req.body.ventilacion !== "mecanica") {
+            delete datosFormulario.volumen_tidal;
+            delete datosFormulario.frecuencia_respiratoria;
+            delete datosFormulario.presion_pico;
+            delete datosFormulario.peep;
+            delete datosFormulario.etco2;
+        }
+
+// Si ventilacion es mecanica
+
+if (req.body.ventilacion === "mecanica") {
+    datosFormulario.volumen_tidal = req.body.volumen_tidal;
+    datosFormulario.frecuencia_respiratoria = req.body.Frecuencia_Respiratoria;
+    datosFormulario.presion_pico = req.body.presion_pico;
+    datosFormulario.peep = req.body.peep;
+    datosFormulario.etco2 = req.body.etco2;
+}
+
+
+        // Obtener rutas de imágenes
+        const imagenesGuardadas = {};
+        const tiposImagenes = ["ecocardiografia_imagenes", "vexus_imagenes", "ecografia_pulmonar_imagenes"];
+        tiposImagenes.forEach(tipo => {
+            imagenesGuardadas[tipo] = req.files[tipo] ? req.files[tipo].map(file => file.path) : [];
+        });
+
+        // Guardar el formulario en MongoDB con todos los datos e imágenes
+        const nuevoFormulario = new Formulario({
+            usuario: usuario,
+            numero_historia: numeroHistoria,
+            ...datosFormulario,
+            ...imagenesGuardadas
+        });
+
+        await nuevoFormulario.save();
+        res.redirect("/formularios");  // Redirige a la lista de formularios despues de guardar
+    } catch (error) {
+        console.error("Error al guardar:", error);
+        res.status(500).send("Hubo un problema al guardar los datos.");
+    }
+});
+
+// Hacer accesibles las imágenes desde la web
+app.use("/uploads", express.static("uploads"));
+
+// Ruta para listar todos los formularios
+app.get("/formularios", async (req, res) => {
+    try {
+        const formularios = await Formulario.find({}, "usuario numero_historia"); // Selecciona solo los campos relevantes
+        res.render("formularios", { formularios });
+    } catch (error) {
+        console.error("Error al obtener formularios:", error);
+        res.status(500).send("Error al cargar los formularios.");
+    }
+});
+
+// Ruta para ver un documento específico
+app.get("/formulario/:id", async (req, res) => {
+    try {
+        const formulario = await Formulario.findById(req.params.id);
+        if (!formulario) {
+            return res.status(404).send("Formulario no encontrado.");
+        }
+        res.render("formulario_detalle", { formulario });
+    } catch (error) {
+        console.error("Error al obtener el formulario:", error);
+        res.status(500).send("Error al cargar el formulario.");
+    }
+});
+
+// Ruta de eliminar formulario
+
+app.post("/eliminar/:id", async (req, res) => {
+    try {
+        await Formulario.findByIdAndDelete(req.params.id);
+        res.redirect("/formularios"); // Redirige a la lista después de eliminar
+    } catch (error) {
+        console.error("Error al eliminar el formulario:", error);
+        res.status(500).send("Error al eliminar el formulario.");
+    }
+});
+
+// Ruta para modificar un formulario
+
+app.get("/editar/:id", async (req, res) => {
+    try {
+        const formulario = await Formulario.findById(req.params.id);
+        if (!formulario) {
+            return res.status(404).send("Formulario no encontrado.");
+        }
+        res.render("formulario", { formulario }); // Renderiza la vista original con datos precargados
+    } catch (error) {
+        console.error("Error al cargar formulario para edición:", error);
+        res.status(500).send("Error al cargar el formulario.");
+    }
+});
+
+// Ruta que guarda los cambios de formulario modificados
+
+app.post("/actualizar/:id", async (req, res) => {
+    try {
+        await Formulario.findByIdAndUpdate(req.params.id, req.body);
+        res.redirect("/formulario/" + req.params.id);
+    } catch (error) {
+        console.error("Error al actualizar el formulario:", error);
+        res.status(500).send("Error al actualizar el formulario.");
+    }
+});
+
+
+app.listen(8000, () => {
+    console.log("Servidor escuchando en http://localhost:8000");
+});

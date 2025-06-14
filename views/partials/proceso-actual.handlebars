@@ -1,0 +1,69 @@
+<!-- Proceso actual -->
+    <fieldset class="border border-2 border-primary rounded p-5 mb-5">
+        
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcesoActual" aria-expanded="false" aria-controls="c
+ollapseExample">                                                                                                                                                                  
+    PROCESO ACTUAL                                                                                                                                                         
+  </button></h2> 
+
+        <div class="collapse" id="collapseProcesoActual"> 
+
+        <div class="mb-2">
+            <label for="intervencion_quirurgica" class="form-label fw-semibold">Intervención Quirúrgica:</label>
+            <input type="text" id="intervencion_quirurgica" name="intervencion_quirurgica" class="form-control">
+        </div>
+
+        <div class="mb-2">
+            <label for="tipo_intervencion" class="form-label fw-semibold">Tipo de Intervención:</label>
+            <select id="tipo_intervencion" name="tipo_intervencion" class="form-select">
+                <option value="">Selecciona</option>
+                <option value="programada">Programada</option>
+                <option value="urgente">Urgente</option>
+            </select>
+        </div>
+
+        <div class="mb-2">
+            <label for="ventilacion" class="form-label fw-semibold">Ventilación:</label>
+            <select id="ventilacion" name="ventilacion" class="form-select">
+                <option value="espontanea">Espontánea</option>
+                <option value="mecanica">Mecánica</option>
+            </select>
+        </div>
+
+        <!-- Parámetros si la ventilación es mecánica -->
+       
+            <p class="fw-semibold mt-3">Parámetros de Ventilación Mecánica:</p>
+            <div class=" mb-2">
+                    <label for="volumen_tidal" class="form-label">Volumen Tidal (ml):</label>
+                    <input type="number" id="volumen_tidal" name="volumen_tidal" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label for="Frecuencia_Respiratoria" class="form-label">Frecuencia Respiratoria:</label>
+                    <input type="number" id="Frecuencia_Respiratoria" name="Frecuencia_Respiratoria" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label for="presion_pico" class="form-label">Presión Pico:</label>
+                    <input type="number" id="presion_pico" name="presion_pico" class="form-control">
+                </div>
+            
+            
+                <div class="mb-2">
+                    <label for="peep" class="form-label">PEEP:</label>
+                    <input type="number" id="peep" name="peep" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label for="etco2" class="form-label">EtCO2:</label>
+                    <input type="number" id="etco2" name="etco2" class="form-control">
+                </div>
+            
+ 	  
+
+        <!-- Vasoactivos -->
+        <div class="mb-2">
+            <label for="noradrenalina" class="form-label fw-semibold">Noradrenalina:</label>
+            <input type="number" step="any" id="noradrenalina" name="noradrenalina" class="form-control">
+            <small class="text-muted">Unidades: mcg/kg/min o ml/h</small>
+        </div>
+	</div>
+
+    </fieldset>

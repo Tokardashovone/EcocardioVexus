@@ -1,0 +1,108 @@
+  <!-- Arritmias -->
+
+	    <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseArritmias" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Arritmias
+  </a></p>
+
+	    <div class="collapse" id="collapseArritmias">
+
+	    <label for="tiempo_IAM" class="form-label text-decoration-underline fst-italic">FA:</label><br>
+	    
+            <div class="row py-3">
+            	<div class="col-3">
+		     <label class="form-label fst-italic">Crónica:&nbsp;&nbsp;</label>
+                     <input type="radio" id="cronica_ACO" name="cronica" value="Con ACO" class="form-check-input">
+            	     <label for="cronica_ACO" class="form-label">Con ACO</label><span>&nbsp;&nbsp;</span>
+            	     <input type="radio" id="cronica_noACO" name="cronica" value="Sin ACO" class="form-check-input">
+            	     <label for="cronica_noACO" class="form-label">Sin ACO</label>
+		</div>
+	        <div class="col-9">
+		<div class="row">
+                <div class="col-2">
+                        <label class="fw-italic" for="tratamiento_FA">Tratamiento:</label>
+                </div>
+                <div class="col-8">
+                        <input type="text" id="tratamiento_FA" name="tratamiento_FA" class="form-control">
+                </div>
+                </div>
+		</div>
+            </div><br><br>
+
+             <div class="row py-3">
+                <div class="col-3">
+                     <label class="form-label fst-italic">Paroxística:&nbsp;&nbsp;</label>
+                     <input type="radio" id="paroxistica_ACO" name="paroxistica" value="Con ACO" class="form-check-input">
+                     <label for="paroxistica_ACO" class="form-label">Con ACO</label><span>&nbsp;&nbsp;</span>
+                     <input type="radio" id="paroxistica_noACO" name="paroxistica" value="Sin ACO" class="form-check-input">
+                     <label for="paroxistica_noACO" class="form-label">Sin ACO</label>
+                </div>
+                <div class="col-9">
+                <div class="row">
+                <div class="col-2">
+                        <label class="fw-italic" for="tratamiento_FA">Tratamiento:</label>
+                </div>
+                <div class="col-8">
+                        <input type="text" id="tratamiento_FA" name="tratamiento_FA" class="form-control">
+                </div>
+		</div>
+		</div>
+            </div>
+
+	    <br><br>             
+
+	    <label class="form-label text-decoration-underline fst-italic">Enfermedad del seno:</label><span>&nbsp;&nbsp;</span>
+	    <input type="radio" id="enfermedad_del_seno_si" name="enfermedad_del_seno" value="Si" class="form-check-input">
+            <label for="enfermedad_del_seno_si" class="form-label">Si</label><span>&nbsp;&nbsp;</span>
+            <input type="radio" id="enfermedad_del_seno_no" name="enfermedad_del_seno" value="No" class="form-check-input">
+            <label for="enfermedad_del_seno_no" class="form-label">NO</label>
+	    <br><br>
+
+	    <label class="form-label text-decoration-underline fst-italic">Bloqueo AV:</label><span>&nbsp;&nbsp;</span>
+            <input type="radio" id="primer_grado" name="bloqueo_AV" value="primer grado" class="form-check-input">
+            <label for="primer_grado" class="form-label">primer grado</label><span>&nbsp;&nbsp;</span>
+            <input type="radio" id="segundo_grado" name="bloqueo_AV" value="segundo grado" class="form-check-input">
+            <label for="segundo_grado" class="form-label">segundo grado</label><span>&nbsp;&nbsp;</span>	
+	    <input type="radio" id="tercer_grado" name="bloqueo_AV" value="tercer grado" class="form-check-input">
+            <label for="primer_grado" class="form-label">tercer grado</label><br><br>
+
+	    <label class="form-label text-decoration-underline fst-italic">Marcapasos:</label><br>
+	    <div class="row py-3">
+                <div class="col-1 ">
+                        <label class="fw-italic" for="fecha_marcapasos">Fecha:</label>
+                </div>
+                <div class="col-3">
+                        <input type="date" id="fecha_marcapasos" name="fecha_marcapasos" class="form-control" >
+                </div>
+
+            </div>
+	    <div class="row py-3">
+                <div class="col-2 ">
+                        <label class="fw-italic" for="fecha_ultima_marcapasos">Fecha última revisión:</label>
+                </div>
+                <div class="col-3">
+                        <input type="date" id="fecha_ultima_marcapasos" name="fecha_ultima_marcapasos" class="form-control" >
+                </div>
+
+            </div>
+
+	     <label class="form-label text-decoration-underline fst-italic">DAI:</label><br>
+	    <div class="row py-3">
+                <div class="col-1 ">
+                        <label class="fw-italic" for="fecha_DAI">Fecha:</label>
+                </div>
+                <div class="col-3">
+                        <input type="date" id="fecha_DAI" name="fecha_DAI" class="form-control" >
+                </div>
+
+            </div>
+	   
+	    <div class="row py-3">
+                <div class="col-2 ">
+                        <label class="fw-italic" for="DAI">Fecha última revisión:</label>
+                </div>
+                <div class="col-3">
+                        <input type="date" id="fecha_ultima_DAI" name="fecha_ultima_DAI" class="form-control" >
+                </div>
+
+            </div>
+	    </div>

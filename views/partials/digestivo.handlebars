@@ -1,0 +1,122 @@
+	    <!-- Digestivo -->
+	    <p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseDigestivo" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Digestivo
+  </a></p>
+
+	    <div class="collapse" id="collapseDigestivo">
+
+	    <input type="checkbox" id="hernia_hiato" name="hernia_hiato" value="hernia_hiato" class="form-check-input">
+	    <label for="hernia_hiato" class="form-label fw-semibold fst-italic">Hernia de hiato</label><br>
+
+	    <input type="checkbox" id="rge" name="rge" value="rge" class="form-check-input">
+	    <label for="rge" class="form-label fw-semibold fst-italic">Reflujo Gastroesofágico (RGE)</label><br>
+
+	    <input type="checkbox" id="enfermedad_ulcerosa" name="enfermedad_ulcerosa" value="enfermedad_ulcerosa" class="form-check-input">
+	    <label for="enfermedad_ulcerosa" class="form-label fw-semibold fst-italic">Enfermedad ulcerosa</label><br>
+
+	    <p class="fw-semibold fst-italic">Hemorragia digestiva</p>
+
+	    <div class="row">
+    	       <div class="col-3">
+        	   <label class="form-label text-decoration-underline fst-italic">Tipo:</label>
+    	       </div>
+    	       <div class="col-9">
+        	   <select id="tipo_hemorragia" name="tipo_hemorragia" class="form-select">
+		       <option value="">Selecciona</option>	
+            	       <option value="alta">Alta</option>
+            	       <option value="baja">Baja</option>
+        	   </select>
+    	       </div>
+	     </div>
+
+	    <input type="checkbox" id="tratamiento_endoscopico_hd" name="tratamiento_endoscopico_hd" value="tratamiento_endoscopico_hd" class="form-check-input">
+	    <label for="tratamiento_endoscopico_hd" class="form-label">Tratamiento endoscópico</label><br><br>
+
+<p class="fw-semibold fst-italic">Hepatopatía crónica</p>
+<div class="row">
+    <div class="col-3">
+        <label for="causa_hepatopatia" class="form-label">Causa:</label>
+    </div>
+    <div class="col-9">
+        <select id="causa_hepatopatia" name="causa_hepatopatia" class="form-select">
+	    <option value="">Selecciona</option>
+            <option value="autoinmune">Autoinmune</option>
+            <option value="etilica">Etílica</option>
+            <option value="virica">Vírica</option>
+            <option value="otras">Otras</option>
+        </select>
+    </div>
+</div>
+<div class="row mt-2">
+    <div class="col-3">
+        <label for="gravedad_hepatopatia" class="form-label fst-italic">Gravedad:</label>
+    </div>
+    <div class="col-9">
+        <select id="gravedad_hepatopatia" name="gravedad_hepatopatia" class="form-select">
+	    <option value="">Selecciona</option>
+            <option value="a">Child-Pugh A</option>
+            <option value="b">Child-Pugh B</option>
+            <option value="c">Child-Pugh C</option>
+        </select>
+    </div>
+</div>
+
+<div class="row mt-2">
+    <div class="col-3">
+        <label for="gravedad_meld" class="form-label fst-italic">Gravedad (MELD):</label>
+    </div>
+    <div class="col-9">
+        <select id="gravedad_meld" name="gravedad_meld" class="form-select">
+	    <option value="">Selecciona</option>
+            <option value="menos_9">MELD &lt; 9 (Baja gravedad)</option>
+            <option value="10_19">MELD 10 - 19 (Moderada gravedad)</option>
+            <option value="20_29">MELD 20 - 29 (Alta gravedad)</option>
+            <option value="mayor_30">MELD &gt; 30 (Muy alta gravedad)</option>
+        </select>
+    </div>
+</div>
+
+
+<p class="fw-semibold fst-italic">Varices esofágicas / HDA</p>
+<input type="checkbox" id="tratamiento_endoscopico_varices" name="tratamiento_endoscopico_varices" value="tratamiento_endoscopico_varices" class="form-check-input">
+<label for="tratamiento_endoscopico_varices" class="form-label">Tratamiento endoscópico</label><br><br>
+
+<input type="checkbox" id="litiasis_biliar" name="litiasis_biliar" value="litiasis_biliar" class="form-check-input">
+<label for="litiasis_biliar" class="form-label fw-semibold fst-italic">Litiasis biliar</label><br>
+
+<p class="fw-semibold fst-italic">Obstrucción biliar</p>
+<div class="mb-2">
+    <input type="radio" id="intrinseca" name="tipo_obstruccion_biliar" value="intrinseca" class="form-check-input">
+    <label for="intrinseca" class="form-label">Intrínseca</label><span>&nbsp;&nbsp;</span>
+    <input type="radio" id="extrinseca" name="tipo_obstruccion_biliar" value="extrinseca" class="form-check-input">
+    <label for="extrinseca" class="form-label">Extrínseca</label>
+</div>
+<div class="row">
+    <div class="col-3">
+        <label for="tratamiento_obstruccion" class="form-label">Tratamiento:</label>
+    </div>
+    <div class="col-9">
+        <select id="tratamiento_obstruccion" name="tratamiento_obstruccion" class="form-select">
+	    <option value="">Selecciona</option>
+            <option value="drenaje">Drenaje biliar</option>
+            <option value="endoscopico">Endoscópico</option>
+            <option value="quirurgico">Quirúrgico</option>
+        </select>
+    </div>
+</div><br>
+
+<p class="fw-semibold fst-italic">Pancreatitis</p>
+<input type="radio" id="pancreatitis_aguda" name="tipo_pancreatitis" value="aguda" class="form-check-input">
+<label for="pancreatitis_aguda" class="form-label">Aguda</label><span>&nbsp;&nbsp;</span>
+<input type="radio" id="pancreatitis_cronica" name="tipo_pancreatitis" value="cronica" class="form-check-input">
+<label for="pancreatitis_cronica" class="form-label">Crónica</label><br><br>
+
+<div class="row">
+    <div class="col-1">
+        <label for="otros_digestivo" class="form-label fw-semibold fst-italic">Otros:</label>
+    </div>
+    <div class="col-11">
+        <input type="text" id="otros_digestivo" name="otros_digestivo" class="form-control">
+    </div>
+</div>
+</div>

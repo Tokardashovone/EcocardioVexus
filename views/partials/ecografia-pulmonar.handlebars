@@ -1,0 +1,50 @@
+<!-- Ecografía Pulmonar -->
+<fieldset class="border border-2 border-primary rounded p-5 mb-5">
+
+<h3><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseExample">                                                 
+    ECOGRAFIA PULMONAR                                                                                             
+  </button></h3> 
+
+   <div class="collapse" id="collapseEcografiaPulmonar">
+
+    <!-- Líneas B -->
+    <p class="fw-semibold">Líneas B:</p>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="lineas_b_basal" name="lineas_b[]" value="campo_basal">
+        <label class="form-check-label" for="lineas_b_basal">Campo Basal</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="lineas_b_medio" name="lineas_b[]" value="campo_medio">
+        <label class="form-check-label" for="lineas_b_medio">Campo Medio</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="lineas_b_apical" name="lineas_b[]" value="campo_apical">
+        <label class="form-check-label" for="lineas_b_apical">Campo Apical</label>
+    </div>
+    <br>
+
+    <!-- Derrame Pleural -->
+    <label class="fw-bold">Derrame Pleural:</label>
+    <div class="row">
+        <div class="col-md-4">
+            <label for="distancia_base_diafragma" class="form-label fst-italic">Distancia Base-Diafragma (D):</label>
+            <input type="number" step="any"  id="distancia_base_diafragma" name="distancia_base_diafragma" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label for="distancia_pared_pulmon" class="form-label fst-italic">Distancia Pared-Pulmón (C):</label>
+            <input type="number" step="any" id="distancia_pared_pulmon" name="distancia_pared_pulmon" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label for="altura_derrame" class="form-label fst-italic">Altura del Derrame (H):</label>
+            <input type="number" step="any"  id="altura_derrame" name="altura_derrame" class="form-control">
+        </div>
+    </div>
+
+<div class="row mb-2">
+         <div class="col">
+                 <label for="ecografia_pulmonar_imagenes" class="form-label fw-semibold">Subir imágenes de Ecografia Pulmonar:</label>
+                 <input type="file" id="ecografia_pulmonar_imagenes" name="ecografia_pulmonar_imagenes" multiple class="form-control" accept="image/*">
+         </div>
+</div>
+</div>
+</fieldset>

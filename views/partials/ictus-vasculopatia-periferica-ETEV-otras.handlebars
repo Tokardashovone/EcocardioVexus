@@ -1,0 +1,147 @@
+	    <!-- Enfermedad Vascular Cerebral -->
+
+            <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseEnfermedadVascularCerebral" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Enfermedad Vascular Cerebral
+  </a></p>
+
+	    <div class="collapse" id="collapseEnfermedadVascularCerebral">
+
+	    <label class="form-label text-decoration-underline fst-italic">ACV:</label><span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
+	    <input type="radio" id="isquemico" name="tipo_ACV" value="isquemico" class="form-check-input">
+            <label for="isquemico" class="form-label">Isquémico</label><span>&nbsp;&nbsp;</span>
+            <input type="radio" id="hemorragico" name="tipo_ACV" value="hemorragico" class="form-check-input">
+            <label for="hemorragico" class="form-label">Hemorrágico</label>
+
+	    <div class="row py-2">
+		<div class="col-2">
+			<label class="form-label" for="fecha_ACV">Fecha:</label>
+                </div>
+		<div class="col-6">
+			<input type="date" id="fecha_ACV" name="fecha_ACV" class="form-control" >                       
+                </div>
+	    </div>
+	    
+	    <label class="form-label fst-italic">Secuelas:</label><br>
+            <input type="checkbox" id="afasia" name="secuelas" value="afasia" class="form-check-input">
+            <label for="afasia" class="form-label">Afasia</label><br>
+            <input type="checkbox" id="disartria" name="secuelas" value="disartria" class="form-check-input">
+            <label for="disartria" class="form-label">Disartria</label><br>
+            <input type="checkbox" id="deficit_cognitivo" name="secuelas" value="deficit_cognitivo" class="form-check-input">
+            <label for="deficit_cognitivo" class="form-label">Déficit Cognitivo</label><br>
+            <input type="checkbox" id="hemiparesia" name="secuelas" value="hemiparesia" class="form-check-input">
+            <label for="hemiparesia" class="form-label">Hemiparesia</label><br>
+	    <input type="checkbox" id="paralisis_facial" name="secuelas" value="paralisis_facial" class="form-check-input">
+            <label for="paralisis_facial" class="form-label">Parálisis Facial</label><br>
+	     <div class="row py-2">
+		<div class="col-1">
+			<label class="form-label" for="otros_secuelas_ACV">Otros:</label>
+￼                </div>
+		<div class="col-6">
+			<input type="text" id="otros_secuelas_ACV" name="otros_secuelas_ACV" class="form-control">                       
+                </div>
+	    </div>
+	    <div class="row py-2">
+	        <div class="col-3">
+	    	     <label class="form-label fst-italic">Endarterectomía carotídea:</label>
+	        </div>
+	        <div class="col-9">
+		     <div class="row py-2">
+			<div class="col-2">
+				<label class="form-label" for="fecha_endarterectomia">Fecha:</label>
+                	</div>
+			<div class="col-6">
+				<input type="date" id="fecha_endarterectomia" name="fecha_endarterectomia" class="form-control" >                       
+                	</div>
+	    	     </div>
+		
+	        </div>
+	     </div>
+
+	      <div class="row py-1">
+	        <div class="col-1">
+	    	     <label class="form-label text-decoration-underline  fst-italic">AIT:</label>
+	        </div>
+	        <div class="col-11">
+		     <div class="row py-2">
+			<div class="col-2">
+				<label class="form-label" for="fecha_AIT">Fecha:</label>
+                	</div>
+			<div class="col-6">
+				<input type="date" id="fecha_AIT" name="fecha_AIT" class="form-control" >                       
+                	</div>
+	    	     </div>		
+	         </div>
+	       </div>
+	      </div>
+
+	    <!-- Vasculopatía periférica -->
+
+            <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseVasculopatiaPeriferica" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Vasculopatía periférica
+  </a></p>
+	    
+	    <div class="collapse" id="collapseVasculopatiaPeriferica">
+
+	    <input type="checkbox" id="claudicacion_intermitente" name="vasculopatia_periferica" value="claudicacion_intermitente" class="form-check-input">
+            <label for="claudicacion_intermitente" class="form-label fst-italic">Claudicación Intermitente</label><br>
+	    <div class="row py-1">
+	        <div class="col-2">
+	    	     <label class="form-label fst-italic">Angioplastia:</label>
+	        </div>
+	        <div class="col-10">
+		     <div class="row py-2">
+			<div class="col-2">
+				<label class="form-label" for="fecha_angioplastia_VP">Fecha:</label>
+                	</div>
+			<div class="col-6">
+				<input type="date" id="fecha_angioplastia_VP" name="fecha_angioplastia_VP" class="form-control" >                       
+                	</div>
+	    	     </div>		
+	        </div>
+	    </div>
+	    <label class="form-label fst-italic">Revascularización quirúrgica:</label><br>
+            <input type="checkbox" id="ao_bifemoral" name="revascularizacion_quirurgica" value="ao_bifemoral" class="form-check-input">
+            <label for="ao_bifemoral" class="form-label">Aorto-bifenoral</label><br>
+            <input type="checkbox" id="axilo_femoral" name="revascularizacion_quirurgica" value="axilo-femoral" class="form-check-input">
+            <label for="axilo_femoral" class="form-label">Axilo-femoral</label><br>
+            <input type="checkbox" id="femoro_femoral" name="revascularizacion_quirurgica" value="femoro_femoral" class="form-check-input">
+            <label for="femoro_femoral" class="form-label">Fémoro-femoral</label><br>
+            <input type="checkbox" id="femoro-poplitea" name="revascularizacion_quirurgica" value="femoro_poplitea" class="form-check-input">
+            <label for="femoro_poplitea" class="form-label">Fémoro-poplítea</label><br>
+            <div class="row py-2">
+                <div class="col-1">
+                        <label class="form-label" for="otros_revascularizacion_quirurgica">Otros:</label>
+￼                </div>
+                <div class="col-6">
+                        <input type="text" id="otros_revascularizacion_quirurgica" name="otros_revascularizacion_quirurgica" class="form-control">             
+                </div>
+            </div>
+	    </div>
+
+	    <!-- Enfermedad Tromboembólica Venosa -->
+
+            <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseEnfermedadTromboembolicaVenosa" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Enfermedad Tromboembólica Venosa
+  </a></p>
+
+	    <div class="collapse" id="collapseEnfermedadTromboembolicaVenosa">
+
+	    <input type="checkbox" id="TVP" name="ETEV" value="TVP" class="form-check-input">
+            <label for="TVP" class="form-label">Trombosis venosa profunda</label><br>
+            <input type="checkbox" id="TEP" name="ETEV" value="TEP" class="form-check-input">
+            <label for="TEP" class="form-label">Tromboembolismo pulmonar</label><br><br>
+
+	    </div>
+
+	    <!-- Otras enfermedades cardiovasculares -->
+
+            <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseOtrasEnfermedadesCardiovasculares" role="button" aria-expanded="false" aria-controls="collapseExample">
+    Otras enfermedades cardiovasculares
+  </a></p>
+	    
+	    <div class="collapse" id="collapseOtrasEnfermedadesCardiovasculares">
+	    <div class="form-floating">
+  		<textarea class="form-control" placeholder="Otras enfermedades cardiovasculares" id="otras_EC" style="height: 100px"></textarea>
+	    </div>
+	    </div>
+	   </div>

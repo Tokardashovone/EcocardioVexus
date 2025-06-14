@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalles del Formulario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mt-4">Detalles del Formulario</h1>
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDatosAdministrativos" aria-expanded="false" aria-controls="collapseExample">
+        DATOS ADMINISTRATIVOS
+        </button></h2>
+        <div class="collapse" id="collapseDatosAdministrativos">
+
+        {{#if formulario.usuario}} <p><strong>Usuario:</strong> {{formulario.usuario}}</p> {{/if}}
+        {{#if formulario.numero_historia}} <p><strong>Número de Historia:</strong> {{formulario.numero_historia}}</p> {{/if}}
+        {{#if formulario.fecha}} <p><strong>Fecha:</strong> {{formulario.fecha}}</p> {{/if}}
+        {{#if formulario.hora}} <p><strong>Hora:</strong> {{formulario.hora}}</p> {{/if}}
+
+	</div>
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAntecedentes" aria-expanded="false" aria-controls="collapseExample">
+        ANTECEDENTES
+        </button></h2>
+        <div class="collapse" id="collapseAntecedentes">
+        
+	 <h3 class="mt-4">Alergias</h3>
+    {{#if formulario.alergias}} 
+        <p><strong>Alergias:</strong> {{formulario.alergias}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Tabaquismo</h3>
+    {{#if formulario.tabaquismo}} 
+        <p><strong>Fumador:</strong> {{formulario.tabaquismo}}</p> 
+    {{/if}}
+    {{#if formulario.cantidad_cigarrillos}} 
+        <p><strong>Cigarrillos por día:</strong> {{formulario.cantidad_cigarrillos}}</p> 
+    {{/if}}
+    {{#if formulario.tiempo_fumador}} 
+        <p><strong>Tiempo fumador:</strong> {{formulario.tiempo_fumador}}</p> 
+    {{/if}}
+    {{#if formulario.cantidad_ex_cigarrillos}} 
+        <p><strong>Cantidad de cigarrillos como ex-fumador:</strong> {{formulario.cantidad_ex_cigarrillos}}</p> 
+    {{/if}}
+    {{#if formulario.tiempo_ex_fumador}} 
+        <p><strong>Tiempo sin fumar:</strong> {{formulario.tiempo_ex_fumador}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Alcohol</h3>
+    {{#if formulario.alcohol}} 
+        <p><strong>Bebedor:</strong> {{formulario.alcohol}}</p> 
+    {{/if}}
+    {{#if formulario.bebedor}} 
+        <p><strong>Consumo de alcohol:</strong> {{formulario.bebedor}}</p> 
+    {{/if}}
+    {{#if formulario.ex_bebedor}} 
+        <p><strong>Ex-bebedor:</strong> {{formulario.ex_bebedor}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Otros Hábitos</h3>
+    {{#if formulario.otros}} 
+        <p><strong>Uso de otras sustancias:</strong> {{formulario.otros}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_otros}} 
+        <p><strong>Tipo de sustancia:</strong> {{formulario.tipo_otros}}</p> 
+    {{/if}}
+        
+	</div>
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEnfermedadesAsociadas" aria-expanded="false" aria-controls="collapseExample">
+        ENFERMEDADES ASOCIADAS
+        </button></h2>
+        <div class="collapse" id="collapseEnfermedadesAsociadas">
+
+        <h3 class="mt-4">HTA</h3>
+        {{#if formulario.control_HTA}} <p><strong>Control de HTA:</strong> {{formulario.control_HTA}}</p> {{/if}}
+        {{#if formulario.tratamiento_HTA}} <p><strong>Tratamiento HTA:</strong> {{formulario.tratamiento_HTA}}</p> {{/if}}
+
+	 <h3 class="mt-4">Obesidad</h3>
+    {{#if formulario.obesidad}} 
+        <p><strong>Clasificación:</strong> {{formulario.obesidad}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Dislipemia</h3>
+    {{#if formulario.dislipemia}} 
+        <p><strong>Tipo:</strong> {{formulario.dislipemia}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Diabetes Mellitus</h3>
+    {{#if formulario.tipo_diabetes}} 
+        <p><strong>Tipo:</strong> {{formulario.tipo_diabetes}}</p> 
+    {{/if}}
+    {{#if formulario.tratamiento_diabetes}} 
+        <p><strong>Tratamiento:</strong> {{formulario.tratamiento_diabetes}}</p> 
+    {{/if}}
+
+	  <h3 class="mt-4">Aneurisma Aórtico</h3>
+    {{#if formulario.toracico}} 
+        <p><strong>Torácico:</strong> {{formulario.toracico}}</p> 
+    {{/if}}
+    {{#if formulario.abdominal}} 
+        <p><strong>Abdominal:</strong> {{formulario.abdominal}}</p> 
+    {{/if}}
+    {{#if formulario.intervenido}} 
+        <p><strong>Intervenido:</strong> {{formulario.intervenido}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Disección Aórtica</h3>
+    {{#if formulario.tipo_diseccion}} 
+        <p><strong>Tipo de Disección:</strong> {{formulario.tipo_diseccion}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_diseccion}} 
+        <p><strong>Fecha de Disección:</strong> {{formulario.fecha_diseccion}}</p> 
+    {{/if}}
+    {{#if formulario.intervenido_diseccion}} 
+        <p><strong>Intervenido:</strong> {{formulario.intervenido_diseccion}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_intervencion}} 
+        <p><strong>Fecha de Intervención:</strong> {{formulario.fecha_intervencion}}</p> 
+    {{/if}}
+
+ <h3 class="mt-4">Arritmias</h3>
+    {{#if formulario.cronica}} 
+        <p><strong>Arritmia Crónica:</strong> {{formulario.cronica}}</p> 
+    {{/if}}
+    {{#if formulario.tratamiento_FA.length}} 
+        <p><strong>Tratamiento FA:</strong> {{formulario.tratamiento_FA}}</p> 
+    {{/if}}
+    {{#if formulario.paroxistica}} 
+        <p><strong>Arritmia Paroxística:</strong> {{formulario.paroxistica}}</p> 
+    {{/if}}
+    {{#if formulario.enfermedad_del_seno}} 
+        <p><strong>Enfermedad del Seno:</strong> {{formulario.enfermedad_del_seno}}</p> 
+    {{/if}}
+    {{#if formulario.bloqueo_AV}} 
+        <p><strong>Bloqueo AV:</strong> {{formulario.bloqueo_AV}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_marcapasos}} 
+        <p><strong>Fecha Marcapasos:</strong> {{formulario.fecha_marcapasos}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_ultima_marcapasos}} 
+        <p><strong>Última Revisión Marcapasos:</strong> {{formulario.fecha_ultima_marcapasos}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_DAI}} 
+        <p><strong>Fecha DAI:</strong> {{formulario.fecha_DAI}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_ultima_DAI}} 
+        <p><strong>Última Revisión DAI:</strong> {{formulario.fecha_ultima_DAI}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Cardiopatía Isquémica</h3>
+    {{#if formulario.tiempo_IAM}} 
+        <p><strong>Tiempo desde IAM:</strong> {{formulario.tiempo_IAM}}</p> 
+    {{/if}}
+    {{#if formulario.localizacion_IAM.length}} 
+        <p><strong>Localización IAM:</strong> {{formulario.localizacion_IAM}}</p> 
+    {{/if}}
+    {{#if formulario.tiempo_SCASEST}} 
+        <p><strong>Tiempo desde SCASEST:</strong> {{formulario.tiempo_SCASEST}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_angina}} 
+        <p><strong>Tipo de Angina:</strong> {{formulario.tipo_angina}}</p> 
+    {{/if}}
+    {{#if formulario.vasos_afectados.length}} 
+        <p><strong>Vasos Afectados:</strong> {{formulario.vasos_afectados}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_ACTP}} 
+        <p><strong>Fecha ACTP:</strong> {{formulario.fecha_ACTP}}</p> 
+    {{/if}}
+    {{#if formulario.numero_vasos.length}} 
+        <p><strong>Número de Vasos Tratados:</strong> {{formulario.numero_vasos}}</p> 
+    {{/if}}
+    {{#if formulario.numero_stent}} 
+        <p><strong>Número de Stents:</strong> {{formulario.numero_stent}}</p> 
+    {{/if}}
+    {{#if formulario.vaso_ACTP.length}} 
+        <p><strong>Vasos tratados con ACTP:</strong> {{formulario.vaso_ACTP}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_bypass}} 
+        <p><strong>Fecha Bypass:</strong> {{formulario.fecha_bypass}}</p> 
+    {{/if}}
+    {{#if formulario.numero_vasos_bypass}} 
+        <p><strong>Número de Vasos Bypass:</strong> {{formulario.numero_vasos_bypass}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Digestivas</h3>
+    {{#if formulario.hernia_hiato}} 
+        <p><strong>Hernia de Hiato:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.rge}} 
+        <p><strong>Reflujo Gastroesofágico:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.enfermedad_ulcerosa}} 
+        <p><strong>Enfermedad Ulcerosa:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.tipo_hemorragia}} 
+        <p><strong>Tipo de Hemorragia:</strong> {{formulario.tipo_hemorragia}}</p> 
+    {{/if}}
+    {{#if formulario.tratamiento_endoscopico_hd}} 
+        <p><strong>Tratamiento Endoscópico HD:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.causa_hepatopatia}} 
+        <p><strong>Causa Hepatopatía:</strong> {{formulario.causa_hepatopatia}}</p> 
+    {{/if}}
+    {{#if formulario.gravedad_hepatopatia}} 
+        <p><strong>Gravedad Hepatopatía:</strong> {{formulario.gravedad_hepatopatia}}</p> 
+    {{/if}}
+    {{#if formulario.gravedad_meld}} 
+        <p><strong>Gravedad MELD:</strong> {{formulario.gravedad_meld}}</p> 
+    {{/if}}
+    {{#if formulario.tratamiento_endoscopico_varices}} 
+        <p><strong>Tratamiento Endoscópico Varices:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.litiasis_biliar}} 
+        <p><strong>Litiasis Biliar:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.tipo_obstruccion_biliar}} 
+        <p><strong>Tipo de Obstrucción Biliar:</strong> {{formulario.tipo_obstruccion_biliar}}</p> 
+    {{/if}}
+    {{#if formulario.tratamiento_obstruccion}} 
+        <p><strong>Tratamiento Obstrucción:</strong> {{formulario.tratamiento_obstruccion}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_pancreatitis}} 
+        <p><strong>Tipo de Pancreatitis:</strong> {{formulario.tipo_pancreatitis}}</p> 
+    {{/if}}
+    {{#if formulario.otros_digestivo}} 
+        <p><strong>Otros datos Digestivos:</strong> {{formulario.otros_digestivo}}</p> 
+    {{/if}}
+
+
+    <h3 class="mt-4">Endocrinológicas</h3>
+    {{#if formulario.tipo_hipertiroidismo}} 
+        <p><strong>Hipertiroidismo:</strong> {{formulario.tipo_hipertiroidismo}}</p> 
+    {{/if}}
+    {{#if formulario.otras_hipertiroidismo}} 
+        <p><strong>Otras causas de Hipertiroidismo:</strong> {{formulario.otras_hipertiroidismo}}</p> 
+    {{/if}}
+    {{#if formulario.intervenido}} 
+        <p><strong>Intervenido:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.hipotiroidismo}} 
+        <p><strong>Hipotiroidismo:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.hiperparatiroidismo}} 
+        <p><strong>Hiperparatiroidismo:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.hipoparatiroidismo}} 
+        <p><strong>Hipoparatiroidismo:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.diabetes_insipida}} 
+        <p><strong>Diabetes Insípida:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.ssiadh}} 
+        <p><strong>SSIADH:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.feocromocitoma}} 
+        <p><strong>Feocromocitoma:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.tumor_carcinoide}} 
+        <p><strong>Tumor Carcinoide:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.otros_endocrinologicas}} 
+        <p><strong>Otras enfermedades endocrinológicas:</strong> {{formulario.otros_endocrinologicas}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Hematológicas</h3>
+    {{#if formulario.purpura_trombopenica_idiopatica}} 
+        <p><strong>Púrpura Trombopénica Idiopática:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.purpura_trombopenica_trombotica}} 
+        <p><strong>Púrpura Trombopénica Trombótica:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.enfermedad_von_willebrand}} 
+        <p><strong>Enfermedad de Von Willebrand:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.otras_trombocitopatias}} 
+        <p><strong>Otras Trombocitopatías:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.hemofilia_a}} 
+        <p><strong>Hemofilia A:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.tipo_trastornos}} 
+        <p><strong>Tipo de Trastorno Hemostático:</strong> {{formulario.tipo_trastornos}}</p> 
+    {{/if}}
+    {{#if formulario.otros_trastornos}} 
+        <p><strong>Otros Trastornos Hemostáticos:</strong> {{formulario.otros_trastornos}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_anemia}} 
+        <p><strong>Tipo de Anemia:</strong> {{formulario.tipo_anemia}}</p> 
+    {{/if}}
+    {{#if formulario.otras_anemia}} 
+        <p><strong>Otras causas de Anemia:</strong> {{formulario.otras_anemia}}</p> 
+    {{/if}}
+    {{#if formulario.neutropenia}} 
+        <p><strong>Neutropenia:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.otros_hematologicas}} 
+        <p><strong>Otras enfermedades hematológicas:</strong> {{formulario.otros_hematologicas}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedad Vascular Cerebral</h3>
+    {{#if formulario.tipo_ACV}} 
+        <p><strong>Tipo de ACV:</strong> {{formulario.tipo_ACV}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_ACV}} 
+        <p><strong>Fecha ACV:</strong> {{formulario.fecha_ACV}}</p> 
+    {{/if}}
+    {{#if formulario.secuelas.length}} 
+        <p><strong>Secuelas:</strong> {{formulario.secuelas}}</p> 
+    {{/if}}
+    {{#if formulario.otros_secuelas_ACV}} 
+        <p><strong>Otras Secuelas:</strong> {{formulario.otros_secuelas_ACV}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Infecciosas</h3>
+    {{#if formulario.cd4_cifra}} 
+        <p><strong>CD4:</strong> {{formulario.cd4_cifra}}</p> 
+    {{/if}}
+    {{#if formulario.clasificacion_vih}} 
+        <p><strong>Clasificación VIH:</strong> {{formulario.clasificacion_vih}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_hepatitis}} 
+        <p><strong>Tipo de Hepatitis:</strong> {{formulario.tipo_hepatitis}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_tbc}} 
+        <p><strong>Fecha TBC:</strong> {{formulario.fecha_tbc}}</p> 
+    {{/if}}
+    {{#if formulario.secuelas_tbc}} 
+        <p><strong>Secuelas de TBC:</strong> {{formulario.secuelas_tbc}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_meningitis}} 
+        <p><strong>Tipo de Meningitis:</strong> {{formulario.tipo_meningitis}}</p> 
+    {{/if}}
+    {{#if formulario.secuelas_meningitis}} 
+        <p><strong>Secuelas de Meningitis:</strong> {{formulario.secuelas_meningitis}}</p> 
+    {{/if}}
+    {{#if formulario.otros_infeccioso}} 
+        <p><strong>Otras enfermedades infecciosas:</strong> {{formulario.otros_infeccioso}}</p> 
+    {{/if}}
+
+<h3 class="mt-4">Miocardiopatía</h3>
+    {{#if formulario.dilatada}} 
+        <p><strong>Dilatada:</strong> {{formulario.dilatada}}</p> 
+    {{/if}}
+    {{#if formulario.dilatada_input}} 
+        <p><strong>Otros:</strong> {{formulario.dilatada_input}}</p> 
+    {{/if}}
+    {{#if formulario.hipertrofica_obstructiva}} 
+        <p><strong>Hipertrofia Obstructiva:</strong> {{formulario.hipertrofica_obstructiva}}</p> 
+    {{/if}}
+    {{#if formulario.restrictiva}} 
+        <p><strong>Restrictiva:</strong> {{formulario.restrictiva}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Endocarditis</h3>
+    {{#if formulario.afectacion_valvular.length}} 
+        <p><strong>Afectación Valvular:</strong> {{formulario.afectacion_valvular}}</p> 
+    {{/if}}
+    {{#if formulario.sustitucion_valvular}} 
+        <p><strong>Tipo de Válvula:</strong> {{formulario.sustitucion_valvular}}</p> 
+    {{/if}}
+    {{#if formulario.fecha_valvula}} 
+        <p><strong>Fecha de Sustitución:</strong> {{formulario.fecha_valvula}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Miocarditis</h3>
+    {{#if formulario.fecha_miocarditis}} 
+        <p><strong>Fecha de Miocarditis:</strong> {{formulario.fecha_miocarditis}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedad del Pericardio</h3>
+    {{#if formulario.enfermedad_pericardio}} 
+        <p><strong>Tipo:</strong> {{formulario.enfermedad_pericardio}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Insuficiencia Cardiaca</h3>
+    {{#if formulario.clase_funcional}} 
+        <p><strong>Clase Funcional:</strong> {{formulario.clase_funcional}}</p> 
+    {{/if}}
+    {{#if formulario.sintomas_IC.length}} 
+        <p><strong>Síntomas:</strong> {{formulario.sintomas_IC}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Hipertensión Pulmonar</h3>
+    {{#if formulario.tipo_HTP}} 
+        <p><strong>Tipo:</strong> {{formulario.tipo_HTP}}</p> 
+    {{/if}}
+    {{#if formulario.grado_HTP}} 
+        <p><strong>Grado:</strong> {{formulario.grado_HTP}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Neumológicas</h3>
+    {{#if formulario.tipo_EPOC}} 
+        <p><strong>Tipo EPOC:</strong> {{formulario.tipo_EPOC}}</p> 
+    {{/if}}
+    {{#if formulario.escala_disnea}} 
+        <p><strong>Escala de Disnea:</strong> {{formulario.escala_disnea}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Neurológicas</h3>
+    {{#if formulario.tipo_cefalea}} 
+        <p><strong>Tipo de Cefalea:</strong> {{formulario.tipo_cefalea}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_epilepsia}} 
+        <p><strong>Tipo de Epilepsia:</strong> {{formulario.tipo_epilepsia}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Oncológicas</h3>
+    {{#if formulario.tipo_oncologia}} 
+        <p><strong>Tipo de Cáncer:</strong> {{formulario.tipo_oncologia}}</p> 
+    {{/if}}
+    {{#if formulario.tratamientos_coadyuvantes}} 
+        <p><strong>Tratamientos Coadyuvantes:</strong> {{formulario.tratamientos_coadyuvantes}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Psiquiátricas</h3>
+    {{#if formulario.tipo_alimenticios}} 
+        <p><strong>Trastornos Alimenticios:</strong> {{formulario.tipo_alimenticios}}</p> 
+    {{/if}}
+    {{#if formulario.tipo_demencias}} 
+        <p><strong>Tipo de Demencia:</strong> {{formulario.tipo_demencias}}</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Renales</h3>
+    {{#if formulario.grado_irc}} 
+        <p><strong>Grado de IRC:</strong> {{formulario.grado_irc}}</p> 
+    {{/if}}
+    {{#if formulario.valor_cr}} 
+        <p><strong>Creatinina:</strong> {{formulario.valor_cr}} mg/dL</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Enfermedades Reumatológicas</h3>
+    {{#if formulario.artritis_reumatoide}} 
+        <p><strong>Artritis Reumatoide:</strong> Sí</p> 
+    {{/if}}
+    {{#if formulario.lupus_eritematoso}} 
+        <p><strong>Lupus Eritematoso:</strong> Sí</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Otras Enfermedades Asociadas</h3>
+    {{#if formulario.otras_enfermedades_asociadas}} 
+        <p><strong>Otras Enfermedades:</strong> {{formulario.otras_enfermedades_asociadas}}</p> 
+    {{/if}}
+
+
+	</div>
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcesoActual" aria-expanded="false" aria-controls="collapseExample">
+        PROCESO ACTUAL
+        </button></h2>
+        <div class="collapse" id="collapseProcesoActual">
+
+        {{#if formulario.intervencion_quirurgica}} <p><strong>Intervención quirúrgica:</strong> {{formulario.intervencion_quirurgica}}</p> {{/if}}
+        {{#if formulario.tipo_intervencion}} <p><strong>Tipo de intervención:</strong> {{formulario.tipo_intervencion}}</p> {{/if}}
+        {{#if formulario.ventilacion}} <p><strong>Tipo de ventilación:</strong> {{formulario.ventilacion}}</p> 
+
+        {{#equals formulario.ventilacion "mecanica"}}
+        <p><strong>Volumen Tidal:</strong> {{formulario.volumen_tidal}}</p>
+        <p><strong>Frecuencia Respiratoria:</strong> {{formulario.frecuencia_respiratoria}}</p>
+        <p><strong>Presión Pico:</strong> {{formulario.presion_pico}}</p>
+        <p><strong>PEEP:</strong> {{formulario.peep}}</p>
+        <p><strong>EtCO2:</strong> {{formulario.etco2}}</p>
+        {{/equals}}
+
+	{{/if}}
+
+	</div>
+
+        <!-- 📌 Analítica y Constantes -->
+        
+<h2 class="m-3">
+    <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAnaliticaConstantes" aria-expanded="false" aria-controls="collapseAnaliticaConstantes">
+        ANALÍTICA Y CONSTANTES
+    </button>
+</h2>
+<div class="collapse" id="collapseAnaliticaConstantes">
+
+    <h3 class="mt-4">Constantes</h3>
+    {{#if formulario.temperatura}} 
+        <p><strong>Temperatura:</strong> {{formulario.temperatura}} °C</p> 
+    {{/if}}
+    {{#if formulario.presion_sistolica}} 
+        <p><strong>Presión Arterial Sistólica:</strong> {{formulario.presion_sistolica}} mmHg</p> 
+    {{/if}}
+    {{#if formulario.presion_diastolica}} 
+        <p><strong>Presión Arterial Diastólica:</strong> {{formulario.presion_diastolica}} mmHg</p> 
+    {{/if}}
+    {{#if formulario.presion_media}} 
+        <p><strong>Presión Arterial Media:</strong> {{formulario.presion_media}} mmHg</p> 
+    {{/if}}
+    {{#if formulario.saturacion_o2}} 
+        <p><strong>Saturación de O2:</strong> {{formulario.saturacion_o2}} %</p> 
+    {{/if}}
+    {{#if formulario.frecuencia_respiratoria}} 
+        <p><strong>Frecuencia Respiratoria:</strong> {{formulario.frecuencia_respiratoria}} rpm</p> 
+    {{/if}}
+    {{#if formulario.frecuencia_cardiaca}} 
+        <p><strong>Frecuencia Cardíaca:</strong> {{formulario.frecuencia_cardiaca}} bpm</p> 
+    {{/if}}
+
+    <h3 class="mt-4">Analítica</h3>
+    {{#if formulario.cr}} 
+        <p><strong>Creatinina:</strong> {{formulario.cr}} mg/dL</p> 
+    {{/if}}
+    {{#if formulario.urea}} 
+        <p><strong>Urea:</strong> {{formulario.urea}} mg/dL</p> 
+    {{/if}}
+    {{#if formulario.got}} 
+        <p><strong>GOT:</strong> {{formulario.got}} U/L</p> 
+    {{/if}}
+    {{#if formulario.gpt}} 
+        <p><strong>GPT:</strong> {{formulario.gpt}} U/L</p> 
+    {{/if}}
+    {{#if formulario.bt}} 
+        <p><strong>Bilirrubina Total:</strong> {{formulario.bt}} mg/dL</p> 
+    {{/if}}
+    {{#if formulario.pcr}} 
+        <p><strong>Proteína C Reactiva:</strong> {{formulario.pcr}} mg/L</p> 
+    {{/if}}
+    {{#if formulario.pct}} 
+        <p><strong>Procalcitonina:</strong> {{formulario.pct}} ng/mL</p> 
+    {{/if}}
+    {{#if formulario.lactico}} 
+        <p><strong>Láctico:</strong> {{formulario.lactico}} mmol/L</p> 
+    {{/if}}
+    {{#if formulario.ph}} 
+        <p><strong>pH:</strong> {{formulario.ph}}</p> 
+    {{/if}}
+    {{#if formulario.bicarbonato}} 
+        <p><strong>Bicarbonato:</strong> {{formulario.bicarbonato}} mmol/L</p> 
+    {{/if}}
+    {{#if formulario.pao2}} 
+        <p><strong>PaO2:</strong> {{formulario.pao2}} mmHg</p> 
+    {{/if}}
+    {{#if formulario.paco2}} 
+        <p><strong>PaCO2:</strong> {{formulario.paco2}} mmHg</p> 
+    {{/if}}
+    {{#if formulario.hemoglobina}} 
+        <p><strong>Hemoglobina:</strong> {{formulario.hemoglobina}} g/dL</p> 
+    {{/if}}
+    {{#if formulario.leucocitos}} 
+        <p><strong>Leucocitos:</strong> {{formulario.leucocitos}} /mm³</p> 
+    {{/if}}
+    {{#if formulario.plaquetas}} 
+        <p><strong>Plaquetas:</strong> {{formulario.plaquetas}} /mm³</p> 
+    {{/if}}
+    {{#if formulario.inr}} 
+        <p><strong>INR:</strong> {{formulario.inr}}</p> 
+    {{/if}}
+    {{#if formulario.tpta}} 
+        <p><strong>TPTA:</strong> {{formulario.tpta}} s</p> 
+    {{/if}}
+    {{#if formulario.actividad_protrombina}} 
+        <p><strong>Actividad de Protrombina:</strong> {{formulario.actividad_protrombina}} %</p> 
+    {{/if}}
+
+</div>
+
+        <!-- 📌 Ecocardiografía -->
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcocardiografia" aria-expanded="false" aria-controls="collapseExample">
+        ECOCARDIOGRAFIA
+        </button></h2>
+        <div class="collapse" id="collapseEcocardiografia">
+
+        {{#if formulario.evaluacion_visual}} <p><strong>Evaluación visual:</strong> {{formulario.evaluacion_visual}}</p> {{/if}}
+        {{#if formulario.ivt}} <p><strong>IVT:</strong> {{formulario.ivt}}</p> {{/if}}
+
+        <h4>Imágenes de Ecocardiografía</h4>
+        {{#each formulario.ecocardiografia_imagenes}}
+            <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Ecocardiografía">
+        {{/each}}
+
+	</div>
+
+
+        <!-- 📌 VEXUS -->
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVexus" aria-expanded="false" aria-controls="collapseExample">
+        VEXUS
+        </button></h2>
+        <div class="collapse" id="collapseVexus">
+
+        <h3 class="mt-4">VEXUS</h3>
+        {{#if formulario.diametro_VCI}} <p><strong>Diámetro VCI:</strong> {{formulario.diametro_VCI}}</p> {{/if}}
+        {{#if formulario.doppler_VH}} <p><strong>Doppler VH:</strong> {{formulario.doppler_VH}}</p> {{/if}}
+        <h4>Imágenes de Vexus</h4>
+        {{#each formulario.vexus_imagenes}}
+            <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Vexus">
+        {{/each}}
+
+	</div>
+
+        <!-- 📌 Ecografía Pulmonar -->
+
+	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseExample">
+        ECOGRAFIA PULMONAR
+        </button></h2>
+        <div class="collapse" id="collapseEcografiaPulmonar">
+
+        <h3 class="mt-4">Ecografía Pulmonar</h3>
+        {{#if formulario.distancia_base_diafragma}} <p><strong>Distancia base-diafragma:</strong> {{formulario.distancia_base_diafragma}}</p> {{/if}}
+        {{#if formulario.altura_derrame}} <p><strong>Altura del derrame:</strong> {{formulario.altura_derrame}}</p> {{/if}}
+        <h4>Imágenes de Ecografía Pulmonar</h4>
+        {{#each formulario.ecografia_pulmonar_imagenes}}
+            <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Ecografía Pulmonar">
+        {{/each}}
+
+	</div>
+
+        <a href="/formularios" class="btn btn-secondary mt-3">Volver</a>
+	<a href="/editar/{{formulario._id}}" class="btn btn-warning mt-3">Modificar</a>
+
+    </div>
+
+ <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!-- VEXUS  -->                                                                                                                                                                                                    
+                                                                                                                                                                                                                   
+<fieldset class="border border-2 border-primary rounded p-5 mb-5">                                                                                                                                                 
+                                                                                                                                                                                                                   
+<h2 class="m-3">                                                                                                                                                                                                   
+    <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseVexus">                                                                                                    
+        VEXUS                                                                                                                                                                                                      
+    </a>                                                                                                                                                                                                           
+</h2>                                                                                                                                                                                                              
+                                                                                                                                                                                                                   
+<div class="collapse" id="collapseVexus">                                                                                                                                                                          
+                                                                                                                                                                                                                   
+<div class="row mb-2">                                                                                                                                                                                             
+    <div class="col-3">                                                                                                                                                                                            
+        <label for="diametro_VCI" class="form-label fst-italic">Diámetro máximo VCI:</label>                                                                                                                       
+    </div>                                                                                                                                                                                                         
+    <div class="col-9">                                                                                                                                                                                            
+        <input type="number" step="0.01"  id="diametro_VCI" name="diametro_VCI" class="form-control">                                                                                                                           
+    </div>                                                                                                                                                                                                         
+</div>                                                                                                                                                                                                             
+                                                                                                                                                                                                                   
+<div class="row mb-2">                                                                                                                                                                                             
+    <div class="col-3">                                                                                                                                                                                            
+        <label for="colapso_VCI" class="form-label fst-italic">Colapso VCI:</label>                                                                                                                                
+    </div>                                                                                                                                                                                                         
+    <div class="col-9">                                                                                                                                                                                            
+        <input type="number" id="colapso_VCI" name="colapso_VCI" class="form-control">                                                                                                                             
+    </div>                                                                                                                                                                                                         
+</div>                                                                                                                                                                                                             
+                                                                                                                                                                                                                   
+<div class="row mb-2">
+        <div class="col-3">
+            <label for="doppler_VH" class="form-label fst-italic">Doppler Vena Hepática:</label>
+        </div>
+        <div class="col-9">
+            <select id="doppler_VH" name="doppler_VH" class="form-select">
+		<option value="">Selecciona</option>
+                <option value="normal">S > D</option>
+                <option value="leve">S < D</option>
+                <option value="grave">S reversa</option>
+                <option value="indeterminado">Indeterminado</option>
+            </select>
+        </div>
+    </div>
+<div class="row mb-2">
+        <div class="col-3">
+            <label for="doppler_VP" class="form-label fst-italic">Doppler Vena Porta:</label>
+        </div>
+        <div class="col-9">
+            <select id="doppler_VP" name="doppler_VP" class="form-select">
+		<option value="">Selecciona</option>
+                <option value="normal"> > 30% normal</option>
+                <option value="leve"> 30-49% leve</option>
+                <option value="grave"> > 50% grave</option>
+                <option value="indeterminado">Indeterminado</option>
+            </select>
+        </div>
+    </div>
+
+<div class="row mb-2">
+        <div class="col-3">
+           <label for="doppler_IR" class="form-label fst-italic">Doppler Vena Intrarrenal:</label>
+        </div>
+        <div class="col-9">
+            <select id="doppler_IR" name="doppler_IR" class="form-select">
+		<option value="">Selecciona</option>
+                <option value="normal">Flujo continuo normal</option>
+                <option value="leve">Flujo discontinuo con ondas S y D, leve</option>
+                <option value="grave">Flujo discontinuo con onda D, grave</option>
+                <option value="indeterminado">Indeterminado</option>
+            </select>
+        </div>
+    </div>
+
+<div class="row mb-2">
+         <div class="col">
+                 <label for="vexus_imagenes" class="form-label fw-semibold">Subir imágenes de Vexus:</label>
+                 <input type="file" id="vexus_imagenes" name="vexus_imagenes" multiple class="form-control" accept="image/*">
+         </div>
+</div>
+
+
+</div>
+</fieldset>

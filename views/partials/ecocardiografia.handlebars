@@ -1,0 +1,220 @@
+<!-- Ecocardiografia -->                                                                                                                                                                                          
+                                                                                                                                                                                                                   
+<fieldset class="border border-2 border-primary rounded p-5 mb-5">                                                                                                                                                 
+                                                                                                                                                                                                                   
+<h2 class="m-3">                                                                                                                                                                                                   
+    <a class="btn  btn-primary " data-bs-toggle="collapse" href="#collapseEcocardiografia" role="button" aria-expanded="false" aria-controls="collapseEcocardiografia">             
+        ECOCARDIOGRAFÍA                                                                                                                                                                                            
+    </a>                                                                                                                                                                                                           
+</h2>                                                                                                                                                                                                              
+<div class="collapse" id="collapseEcocardiografia">                                                                                                                                                                
+                                                                                                                                                                                                                   
+    <!-- Evaluación función VI -->                                                                                                                                                                                 
+    <p class="fw-semibold">Evaluación función VI</p>                                                                                                                                                               
+    <!-- Función Sistólica -->                                                                                                                                                                                     
+    <p class="fst-italic text-decoration-underline">Función Sistólica</p>                                                                                                                                                                    
+    <div class="row mb-2">                                                                                                                                                                                         
+        <div class="col-3">                                                                                                                                                                                        
+            <label for="evaluacion_visual" class="form-label fst-italic">Evaluación visual:</label>                                                                                                                
+        </div>                                                                                                                                                                                                     
+        <div class="col-9">                                                                                                                                                                                        
+            <select id="evaluacion_visual" name="evaluacion_visual" class="form-select">                                                                                                                           
+		<option value="">Selecciona</option>
+                <option value="normal">Normal</option>                                                                                                                                                             
+                <option value="leve">Leve</option>                                                                                                                                                                 
+                <option value="moderada">Moderada</option>                                                                                                                                                         
+                <option value="severa">Severa</option>                                                                                                                                                             
+            </select>                                                                                                                                                                                              
+        </div>                                                                                                                                                                                                     
+    </div>                                                                                                                                                                                                         
+    <div class="row mb-2">                                                                                                                                                                                         
+        <div class="col-3">                                                                                                                                                                                        
+            <label for="ivt" class="form-label fst-italic">Cuantitativa Integral-velocidad-tiempo TSVI (IVT):</label>                                                                                              
+        </div>                                                                                                                                                                                                     
+        <div class="col-9">                                                                                                                                                                                        
+            <input type="number" step="any"  id="ivt" name="ivt" class="form-control">                                                                                                                                         
+        </div>                                                                                                                                                                                                     
+    </div>     
+ <!-- Función Diastólica -->                                                                                                                                                                                    
+    <p class="fst-italic text-decoration-underline">Función Diastólica</p>                                                                                                                                                                   
+    <div class="row mb-2">                                                                                                                                                                                         
+        <div class="col-3">                                                                                                                                                                                        
+            <label for="relacion_ea" class="form-label fst-italic">Relación E/A:</label>                                                                                                                           
+        </div>                                                                                                                                                                                                     
+        <div class="col-9">                                                                                                                                                                                        
+            <input type="number" step="any"  id="relacion_ea" name="relacion_ea" class="form-control">                                                                                                                         
+        </div>                                                                                                                                                                                                     
+    </div>                                                                                                                                                                                                         
+    <div class="row mb-2">                                                                                                                                                                                         
+        <div class="col-3">                                                                                                                                                                                        
+            <label for="relacion_ee_septal" class="form-label fst-italic">Relación E/E' septal:</label>                                                                                                            
+        </div>                                                                                                                                                                                                     
+        <div class="col-9">                                                                                                                                                                                        
+            <input type="number" step="any"  id="relacion_ee_septal" name="relacion_ee_septal" class="form-control">                                                                                                           
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="relacion_ee_lateral" class="form-label fst-italic">Relación E/E' lateral:</label>
+        </div>
+        <div class="col-9">
+            <input type="number" step="any" id="relacion_ee_lateral" name="relacion_ee_lateral" class="form-control">
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="relacion_ee_media" class="form-label fst-italic">Relación E/E' media:</label>
+        </div>
+        <div class="col-9">
+            <input type="number" step="any" id="relacion_ee_media" name="relacion_ee_media" class="form-control">
+        </div>
+    </div>
+
+  <!-- Evaluación función VD -->
+    <p class="fw-semibold">Evaluación función VD</p>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="tapse" class="form-label fst-italic">TAPSE:</label>
+        </div>
+        <div class="col-9">
+            <input type="number" step="any" id="tapse" name="tapse" class="form-control">
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="velocidad_it" class="form-label fst-italic">Velocidad Insuficiencia Tricuspídea (IT):</label>
+        </div>
+        <div class="col-9">
+            <input type="number" step="any" id="velocidad_it" name="velocidad_it" class="form-control">
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="paps" class="form-label fst-italic">PAPs:</label>
+        </div>
+        <div class="col-9">
+            <input type="number" step="any" id="paps" name="paps" class="form-control">
+        </div>
+    </div>
+
+    <!-- Valvulopatía -->
+    <p class="fw-semibold">Valvulopatía</p>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="iao_cualitativa" class="form-label fst-italic">IAo (Cualitativa):</label>
+        </div>
+        <div class="col-9">
+            <select id="iao_cualitativa" name="iao_cualitativa" class="form-select">
+		<option value="">Selecciona</option>
+                <option value="leve">Sin IAo</option>
+                <option value="leve">Leve</option>
+                <option value="moderada">Moderada</option>
+                <option value="severa">Severa</option>
+            </select>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-3">
+            <label for="vena_contracta_iao" class="form-label fst-italic">Vena Contracta:</label>
+        </div>
+        <div class="col-9">
+            <input type="number" step="any" id="vena_contracta_iao" name="vena_contracta_iao" class="form-control">
+        </div>
+    </div>
+<!-- IM -->
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="im_cualitativa" class="form-label fst-italic">IM (Cualitativa):</label>
+    </div>
+    <div class="col-9">
+        <select id="im_cualitativa" name="im_cualitativa" class="form-select">
+	    <option value="">Selecciona</option>
+            <option value="leve">Sin IM</option>
+            <option value="leve">Leve</option>
+            <option value="moderada">Moderada</option>
+            <option value="severa">Severa</option>
+        </select>
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="vena_contracta_im" class="form-label fst-italic">Vena Contracta:</label>
+    </div>
+    <div class="col-9">
+        <input type="number" step="any" id="vena_contracta_im" name="vena_contracta_im" class="form-control">
+    </div>
+</div>
+
+<!-- IT -->
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="it_cualitativa" class="form-label fst-italic">IT (Cualitativa):</label>
+    </div>
+    <div class="col-9">
+        <select id="it_cualitativa" name="it_cualitativa" class="form-select">
+	    <option value="">Selecciona</option>
+            <option value="leve">Sin IT</option>
+            <option value="leve">Leve</option>
+            <option value="moderada">Moderada</option>
+            <option value="severa">Severa</option>
+        </select>
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="vena_contracta_it" class="form-label fst-italic">Vena Contracta:</label>
+    </div>
+    <div class="col-9">
+        <input type="number" step="any" id="vena_contracta_it" name="vena_contracta_it" class="form-control">
+    </div>
+</div>
+<!-- EA -->
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="ea_cualitativa" class="form-label fst-italic">EA (Velocidad máx. Doppler continuo):</label>
+    </div>
+    <div class="col-9">
+        <input type="number" step="any" id="ea_cualitativa" name="ea_cualitativa" class="form-control">
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="itv_ea" class="form-label fst-italic">ITV Doppler continuo:</label>
+    </div>
+    <div class="col-9">
+        <input type="number" step="any" id="itv_ea" name="itv_ea" class="form-control">
+    </div>
+</div>
+
+<!-- EM -->
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="em_cualitativa" class="form-label fst-italic">EM (PHT, tiempo de hemipresión):</label>
+    </div>
+    <div class="col-9">
+        <input type="number" step="any" id="em_cualitativa" name="em_cualitativa" class="form-control">
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-3">
+        <label for="itv_em" class="form-label fst-italic">ITV Doppler continuo:</label>
+    </div>
+    <div class="col-9">
+        <input type="number" step="any" id="itv_em" name="itv_em" class="form-control">
+    </div>
+</div>
+
+
+<!-- Input file con multer para subir imagenes -->
+
+<div class="row mb-2">
+	<div class="col">
+		<label for="ecocardiografia_imagenes" class="form-label fw-semibold">Subir imágenes de Ecocardiografía:</label>
+		<input type="file" id="ecocardiografia_imagenes" name="ecocardiografia_imagenes" multiple class="form-control" accept="image/*">
+	</div>
+</div>
+</div>
+
+
+</fieldset>
+

@@ -1,0 +1,126 @@
+<!-- Fieldset para Antecedentes -->
+<fieldset class="border border-2 border-primary rounded p-5 mb-5">
+
+	<h2 class="m-3" ><a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseAntecedentes" role="button" aria-expanded="false" aria-controls="collapseExample">
+    ANTECEDENTES
+  </a></h2>
+	<div class="collapse" id="collapseAntecedentes">
+	<!-- Campo para alergias -->
+        <label class="fw-semibold" for="alergias">Alergias:</label>
+        <input type="text" id="alergias" name="alergias" class="form-control"><br><br>
+
+            <h3><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHabitosToxicos" aria-expanded="false" aria-controls="collapseExample">
+    Hábitos Tóxicos
+  </button></h3>
+            <br><br>            
+	    <div class="collapse" id="collapseHabitosToxicos">
+
+            <!-- Tabaquismo -->
+            <label class="form-label fw-semibold"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseTabaquismo" role="button" aria-expanded="false" aria-controls="collapseExample">
+    ¿Tabaquismo?
+  </a></label><br>
+	
+	    <div class="collapse" id="collapseTabaquismo">
+
+            <input type="radio" id="tabaquismo-si" name="tabaquismo" value="si" onclick="toggleFumadorOptions('si')" class="form-check-input">
+            <label for="tabaquismo-si" class="form-label">Sí</label><br>
+            <input type="radio" id="tabaquismo-no" name="tabaquismo" value="no" onclick="toggleFumadorOptions('no')" class="form-check-input">
+            <label for="tabaquismo-no" class="form-label">No</label><br><br>
+
+            <!-- Fumador -->
+            <label class="form-label fw-semibold">Fumador:</label><br>
+            <label for="cantidad-cigarrillos" class="form-label">Cantidad de cigarrillos/día:</label>
+            <select class="form-select fumador" id="cantidad-cigarrillos" name="cantidad-cigarrillos" >
+                <option value="">Selecciona</option>
+		<option value="<5">&lt;5</option>
+                <option value="5-20">5-20</option>
+                <option value="20-40">20-40</option>
+                <option value=">40">&gt;40</option>
+            </select><br>
+            <label for="tiempo-fumador" class="form-label">Tiempo fumando:</label>
+            <select class="form-select fumador" id="tiempo-fumador" name="tiempo-fumador" >
+                <option value="">Selecciona</option>
+		<option value=">20 anos">&gt;20 años</option>
+                <option value="10-20 anos">10-20 años</option>
+                <option value="5-10 anos">5-10 años</option>
+                <option value="1-5 anos">1-5 años</option>
+                <option value="3 meses - 1 año">3 meses - 1 año</option>
+                <option value="<3 meses">&lt;3 meses</option>
+            </select><br><br>
+
+            <!-- Ex-fumador -->
+            <label class="form-label fw-semibold">Ex-fumador:</label><br>
+            <label for="cantidad-ex-cigarrillos" class="form-label">Cantidad de cigarrillos/día:</label>
+            <select class="form-select fumador" id="cantidad-ex-cigarrillos" name="cantidad-ex-cigarrillos" >
+		<option value="">Selecciona</option>
+                <option value="<5">&lt;5</option>
+                <option value="5-20">5-20</option>
+                <option value="20-40">20-40</option>
+                <option value="&gt;40">&gt;40</option>
+            </select><br>
+            <label for="tiempo-ex-fumador" class="form-label">Tiempo que fumó:</label>
+            <select class="form-select fumador" id="tiempo-ex-fumador" name="tiempo-ex-fumador">
+		<option value="">Selecciona</option>
+                <option value="&gt;20 años">&gt;20 años</option>
+                <option value="10-20 años">10-20 años</option>
+                <option value="5-10 años">5-10 años</option>
+                <option value="1-5 años">1-5 años</option>
+                <option value="3 meses - 1 año">3 meses - 1 año</option>
+                <option value="<3 meses">&lt;3 meses</option>
+            </select>
+            </div>
+
+            <!-- Alcohol -->
+            <label class="form-label fw-semibold"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseAlcohol" role="button" aria-expanded="false" aria-controls="collapseExample">
+    ¿Alcohol?
+  </a></label><br>
+
+	    <div class="collapse" id="collapseAlcohol">
+
+            <input type="radio" id="alcohol-si" name="alcohol" value="si" onclick="toggleAlcoholOptions('si')" class="form-check-input">
+            <label for="alcohol-si" class="form-label">Sí</label><br>
+            <input type="radio" id="alcohol-no" name="alcohol" value="no" onclick="toggleAlcoholOptions('no')" class="form-check-input">
+            <label for="alcohol-no" class="form-label">No</label><br><br>
+
+            <label class="form-label">Bebedor:</label>
+            <select class="form-select alcohol" name="bebedor" >
+		<option value="">Selecciona</option>
+                <option value="excesivo regular">Excesivo regular</option>
+                <option value="moderado">Moderado</option>
+                <option value="ocasional">Ocasional</option>
+            </select><br>
+            <label class="form-label">Ex-bebedor:</label>
+            <select class="form-select alcohol" name="ex-bebedor" >
+		<option value="">Selecciona</option>
+                <option value="excesivo regular">Excesivo regular</option>
+                <option value="moderado">Moderado</option>
+                <option value="ocasional">Ocasional</option>
+            </select>
+	    </div>
+
+ 	    <!-- Otros -->
+            <label for="otros" class="form-label fw-semibold"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseOtros" role="button" aria-expanded="false" aria-controls="collapseExample">
+    ¿Otros?
+  </a></label>
+
+	    <div class="collapse" id="collapseOtros">
+
+            <input type="radio" id="otros-si" name="otros" value="si" onclick="toggleOtrosOptions('si')" class="form-check-input">
+            <label for="otros-si" class="form-label">Sí</label><br>
+            <input type="radio" id="otros-no" name="otros" value="no" onclick="toggleOtrosOptions('no')" class="form-check-input">
+            <label for="otros-no" class="form-label">No</label><br><br>
+            <label for="tipo-otros" class="form-label">Tipo:</label>
+            <select class="form-select otros" id="tipo_otros" name="tipo_otros" >
+		<option value="">Selecciona</option>
+                <option value="cannabis">Cannabis</option>
+                <option value="heroina parenteral">Heroína parenteral</option>
+                <option value="heroina inhalada">Heroína inhalada</option>
+                <option value="cocaina">Cocaína</option>
+                <option value="extasis anfetaminas">Éxtasis/anfetaminas</option>
+                <option value="otras">Otras</option>
+            </select>
+	    </div>
+   
+	</div>
+
+</fieldset>
