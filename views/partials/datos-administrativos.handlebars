@@ -1,30 +1,29 @@
-     <!-- Fieldset para datos administrativos -->
-    <fieldset class="border border-2 border-primary rounded p-5 mb-5">
+<!-- Fieldset para datos administrativos -->
+<fieldset class="border border-2 border-primary rounded p-5 mb-5">
     
-    <h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDatosAdministrativos" aria-expanded="false" aria-controls="collapseExample">
-    DATOS ADMINISTRATIVOS
-  </button></h2>
-	<div class="collapse" id="collapseDatosAdministrativos">
+    <h2 class="m-3"><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDatosAdministrativos" aria-expanded="false" aria-controls="collapseExample">
+        DATOS ADMINISTRATIVOS
+    </button></h2>
 
-	<!-- Campo Usuario que rellena el formulario -->
+    <div class="collapse" id="collapseDatosAdministrativos">
+
+        <!-- Campo Usuario que rellena el formulario -->
         <label class="fw-semibold" for="usuario">Usuario:</label>
-        <input type="text" id="usuario" name="usuario" class="form-control"><br><br>
+        <input type="text" id="usuario" name="usuario" class="form-control" value="{{formulario.usuario}}"><br><br>
 
+        <!-- Número de Historia -->
+        <label class="fw-semibold" for="numero_historia">Número de Historia:</label>
+        <input type="number" id="numero_historia" name="numero_historia" class="form-control" value="{{formulario.numero_historia}}"><br><br>
 
-     	<!-- Numero de Historia -->
-        <label class="fw-semibold" for="numero_historia">Numero de Historia:</label>
-        <input type="number" id="numero_historia" name="numero_historia" class="form-control"><br><br>
-
-	<!-- Fecha -->
+        <!-- Fecha -->
         <label for="fecha" class="form-label fw-semibold">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" class="form-control" required>
-	<br><br>
+        <input type="date" id="fecha" name="fecha" class="form-control" required value="{{formulario.fecha}}">
+        <br><br>
 
-	<!-- Hora -->
-	<label for="hora" class="form-label fw-semibold">Hora:</label>
-        <input type="time" id="hora" name="hora" class="form-control" required>
+        <!-- Hora -->
+        <label for="hora" class="form-label fw-semibold">Hora:</label>
+        <input type="time" id="hora" name="hora" class="form-control" required value="{{formulario.hora}}">
 
+    </div>
 
-        </div>
-
-   </fieldset>	
+</fieldset>

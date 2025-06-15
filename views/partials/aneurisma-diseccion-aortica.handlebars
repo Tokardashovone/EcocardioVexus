@@ -1,73 +1,90 @@
- <!-- Aneurisma Aortico -->
-
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseAneurismaAortico" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Aneurisma Aórtico -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseAneurismaAortico" role="button" aria-expanded="false" aria-controls="collapseAneurismaAortico">
     Aneurisma Aórtico
-  </a></p>
-	     <div class="collapse" id="collapseAneurismaAortico">
+  </a>
+</p>
 
-             <label class="form-label text-decoration-underline fst-italic">Torácico:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="toracico_ascendente" name="toracico" value="toracico_ascendente" class="form-check-input">
-            <label for="toracico_ascendente" class="form-label">Ascendente</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="toracico_descendente" name="toracico" value="toracico_descendente" class="form-check-input">
-            <label for="HTP_secundaria" class="form-label">Descendente</label><br> 
-              <label class="form-label text-decoration-underline fst-italic">Abdominal:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="abdominal_infrarrenal" name="abdominal" value="abdominal_infrarrenal" class="form-check-input">
-            <label for="abdominal_infrarrenal" class="form-label">Infrarrenal</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="abdominal_suprarrenal" name="abdominal" value="abdominal_suprarrenal" class="form-check-input">
-            <label for="abdominal_suprarrenal" class="form-label">Suprarrenal</label><br>
-            <label class="form-label text-decoration-underline fst-italic">Intervenido:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="intervenido_abierto" name="intervenido" value="intervenido_abierto" class="form-check-input">
-            <label for="intervenido_abierto" class="form-label">Abierto</label>><span>&nbsp;&nbsp;</span>
-	    <input type="radio" id="intervenido_endovascular" name="intervenido" value="intervenido_endovascular" class="form-check-input">
-            <label for="intervenido_endovascular" class="form-label">Endovascular</label><br><br>
+<div class="collapse" id="collapseAneurismaAortico">
 
-	    </div>
+  <!-- Torácico -->
+  <label class="form-label text-decoration-underline fst-italic">Torácico:</label><span>&nbsp;&nbsp;</span>
+  <input type="radio" id="toracico_ascendente" name="toracico" value="toracico_ascendente" class="form-check-input" {{#ifequal formulario.toracico "toracico_ascendente"}}checked{{/ifequal}}>
+  <label for="toracico_ascendente" class="form-label">Ascendente</label><span>&nbsp;&nbsp;</span>
 
-	     <!-- Diseccion Aortica -->
+  <input type="radio" id="toracico_descendente" name="toracico" value="toracico_descendente" class="form-check-input" {{#ifequal formulario.toracico "toracico_descendente"}}checked{{/ifequal}}>
+  <label for="toracico_descendente" class="form-label">Descendente</label><br> 
 
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseDiseccionAortica" role="button" aria-expanded="false" aria-controls="collapseExample">
+  <!-- Abdominal -->
+  <label class="form-label text-decoration-underline fst-italic">Abdominal:</label><span>&nbsp;&nbsp;</span>
+  <input type="radio" id="abdominal_infrarrenal" name="abdominal" value="abdominal_infrarrenal" class="form-check-input" {{#ifequal formulario.abdominal "abdominal_infrarrenal"}}checked{{/ifequal}}>
+  <label for="abdominal_infrarrenal" class="form-label">Infrarrenal</label><span>&nbsp;&nbsp;</span>
+
+  <input type="radio" id="abdominal_suprarrenal" name="abdominal" value="abdominal_suprarrenal" class="form-check-input" {{#ifequal formulario.abdominal "abdominal_suprarrenal"}}checked{{/ifequal}}>
+  <label for="abdominal_suprarrenal" class="form-label">Suprarrenal</label><br>
+
+  <!-- Intervenido -->
+  <label class="form-label text-decoration-underline fst-italic">Intervenido:</label><span>&nbsp;&nbsp;</span>
+  <input type="radio" id="intervenido_abierto" name="intervenido" value="intervenido_abierto" class="form-check-input" {{#ifequal formulario.intervenido "intervenido_abierto"}}checked{{/ifequal}}>
+  <label for="intervenido_abierto" class="form-label">Abierto</label><span>&nbsp;&nbsp;</span>
+
+  <input type="radio" id="intervenido_endovascular" name="intervenido" value="intervenido_endovascular" class="form-check-input" {{#ifequal formulario.intervenido "intervenido_endovascular"}}checked{{/ifequal}}>
+  <label for="intervenido_endovascular" class="form-label">Endovascular</label><br><br>
+
+</div>
+
+<!-- Disección Aórtica -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseDiseccionAortica" role="button" aria-expanded="false" aria-controls="collapseDiseccionAortica">
     Disección Aórtica
-  </a></p>
+  </a>
+</p>
 
-	     <div class="collapse" id="collapseDiseccionAortica">
+<div class="collapse" id="collapseDiseccionAortica">
 
-	      <div class="row py-2">
-                <div class="col-2 ">
-	            <label class="form-label text-decoration-underline fst-italic">Tipo:</label><span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
-	            <input type="radio" id="tipo_I" name="tipo_diseccion" value="tipo_I" class="form-check-input">
-           	    <label for="tipo_I" class="form-label">I</label><span>&nbsp;&nbsp;</span>
-           	    <input type="radio" id="tipo_II" name="tipo_diseccion" value="tipo_II" class="form-check-input">
-           	    <label for="tipo_II" class="form-label">II</label>		
-                </div>
-                <div class="col-6">
-			<div class="row py-1">
-			  <div class="col-2">
-			    <label class="form-label" for="fecha_diseccion">Fecha:</label>
-                          </div>
-			  <div class="col-6">
-			    <input type="date" id="fecha_diseccion" name="fecha_diseccion" class="form-control">                       
-               		  </div>
-	             	</div>	
-		 </div>
-               </div>
-	       <div class="row py-2">
-                <div class="col-3 ">
-	            <label class="form-label text-decoration-underline fst-italic">Intervenido:</label><span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
-	            <input type="radio" id="intervenido_si" name="intervenido" value="intervenido_si" class="form-check-input">
-           	    <label for="intervenido_si" class="form-label">Si</label><span>&nbsp;&nbsp;</span>
-           	    <input type="radio" id="intervenido_no" name="intervenido" value="intervenido_no" class="form-check-input">
-           	    <label for="intervenido_no" class="form-label">No</label>		
-                </div>
-                <div class="col-6">
-			<div class="row py-2">
-			  <div class="col-2">
-			    <label class="form-label" for="fecha_intervencion">Fecha:</label>
-                          </div>
-			  <div class="col-6">
-			    <input type="date" id="fecha_intervencion" name="fecha_intervencion" class="form-control" >                       
-               		  </div>
-	             	</div>	
-		 </div>
+  <div class="row py-2">
+    <div class="col-2 ">
+      <label class="form-label text-decoration-underline fst-italic">Tipo:</label><span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
 
-            </div>	
-	    </div>
+      <input type="radio" id="tipo_I" name="tipo_diseccion" value="tipo_I" class="form-check-input" {{#ifequal formulario.tipo_diseccion "tipo_I"}}checked{{/ifequal}}>
+      <label for="tipo_I" class="form-label">I</label><span>&nbsp;&nbsp;</span>
+
+      <input type="radio" id="tipo_II" name="tipo_diseccion" value="tipo_II" class="form-check-input" {{#ifequal formulario.tipo_diseccion "tipo_II"}}checked{{/ifequal}}>
+      <label for="tipo_II" class="form-label">II</label>        
+    </div>
+
+    <div class="col-6">
+      <div class="row py-1">
+        <div class="col-2">
+          <label class="form-label" for="fecha_diseccion">Fecha:</label>
+        </div>
+        <div class="col-6">
+          <input type="date" id="fecha_diseccion" name="fecha_diseccion" class="form-control" value="{{formulario.fecha_diseccion}}">
+        </div>
+      </div>    
+    </div>
+  </div>
+
+  <div class="row py-2">
+    <div class="col-3 ">
+      <label class="form-label text-decoration-underline fst-italic">Intervenido:</label><span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
+
+      <input type="radio" id="intervenido_si" name="intervenido" value="intervenido_si" class="form-check-input" {{#ifequal formulario.intervenido "intervenido_si"}}checked{{/ifequal}}>
+      <label for="intervenido_si" class="form-label">Sí</label><span>&nbsp;&nbsp;</span>
+
+      <input type="radio" id="intervenido_no" name="intervenido" value="intervenido_no" class="form-check-input" {{#ifequal formulario.intervenido "intervenido_no"}}checked{{/ifequal}}>
+      <label for="intervenido_no" class="form-label">No</label> 
+    </div>
+
+    <div class="col-6">
+      <div class="row py-2">
+        <div class="col-2">
+          <label class="form-label" for="fecha_intervencion">Fecha:</label>
+        </div>
+        <div class="col-6">
+          <input type="date" id="fecha_intervencion" name="fecha_intervencion" class="form-control" value="{{formulario.fecha_intervencion}}">                       
+        </div>
+      </div>    
+    </div>
+  </div>
+</div>
