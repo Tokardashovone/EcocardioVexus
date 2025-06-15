@@ -1,114 +1,108 @@
-  <!-- Cardiopatía isquémica -->
-
-	    <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseCardiopatiaIsquemica" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Cardiopatía isquémica -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseCardiopatiaIsquemica" role="button" aria-expanded="false" aria-controls="collapseCardiopatiaIsquemica">
     Cardiopatía isquémica
-  </a></p>
+  </a>
+</p>
 
-	    <div class="collapse" id="collapseCardiopatiaIsquemica">	
+<div class="collapse" id="collapseCardiopatiaIsquemica">
 
-	    <label for="tiempo_IAM" class="form-label text-decoration-underline fst-italic">IAM:</label><br>
-            <label for="tiempo_IAM" class="form-label fst-italic">¿Cuanto hace del IAM?</label>
-	    <select class="form-select" id="tiempo_IAM" name="tiempo_IAM" >
-		<option value="">Selecciona</option>
-                <option value="mas_1">Más de 1 año</option>
-                <option value="menos_1">Menos de 1 año</option>
-            </select>
-	    <label class="form-label fst-italic">Localización:</label><br>
-            <input type="checkbox" id="anterior" name="localizacion_IAM" value="Anterior" class="form-check-input">
-	    <label for="anterior" class="form-label">Anterior</label><br>
-	    <input type="checkbox" id="inferior" name="localizacion_IAM" value="Inferior" class="form-check-input">
-	    <label for="inferior" class="form-label">Inferior</label><br>
- 	    <input type="checkbox" id="lateral" name="localizacion_IAM" value="Lateral" class="form-check-input">
-	    <label for="lateral" class="form-label">Lateral</label><br>
-	    <input type="checkbox" id="posterior" name="localizacion_IAM" value="Posterior" class="form-check-input">
-	    <label for="posterior" class="form-label">Posterior</label><br>
-	    <input type="checkbox" id="septal" name="localizacion_IAM" value="Septal" class="form-check-input">
-	    <label for="septal" class="form-label">Septal</label><br>
-	    
-	    <label for="tiempo_SCASEST" class="form-label text-decoration-underline fst-italic">SCASEST:</label><br>
-            <label for="tiempo_SCASEST" class="form-label fst-italic">¿Cuanto hace del SCASEST?</label>
-            <select class="form-select" id="tiempo_SCASEST" name="tiempo_SCASEST" >
-		<option value="">Selecciona</option>
-                <option value="mas_1">Más de 1 año</option>
-                <option value="menos_1">Menos de 1 año</option>
-            </select><br>
-	    <label for="angina" class="form-label text-decoration-underline fst-italic">Angina:</label><br>
-            <label for="tipo_angina" class="form-label fst-italic">Tipo de Angina:</label>
-            <select class="form-select" id="tipo_angina" name="tipo_angina" >
-		<option value="">Selecciona</option>
-                <option value="estable">Estable</option>
-                <option value="inestable">Inestable</option>
-		<option value="variante">Variante (Prinzmetal)</option>
-            </select><br>
-	    <label class="form-label fst-italic">Vasos afectados:&nbsp;&nbsp;</label>
-	    <input type="checkbox" id="TCI" name="vasos_afectados" value="TCI" class="form-check-input">
-            <label for="TCI" class="form-label">TCI</label><span>&nbsp;&nbsp;</span>
-	    <input type="checkbox" id="ADA" name="vasos_afectados" value="ADA" class="form-check-input">
-            <label for="ADA" class="form-label">ADA</label><span>&nbsp;&nbsp;</span>
-	    <input type="checkbox" id="ACX" name="vasos_afectados" value="ACX" class="form-check-input">
-            <label for="ACX" class="form-label">ACX</label><span>&nbsp;&nbsp;</span>  
-	    <input type="checkbox" id="ACD" name="vasos_afectados" value="ACD" class="form-check-input">
-            <label for="ACD" class="form-label">ACD</label> 
+  <!-- IAM -->
+  <label for="tiempo_IAM" class="form-label text-decoration-underline fst-italic">IAM:</label><br>
+  <label for="tiempo_IAM" class="form-label fst-italic">¿Cuánto hace del IAM?</label>
+  <select class="form-select" id="tiempo_IAM" name="tiempo_IAM">
+    <option value="">Selecciona</option>
+    <option value="mas_1" {{#ifequal formulario.tiempo_IAM "mas_1"}}selected{{/ifequal}}>Más de 1 año</option>
+    <option value="menos_1" {{#ifequal formulario.tiempo_IAM "menos_1"}}selected{{/ifequal}}>Menos de 1 año</option>
+  </select>
 
-	    <br>
- 	    <label for="ACTP" class="form-label text-decoration-underline fst-italic">ACTP:</label><br>
-	    <div class="row py-3">
-                <div class="col-1 ">
-                        <label class="fw-italic" for="fecha_ACTP">Fecha:</label>
-                </div>
-                <div class="col-3">
-                        <input type="date" id="fecha_ACTP" name="fecha_ACTP" class="form-control" >
-                </div>
+  <label class="form-label fst-italic">Localización:</label><br>
+  {{#each ["Anterior", "Inferior", "Lateral", "Posterior", "Septal"] as |zona|}}
+    <input type="checkbox" id="{{zona}}" name="localizacion_IAM" value="{{zona}}" class="form-check-input"
+      {{#if (includes formulario.localizacion_IAM zona)}}checked{{/if}}>
+    <label for="{{zona}}" class="form-label">{{zona}}</label><br>
+  {{/each}}
 
-            </div>
-	    <div class="row py-3">
-                <div class="col-2">
-                        <label class="fw-italic" for="fecha_ACTP">Numero de vasos:</label>
-                </div>
-                <div class="col-1">
-                        <input type="number" id="numero_vasos" name="numero_vasos" min="0" max="10" step="any" class="form-control" >
-                </div>
+  <!-- SCASEST -->
+  <label for="tiempo_SCASEST" class="form-label text-decoration-underline fst-italic">SCASEST:</label><br>
+  <label for="tiempo_SCASEST" class="form-label fst-italic">¿Cuánto hace del SCASEST?</label>
+  <select class="form-select" id="tiempo_SCASEST" name="tiempo_SCASEST">
+    <option value="">Selecciona</option>
+    <option value="mas_1" {{#ifequal formulario.tiempo_SCASEST "mas_1"}}selected{{/ifequal}}>Más de 1 año</option>
+    <option value="menos_1" {{#ifequal formulario.tiempo_SCASEST "menos_1"}}selected{{/ifequal}}>Menos de 1 año</option>
+  </select><br>
 
-            </div>
-	    <div class="row py-3">
-                <div class="col-2">
-                        <label class="fw-italic" for="fecha_ACTP">Numero de stent:</label>
-                </div>
-                <div class="col-1">
-                        <input type="number" id="numero_stent" name="numero_stent" min="0" max="100" step="any" class="form-control">
-                </div>
+  <!-- Angina -->
+  <label for="tipo_angina" class="form-label text-decoration-underline fst-italic">Angina:</label><br>
+  <select class="form-select" id="tipo_angina" name="tipo_angina">
+    <option value="">Selecciona</option>
+    <option value="estable" {{#ifequal formulario.tipo_angina "estable"}}selected{{/ifequal}}>Estable</option>
+    <option value="inestable" {{#ifequal formulario.tipo_angina "inestable"}}selected{{/ifequal}}>Inestable</option>
+    <option value="variante" {{#ifequal formulario.tipo_angina "variante"}}selected{{/ifequal}}>Variante (Prinzmetal)</option>
+  </select><br>
 
-            </div>
-	    
-	    <input type="checkbox" id="TCI_ACTP" name="vaso_ACTP" value="TCI_ACTP" class="form-check-input">
-            <label for="TCI_ACTP" class="form-label">TCI</label><span>&nbsp;&nbsp;</span>
-            <input type="checkbox" id="ADA_ACTP" name="vaso_ACTP" value="ADA_ACTP" class="form-check-input">
-            <label for="ADA_ACTP" class="form-label">ADA</label><span>&nbsp;&nbsp;</span>
-            <input type="checkbox" id="ACX_ACTP" name="vaso_ACTP" value="ACX_ACTP" class="form-check-input">
-            <label for="ACX_ACTP" class="form-label">ACX</label><span>&nbsp;&nbsp;</span>
-            <input type="checkbox" id="ACD_ACTP" name="vaso_ACTP" value="ACD_ACTP" class="form-check-input">
-            <label for="ACD_ACTP" class="form-label">ACD</label>
-	    
-	    <br><br>
+  <label class="form-label fst-italic">Vasos afectados:</label><br>
+  {{#each ["TCI", "ADA", "ACX", "ACD"] as |vaso|}}
+    <input type="checkbox" id="{{vaso}}" name="vasos_afectados" value="{{vaso}}" class="form-check-input"
+      {{#if (includes formulario.vasos_afectados vaso)}}checked{{/if}}>
+    <label for="{{vaso}}" class="form-label">{{vaso}}</label><span>&nbsp;&nbsp;</span>
+  {{/each}}
 
-	    <label for="bypass" class="form-label text-decoration-underline fst-italic">Bypass:</label><br>
-            <div class="row py-3">
-                <div class="col-1 ">
-                        <label class="fw-italic" for="fecha_bypass">Fecha:</label>
-                </div>
-                <div class="col-3">
-                        <input type="date" id="fecha_bypass" name="fecha_bypass" class="form-control"  >
-                </div>
+  <!-- ACTP -->
+  <label for="ACTP" class="form-label text-decoration-underline fst-italic">ACTP:</label><br>
+  <div class="row py-3">
+    <div class="col-1">
+      <label class="fw-italic" for="fecha_ACTP">Fecha:</label>
+    </div>
+    <div class="col-3">
+      <input type="date" id="fecha_ACTP" name="fecha_ACTP" class="form-control" value="{{formulario.fecha_ACTP}}">
+    </div>
+  </div>
 
-            </div>
+  <div class="row py-3">
+    <div class="col-2">
+      <label class="fw-italic">Número de vasos:</label>
+    </div>
+    <div class="col-1">
+      <input type="number" id="numero_vasos" name="numero_vasos" min="0" max="10" step="any" class="form-control" value="{{formulario.numero_vasos}}">
+    </div>
+  </div>
 
-	    <div class="row py-3">
-                <div class="col-2 ">
-                        <label class="fw-italic" for="fecha_bypass">Numero de vasos:</label>
-                </div>
-                <div class="col-1">
-                        <input type="number" id="numero_vasps" name="numero_vasos"  min="0" max="10" step="any"  class="form-control">
-                </div>
+  <div class="row py-3">
+    <div class="col-2">
+      <label class="fw-italic">Número de stent:</label>
+    </div>
+    <div class="col-1">
+      <input type="number" id="numero_stent" name="numero_stent" min="0" max="100" step="any" class="form-control" value="{{formulario.numero_stent}}">
+    </div>
+  </div>
 
-            </div>
-	    </div>
+  {{#each ["TCI_ACTP", "ADA_ACTP", "ACX_ACTP", "ACD_ACTP"] as |vaso|}}
+    <input type="checkbox" id="{{vaso}}" name="vaso_ACTP" value="{{vaso}}" class="form-check-input"
+      {{#if (includes formulario.vaso_ACTP vaso)}}checked{{/if}}>
+    <label for="{{vaso}}" class="form-label">{{replace vaso "_ACTP" ""}}</label><span>&nbsp;&nbsp;</span>
+  {{/each}}
+
+  <br><br>
+
+  <!-- Bypass -->
+  <label for="bypass" class="form-label text-decoration-underline fst-italic">Bypass:</label><br>
+  <div class="row py-3">
+    <div class="col-1">
+      <label class="fw-italic" for="fecha_bypass">Fecha:</label>
+    </div>
+    <div class="col-3">
+      <input type="date" id="fecha_bypass" name="fecha_bypass" class="form-control" value="{{formulario.fecha_bypass}}">
+    </div>
+  </div>
+
+  <div class="row py-3">
+    <div class="col-2">
+      <label class="fw-italic">Número de vasos:</label>
+    </div>
+    <div class="col-1">
+      <input type="number" id="numero_vasos_bypass" name="numero_vasos" min="0" max="10" step="any" class="form-control" value="{{formulario.numero_vasos}}">
+    </div>
+  </div>
+
+</div>
