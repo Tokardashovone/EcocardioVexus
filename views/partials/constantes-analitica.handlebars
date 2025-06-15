@@ -1,94 +1,91 @@
 <!-- Fieldset para Constantes y Analítica -->
 <fieldset class="border border-2 border-primary rounded p-5 mb-5">
+  <h2 class="m-3">
+    <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConstantesAnalitica" aria-expanded="false" aria-controls="collapseConstantesAnalitica">
+      CONSTANTES Y ANALÍTICA
+    </button>
+  </h2>
 
-    <h2 class="m-3">
-        <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConstantesAnalitica" aria-expanded="false" aria-controls="collapseConstantesAnalitica">
-            CONSTANTES Y ANALÍTICA
-        </button>
-    </h2>
-    
-    <div class="collapse" id="collapseConstantesAnalitica">
+  <div class="collapse" id="collapseConstantesAnalitica">
 
-        <!-- Sección de Constantes -->
-        <h3 class="mt-4">Constantes</h3>
+    <!-- Sección de Constantes -->
+    <h3 class="mt-4">Constantes</h3>
 
-        <label class="fw-semibold" for="temperatura">Temperatura (°C):</label>
-        <input type="number" step="any" id="temperatura" name="temperatura" class="form-control"><br>
+    <label for="temperatura" class="fw-semibold">Temperatura (°C):</label>
+    <input type="number" step="any" id="temperatura" name="temperatura" class="form-control" value="{{formulario.temperatura}}"><br>
 
-        <label class="fw-semibold" for="presion_sistolica">Presión Arterial Sistólica (mmHg):</label>
-	<input type="number" id="presion_sistolica" name="presion_sistolica" class="form-control"><br>
+    <label for="presion_sistolica" class="fw-semibold">Presión Arterial Sistólica (mmHg):</label>
+    <input type="number" id="presion_sistolica" name="presion_sistolica" class="form-control" value="{{formulario.presion_sistolica}}"><br>
 
-	<label class="fw-semibold" for="presion_diastolica">Presión Arterial Diastólica (mmHg):</label>
-	<input type="number" id="presion_diastolica" name="presion_diastolica" class="form-control"><br>
+    <label for="presion_diastolica" class="fw-semibold">Presión Arterial Diastólica (mmHg):</label>
+    <input type="number" id="presion_diastolica" name="presion_diastolica" class="form-control" value="{{formulario.presion_diastolica}}"><br>
 
-	<label class="fw-semibold" for="presion_media">Presión Arterial Media (mmHg):</label>
-	<input type="number" id="presion_media" name="presion_media" class="form-control"><br>
+    <label for="presion_media" class="fw-semibold">Presión Arterial Media (mmHg):</label>
+    <input type="number" id="presion_media" name="presion_media" class="form-control" value="{{formulario.presion_media}}"><br>
 
-        <label class="fw-semibold" for="saturacion_o2">Saturación parcial de O2 (%):</label>
-        <input type="number" id="saturacion_o2" name="saturacion_o2" class="form-control"><br>
+    <label for="saturacion_o2" class="fw-semibold">Saturación parcial de O2 (%):</label>
+    <input type="number" id="saturacion_o2" name="saturacion_o2" class="form-control" value="{{formulario.saturacion_o2}}"><br>
 
-        <label class="fw-semibold" for="frecuencia_respiratoria">Frecuencia respiratoria:</label>
-        <input type="number" id="frecuencia_respiratoria" name="frecuencia_respiratoria" class="form-control"><br>
+    <label for="frecuencia_respiratoria" class="fw-semibold">Frecuencia respiratoria:</label>
+    <input type="number" id="frecuencia_respiratoria" name="frecuencia_respiratoria" class="form-control" value="{{formulario.frecuencia_respiratoria}}"><br>
 
-        <label class="fw-semibold" for="frecuencia_cardiaca">Frecuencia cardiaca:</label>
-        <input type="number" id="frecuencia_cardiaca" name="frecuencia_cardiaca" class="form-control"><br>
+    <label for="frecuencia_cardiaca" class="fw-semibold">Frecuencia cardiaca:</label>
+    <input type="number" id="frecuencia_cardiaca" name="frecuencia_cardiaca" class="form-control" value="{{formulario.frecuencia_cardiaca}}"><br>
 
-        <!-- Sección de Analítica -->
-        <h3 class="mt-4">Analítica</h3>
+    <!-- Sección de Analítica -->
+    <h3 class="mt-4">Analítica</h3>
 
-        <label class="fw-semibold" for="cr">Creatinina (Cr mg/dL):</label>
-        <input type="number" step="any" id="cr" name="cr" class="form-control"><br>
+    <label for="cr" class="fw-semibold">Creatinina (Cr mg/dL):</label>
+    <input type="number" step="any" id="cr" name="cr" class="form-control" value="{{formulario.cr}}"><br>
 
-        <label class="fw-semibold" for="urea">Urea (mg/dL):</label>
-        <input type="number" id="urea" step="any" name="urea" class="form-control"><br>
+    <label for="urea" class="fw-semibold">Urea (mg/dL):</label>
+    <input type="number" step="any" id="urea" name="urea" class="form-control" value="{{formulario.urea}}"><br>
 
-        <label class="fw-semibold" for="got">GOT (mg/dL):</label>
-        <input type="number" id="got" name="got" step="any" class="form-control"><br>
+    <label for="got" class="fw-semibold">GOT (mg/dL):</label>
+    <input type="number" step="any" id="got" name="got" class="form-control" value="{{formulario.got}}"><br>
 
-        <label class="fw-semibold" for="gpt">GPT (mg/dL):</label>
-        <input type="number" id="gpt" name="gpt" step="any" class="form-control"><br>
+    <label for="gpt" class="fw-semibold">GPT (mg/dL):</label>
+    <input type="number" step="any" id="gpt" name="gpt" class="form-control" value="{{formulario.gpt}}"><br>
 
-        <label class="fw-semibold" for="bt">Bilirrubina Total (BT mg/dL):</label>
-        <input type="number" step="any" id="bt" name="bt" class="form-control"><br>
+    <label for="bt" class="fw-semibold">Bilirrubina Total (BT mg/dL):</label>
+    <input type="number" step="any" id="bt" name="bt" class="form-control" value="{{formulario.bt}}"><br>
 
-        <label class="fw-semibold" for="pcr">Proteína C Reactiva (PCR mg/L):</label>
-        <input type="number" id="pcr" step="any"  name="pcr" class="form-control"><br>
+    <label for="pcr" class="fw-semibold">Proteína C Reactiva (PCR mg/L):</label>
+    <input type="number" step="any" id="pcr" name="pcr" class="form-control" value="{{formulario.pcr}}"><br>
 
-        <label class="fw-semibold" for="pct">Procalcitonina (PCT ng/ml):</label>
-        <input type="number" id="pct" step="any"  name="pct" class="form-control"><br>
+    <label for="pct" class="fw-semibold">Procalcitonina (PCT ng/ml):</label>
+    <input type="number" step="any" id="pct" name="pct" class="form-control" value="{{formulario.pct}}"><br>
 
-        <label class="fw-semibold" for="lactico">Láctico: (mmol/L)</label>
-        <input type="number" step="any"  id="lactico" name="lactico" class="form-control"><br>
+    <label for="lactico" class="fw-semibold">Láctico: (mmol/L)</label>
+    <input type="number" step="any" id="lactico" name="lactico" class="form-control" value="{{formulario.lactico}}"><br>
 
-        <label class="fw-semibold" for="ph">pH:</label>
-        <input type="number" step="any" id="ph" name="ph" class="form-control"><br>
+    <label for="ph" class="fw-semibold">pH:</label>
+    <input type="number" step="any" id="ph" name="ph" class="form-control" value="{{formulario.ph}}"><br>
 
-        <label class="fw-semibold" for="bicarbonato">Bicarbonato: (mmol/L)</label>
-        <input type="number" step="any" id="bicarbonato" name="bicarbonato" class="form-control"><br>
+    <label for="bicarbonato" class="fw-semibold">Bicarbonato: (mmol/L)</label>
+    <input type="number" step="any" id="bicarbonato" name="bicarbonato" class="form-control" value="{{formulario.bicarbonato}}"><br>
 
-        <label class="fw-semibold" for="pao2">PaO2: (mmHg)</label>
-        <input type="number" id="pao2" name="pao2" class="form-control"><br>
+    <label for="pao2" class="fw-semibold">PaO₂ (mmHg):</label>
+    <input type="number" id="pao2" name="pao2" class="form-control" value="{{formulario.pao2}}"><br>
 
-        <label class="fw-semibold" for="paco2">PaCO2 (mmHg):</label>
-        <input type="number" id="paco2" name="paco2" class="form-control"><br>
+    <label for="paco2" class="fw-semibold">PaCO₂ (mmHg):</label>
+    <input type="number" id="paco2" name="paco2" class="form-control" value="{{formulario.paco2}}"><br>
 
-        <label class="fw-semibold" for="hemoglobina">Hemoglobina (g/dL):</label>
-        <input type="number" step="any" id="hemoglobina" name="hemoglobina" class="form-control"><br>
+    <label for="hemoglobina" class="fw-semibold">Hemoglobina (g/dL):</label>
+    <input type="number" step="any" id="hemoglobina" name="hemoglobina" class="form-control" value="{{formulario.hemoglobina}}"><br>
 
-        <label class="fw-semibold" for="leucocitos">Leucocitos (x10x3/mcL):</label>
-        <input type="number" id="leucocitos" name="leucocitos" class="form-control"><br>
+    <label for="leucocitos" class="fw-semibold">Leucocitos (x10³/mcL):</label>
+    <input type="number" id="leucocitos" name="leucocitos" class="form-control" value="{{formulario.leucocitos}}"><br>
 
-        <label class="fw-semibold" for="plaquetas">Plaquetas (x10x3/mcL):</label>
-        <input type="number" id="plaquetas" name="plaquetas" class="form-control"><br>
+    <label for="plaquetas" class="fw-semibold">Plaquetas (x10³/mcL):</label>
+    <input type="number" id="plaquetas" name="plaquetas" class="form-control" value="{{formulario.plaquetas}}"><br>
 
-        <label class="fw-semibold" for="inr">INR:</label>
-        <input type="number" step="any" id="inr" name="inr" class="form-control"><br>
+    <label for="inr" class="fw-semibold">INR:</label>
+    <input type="number" step="any" id="inr" name="inr" class="form-control" value="{{formulario.inr}}"><br>
 
-        <label class="fw-semibold" for="tpta">TPTA (s):</label>
-        <input type="number" id="tpta" step="any" name="tpta" class="form-control"><br>
-
-        <label class="fw-semibold" for="actividad_protrombina">Actividad de Protrombina (%):</label>
-        <input type="number" id="actividad_protrombina" name="actividad_protrombina" class="form-control"><br>
-
-    </div>
+    <label for="tpta" class="fw-semibold">TPTA (s):</label>
+    <input type="number" step="any" id="tpta" name="tpta" class="form-control" value="{{formulario.tpta}}"><br>
+<label class="fw-semibold" for="actividad_protrombina">Actividad de Protrombina (%):</label>
+<input type="number" id="actividad_protrombina" name="actividad_protrombina" class="form-control" value="{{formulario.actividad_protrombina}}"><br>
+</div>
 </fieldset>
