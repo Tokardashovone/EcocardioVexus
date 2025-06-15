@@ -18,11 +18,27 @@ app.engine("handlebars", exphbs.engine({
     }
 }));
 
+// helper handlebars
 const handlebars = require("handlebars");
 
+// Helper "equals" (estricta comparación)
 handlebars.registerHelper("equals", function (a, b, options) {
-    return a === b ? options.fn(this) : options.inverse(this);
+  return a === b ? options.fn(this) : options.inverse(this);
 });
+
+// Helper "ifequal" (comparación no estricta, útil si hay tipos distintos)
+handlebars.registerHelper("ifequal", function (a, b, options) {
+  return a == b ? options.fn(this) : options.inverse(this);
+});
+
+// Helper "includes" (para checkboxes múltiples, arrays)
+handlebars.registerHelper("includes", function (array, value) {
+  if (Array.isArray(array)) {
+    return array.includes(value);
+  }
+  return false;
+});
+
 
 
 app.set("view engine", "handlebars");
@@ -247,14 +263,31 @@ app.get("/editar/:id", async (req, res) => {
 
 // Ruta que guarda los cambios de formulario modificados
 
-app.post("/actualizar/:id", async (req, res) => {
-    try {
-        await Formulario.findByIdAndUpdate(req.params.id, req.body);
-        res.redirect("/formulario/" + req.params.id);
-    } catch (error) {
-        console.error("Error al actualizar el formulario:", error);
-        res.status(500).send("Error al actualizar el formulario.");
-    }
+app.post("/actualizar/:id", upload.array("ecocardiografia_imagenes", 10), async (req, res) => {
+  try {
+    const formularioAnterior = await Formulario.findById(req.params.id);
+
+    // Extraer nombres de los nuevos archivos
+    const nuevasImagenes = req.files?.map(file => file.filename) || [];
+
+    // Combinar con las ya existentes (si las hay)
+    const imagenesTotales = [
+      ...(formularioAnterior.ecocardiografia_imagenes || []),
+      ...nuevasImagenes
+    ];
+
+    // Incorporar al cuerpo del formulario
+    const datosActualizados = {
+      ...req.body,
+      ecocardiografia_imagenes: imagenesTotales
+    };
+
+    await Formulario.findByIdAndUpdate(req.params.id, datosActualizados);
+    res.redirect("/formulario/" + req.params.id);
+  } catch (error) {
+    console.error("Error al actualizar el formulario:", error);
+    res.status(500).send("Error al actualizar el formulario.");
+  }
 });
 
 
