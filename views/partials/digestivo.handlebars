@@ -5,118 +5,86 @@
 
 	    <div class="collapse" id="collapseDigestivo">
 
-	    <input type="checkbox" id="hernia_hiato" name="hernia_hiato" value="hernia_hiato" class="form-check-input">
-	    <label for="hernia_hiato" class="form-label fw-semibold fst-italic">Hernia de hiato</label><br>
+<input type="checkbox" id="hernia_hiato" name="hernia_hiato" value="hernia_hiato" class="form-check-input" {{#if formulario.hernia_hiato}}checked{{/if}}>
+<label for="hernia_hiato" class="form-label fw-semibold fst-italic">Hernia de hiato</label><br>
 
-	    <input type="checkbox" id="rge" name="rge" value="rge" class="form-check-input">
-	    <label for="rge" class="form-label fw-semibold fst-italic">Reflujo Gastroesofágico (RGE)</label><br>
+<input type="checkbox" id="rge" name="rge" value="rge" class="form-check-input" {{#if formulario.rge}}checked{{/if}}>
+<label for="rge" class="form-label fw-semibold fst-italic">Reflujo Gastroesofágico (RGE)</label><br>
 
-	    <input type="checkbox" id="enfermedad_ulcerosa" name="enfermedad_ulcerosa" value="enfermedad_ulcerosa" class="form-check-input">
-	    <label for="enfermedad_ulcerosa" class="form-label fw-semibold fst-italic">Enfermedad ulcerosa</label><br>
+<input type="checkbox" id="enfermedad_ulcerosa" name="enfermedad_ulcerosa" value="enfermedad_ulcerosa" class="form-check-input" {{#if formulario.enfermedad_ulcerosa}}checked{{/if}}>
+<label for="enfermedad_ulcerosa" class="form-label fw-semibold fst-italic">Enfermedad ulcerosa</label><br>
 
-	    <p class="fw-semibold fst-italic">Hemorragia digestiva</p>
+<!-- Tipo hemorragia -->
+<select id="tipo_hemorragia" name="tipo_hemorragia" class="form-select">
+  <option value="" {{#unless formulario.tipo_hemorragia}}selected{{/unless}}>Selecciona</option>    
+  <option value="alta" {{#ifequal formulario.tipo_hemorragia "alta"}}selected{{/ifequal}}>Alta</option>
+  <option value="baja" {{#ifequal formulario.tipo_hemorragia "baja"}}selected{{/ifequal}}>Baja</option>
+</select>
 
-	    <div class="row">
-    	       <div class="col-3">
-        	   <label class="form-label text-decoration-underline fst-italic">Tipo:</label>
-    	       </div>
-    	       <div class="col-9">
-        	   <select id="tipo_hemorragia" name="tipo_hemorragia" class="form-select">
-		       <option value="">Selecciona</option>	
-            	       <option value="alta">Alta</option>
-            	       <option value="baja">Baja</option>
-        	   </select>
-    	       </div>
-	     </div>
+<input type="checkbox" id="tratamiento_endoscopico_hd" name="tratamiento_endoscopico_hd" value="tratamiento_endoscopico_hd" class="form-check-input" {{#if formulario.tratamiento_endoscopico_hd}}checked{{/if}}>
+<label for="tratamiento_endoscopico_hd" class="form-label">Tratamiento endoscópico</label><br><br>
 
-	    <input type="checkbox" id="tratamiento_endoscopico_hd" name="tratamiento_endoscopico_hd" value="tratamiento_endoscopico_hd" class="form-check-input">
-	    <label for="tratamiento_endoscopico_hd" class="form-label">Tratamiento endoscópico</label><br><br>
+<!-- Hepatopatía crónica -->
+<select id="causa_hepatopatia" name="causa_hepatopatia" class="form-select">
+  <option value="">Selecciona</option>
+  <option value="autoinmune" {{#ifequal formulario.causa_hepatopatia "autoinmune"}}selected{{/ifequal}}>Autoinmune</option>
+  <option value="etilica" {{#ifequal formulario.causa_hepatopatia "etilica"}}selected{{/ifequal}}>Etílica</option>
+  <option value="virica" {{#ifequal formulario.causa_hepatopatia "virica"}}selected{{/ifequal}}>Vírica</option>
+  <option value="otras" {{#ifequal formulario.causa_hepatopatia "otras"}}selected{{/ifequal}}>Otras</option>
+</select>
 
-<p class="fw-semibold fst-italic">Hepatopatía crónica</p>
-<div class="row">
-    <div class="col-3">
-        <label for="causa_hepatopatia" class="form-label">Causa:</label>
-    </div>
-    <div class="col-9">
-        <select id="causa_hepatopatia" name="causa_hepatopatia" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="autoinmune">Autoinmune</option>
-            <option value="etilica">Etílica</option>
-            <option value="virica">Vírica</option>
-            <option value="otras">Otras</option>
-        </select>
-    </div>
-</div>
-<div class="row mt-2">
-    <div class="col-3">
-        <label for="gravedad_hepatopatia" class="form-label fst-italic">Gravedad:</label>
-    </div>
-    <div class="col-9">
-        <select id="gravedad_hepatopatia" name="gravedad_hepatopatia" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="a">Child-Pugh A</option>
-            <option value="b">Child-Pugh B</option>
-            <option value="c">Child-Pugh C</option>
-        </select>
-    </div>
-</div>
+<select id="gravedad_hepatopatia" name="gravedad_hepatopatia" class="form-select">
+  <option value="">Selecciona</option>
+  <option value="a" {{#ifequal formulario.gravedad_hepatopatia "a"}}selected{{/ifequal}}>Child-Pugh A</option>
+  <option value="b" {{#ifequal formulario.gravedad_hepatopatia "b"}}selected{{/ifequal}}>Child-Pugh B</option>
+  <option value="c" {{#ifequal formulario.gravedad_hepatopatia "c"}}selected{{/ifequal}}>Child-Pugh C</option>
+</select>
 
-<div class="row mt-2">
-    <div class="col-3">
-        <label for="gravedad_meld" class="form-label fst-italic">Gravedad (MELD):</label>
-    </div>
-    <div class="col-9">
-        <select id="gravedad_meld" name="gravedad_meld" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="menos_9">MELD &lt; 9 (Baja gravedad)</option>
-            <option value="10_19">MELD 10 - 19 (Moderada gravedad)</option>
-            <option value="20_29">MELD 20 - 29 (Alta gravedad)</option>
-            <option value="mayor_30">MELD &gt; 30 (Muy alta gravedad)</option>
-        </select>
-    </div>
-</div>
+<select id="gravedad_meld" name="gravedad_meld" class="form-select">
+  <option value="">Selecciona</option>
+  <option value="menos_9" {{#ifequal formulario.gravedad_meld "menos_9"}}selected{{/ifequal}}>MELD &lt; 9</option>
+  <option value="10_19" {{#ifequal formulario.gravedad_meld "10_19"}}selected{{/ifequal}}>10 - 19</option>
+  <option value="20_29" {{#ifequal formulario.gravedad_meld "20_29"}}selected{{/ifequal}}>20 - 29</option>
+  <option value="mayor_30" {{#ifequal formulario.gravedad_meld "mayor_30"}}selected{{/ifequal}}>&gt; 30</option>
+</select>
 
-
-<p class="fw-semibold fst-italic">Varices esofágicas / HDA</p>
-<input type="checkbox" id="tratamiento_endoscopico_varices" name="tratamiento_endoscopico_varices" value="tratamiento_endoscopico_varices" class="form-check-input">
+<input type="checkbox" id="tratamiento_endoscopico_varices" name="tratamiento_endoscopico_varices" value="tratamiento_endoscopico_varices" class="form-check-input" {{#if formulario.tratamiento_endoscopico_varices}}checked{{/if}}>
 <label for="tratamiento_endoscopico_varices" class="form-label">Tratamiento endoscópico</label><br><br>
 
-<input type="checkbox" id="litiasis_biliar" name="litiasis_biliar" value="litiasis_biliar" class="form-check-input">
+<input type="checkbox" id="litiasis_biliar" name="litiasis_biliar" value="litiasis_biliar" class="form-check-input" {{#if formulario.litiasis_biliar}}checked{{/if}}>
 <label for="litiasis_biliar" class="form-label fw-semibold fst-italic">Litiasis biliar</label><br>
 
-<p class="fw-semibold fst-italic">Obstrucción biliar</p>
-<div class="mb-2">
-    <input type="radio" id="intrinseca" name="tipo_obstruccion_biliar" value="intrinseca" class="form-check-input">
-    <label for="intrinseca" class="form-label">Intrínseca</label><span>&nbsp;&nbsp;</span>
-    <input type="radio" id="extrinseca" name="tipo_obstruccion_biliar" value="extrinseca" class="form-check-input">
-    <label for="extrinseca" class="form-label">Extrínseca</label>
-</div>
-<div class="row">
-    <div class="col-3">
-        <label for="tratamiento_obstruccion" class="form-label">Tratamiento:</label>
-    </div>
-    <div class="col-9">
-        <select id="tratamiento_obstruccion" name="tratamiento_obstruccion" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="drenaje">Drenaje biliar</option>
-            <option value="endoscopico">Endoscópico</option>
-            <option value="quirurgico">Quirúrgico</option>
-        </select>
-    </div>
-</div><br>
+<!-- Obstrucción biliar -->
+<input type="radio" id="intrinseca" name="tipo_obstruccion_biliar" value="intrinseca" class="form-check-input" {{#ifequal formulario.tipo_obstruccion_biliar "intrinseca"}}checked{{/ifequal}}>
+<label for="intrinseca" class="form-label">Intrínseca</label><span>&nbsp;&nbsp;</span>
 
-<p class="fw-semibold fst-italic">Pancreatitis</p>
-<input type="radio" id="pancreatitis_aguda" name="tipo_pancreatitis" value="aguda" class="form-check-input">
+<input type="radio" id="extrinseca" name="tipo_obstruccion_biliar" value="extrinseca" class="form-check-input" {{#ifequal formulario.tipo_obstruccion_biliar "extrinseca"}}checked{{/ifequal}}>
+<label for="extrinseca" class="form-label">Extrínseca</label>
+
+<select id="tratamiento_obstruccion" name="tratamiento_obstruccion" class="form-select">
+  <option value="">Selecciona</option>
+  <option value="drenaje" {{#ifequal formulario.tratamiento_obstruccion "drenaje"}}selected{{/ifequal}}>Drenaje biliar</option>
+  <option value="endoscopico" {{#ifequal formulario.tratamiento_obstruccion "endoscopico"}}selected{{/ifequal}}>Endoscópico</option>
+  <option value="quirurgico" {{#ifequal formulario.tratamiento_obstruccion "quirurgico"}}selected{{/ifequal}}>Quirúrgico</option>
+</select>
+
+<!-- Pancreatitis -->
+<input type="radio" id="pancreatitis_aguda" name="tipo_pancreatitis" value="aguda" class="form-check-input" {{#ifequal formulario.tipo_pancreatitis "aguda"}}checked{{/ifequal}}>
 <label for="pancreatitis_aguda" class="form-label">Aguda</label><span>&nbsp;&nbsp;</span>
-<input type="radio" id="pancreatitis_cronica" name="tipo_pancreatitis" value="cronica" class="form-check-input">
+
+<input type="radio" id="pancreatitis_cronica" name="tipo_pancreatitis" value="cronica" class="form-check-input" {{#ifequal formulario.tipo_pancreatitis "cronica"}}checked{{/ifequal}}>
 <label for="pancreatitis_cronica" class="form-label">Crónica</label><br><br>
+
+<!-- Otros digestivo -->
+<input type="text" id="otros_digestivo" name="otros_digestivo" class="form-control" value="{{formulario.otros_digestivo}}">
+
 
 <div class="row">
     <div class="col-1">
         <label for="otros_digestivo" class="form-label fw-semibold fst-italic">Otros:</label>
     </div>
     <div class="col-11">
-        <input type="text" id="otros_digestivo" name="otros_digestivo" class="form-control">
+   	<input type="text" id="otros_digestivo" name="otros_digestivo" class="form-control" value="{{formulario.otros_digestivo}}">
     </div>
 </div>
 </div>
