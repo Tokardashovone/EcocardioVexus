@@ -1,72 +1,75 @@
 <!-- Renales -->
-<p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseRenales" role="button" aria-expanded="false" aria-controls="collapseExample">
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseRenales" role="button" aria-expanded="false" aria-controls="collapseRenales">
     Renales
-  </a></p>
+  </a>
+</p>
+
 <div class="collapse" id="collapseRenales">
-<p class="fw-semibold fst-italic">IRC</p>
-<div class="row mb-2">
+  <p class="fw-semibold fst-italic">IRC</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="grado_irc" class="form-label fst-italic">Grado:</label>
+      <label for="grado_irc" class="form-label fst-italic">Grado:</label>
     </div>
     <div class="col-9">
-        <select id="grado_irc" name="grado_irc" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="leve">Leve</option>
-            <option value="moderada">Moderada</option>
-            <option value="grave">Grave</option>
-        </select>
+      <select id="grado_irc" name="grado_irc" class="form-select">
+        <option value="" {{#unless formulario.grado_irc}}selected{{/unless}}>Selecciona</option>
+        <option value="leve" {{#ifequal formulario.grado_irc "leve"}}selected{{/ifequal}}>Leve</option>
+        <option value="moderada" {{#ifequal formulario.grado_irc "moderada"}}selected{{/ifequal}}>Moderada</option>
+        <option value="grave" {{#ifequal formulario.grado_irc "grave"}}selected{{/ifequal}}>Grave</option>
+      </select>
     </div>
-</div>
+  </div>
 
-<p class="fst-italic">Diálisis</p>
-<div class="row mb-2">
+  <p class="fst-italic">Diálisis</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="tipo_dialisis" class="form-label">Tipo:</label>
+      <label for="tipo_dialisis" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_dialisis" name="tipo_dialisis" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="predialisis">Prediálisis</option>
-            <option value="peritoneal">Peritoneal</option>
-            <option value="fav">FAV</option>
-            <option value="cateter_vascular">Catéter vascular</option>
-        </select>
+      <select id="tipo_dialisis" name="tipo_dialisis" class="form-select">
+        <option value="" {{#unless formulario.tipo_dialisis}}selected{{/unless}}>Selecciona</option>
+        <option value="predialisis" {{#ifequal formulario.tipo_dialisis "predialisis"}}selected{{/ifequal}}>Prediálisis</option>
+        <option value="peritoneal" {{#ifequal formulario.tipo_dialisis "peritoneal"}}selected{{/ifequal}}>Peritoneal</option>
+        <option value="fav" {{#ifequal formulario.tipo_dialisis "fav"}}selected{{/ifequal}}>FAV</option>
+        <option value="cateter_vascular" {{#ifequal formulario.tipo_dialisis "cateter_vascular"}}selected{{/ifequal}}>Catéter vascular</option>
+      </select>
     </div>
-</div>
+  </div>
 
-<div class="row mb-2">
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="diuresis_residual" class="form-label fst-italic">Diuresis residual (ml/24h):</label>
+      <label for="diuresis_residual" class="form-label fst-italic">Diuresis residual (ml/24h):</label>
     </div>
     <div class="col-9">
-        <input type="number" id="diuresis_residual" name="diuresis_residual" class="form-control">
+      <input type="number" id="diuresis_residual" name="diuresis_residual" class="form-control" value="{{formulario.diuresis_residual}}">
     </div>
-</div>
+  </div>
 
-<div class="row mb-2">
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="trasplante_renal" class="form-label fst-italic">Trasplante renal:</label>
+      <label for="trasplante_renal" class="form-label fst-italic">Trasplante renal:</label>
     </div>
     <div class="col-9">
-        <input type="checkbox" id="trasplante_renal" name="trasplante_renal" value="trasplante_renal" class="form-check-input">
+      <input type="checkbox" id="trasplante_renal" name="trasplante_renal" value="trasplante_renal" class="form-check-input" {{#if formulario.trasplante_renal}}checked{{/if}}>
     </div>
-</div>
+  </div>
 
-<div class="row mb-2">
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="valor_cr" class="form-label fst-italic">Valor Cr:</label>
+      <label for="valor_cr" class="form-label fst-italic">Valor Cr:</label>
     </div>
     <div class="col-9">
-        <input type="number" step="any" id="valor_cr" name="valor_cr" class="form-control">
+      <input type="number" step="any" id="valor_cr" name="valor_cr" class="form-control" value="{{formulario.valor_cr}}">
     </div>
-</div>
+  </div>
 
-<div class="row mb-2">
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="otros_renales" class="form-label fw-semibold fst-italic">Otros:</label>
+      <label for="otros_renales" class="form-label fw-semibold fst-italic">Otros:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otros_renales" name="otros_renales" class="form-control">
+      <input type="text" id="otros_renales" name="otros_renales" class="form-control" value="{{formulario.otros_renales}}">
     </div>
-</div>
+  </div>
 </div>

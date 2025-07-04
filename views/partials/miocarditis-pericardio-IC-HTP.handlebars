@@ -1,79 +1,97 @@
-	     <!-- Miocarditis -->
-
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseMiocarditis" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Miocarditis -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseMiocarditis" role="button" aria-expanded="false" aria-controls="collapseMiocarditis">
     Miocarditis
-  </a></p>
+  </a>
+</p>
 
-	      <div class="collapse" id="collapseMiocarditis">
+<div class="collapse" id="collapseMiocarditis">
 
-	      <div class="row py-1">
-                <div class="col-1 ">
-                        <label class="fw-italic" for="fecha_miocarditis">Fecha:</label>
-                </div>
-                <div class="col-3">
-                        <input type="date" id="fecha_miocarditis" name="fecha_miocarditis" class="form-control" >
-                </div>
+  <div class="row py-1">
+    <div class="col-1">
+      <label class="fw-italic" for="fecha_miocarditis">Fecha:</label>
+    </div>
+    <div class="col-3">
+      <input type="date" id="fecha_miocarditis" name="fecha_miocarditis" class="form-control" value="{{formulario.fecha_miocarditis}}">
+    </div>
+  </div>
 
-            </div>
-	    </div>
+</div>
 
-	    <!-- Enfermedad del pericardio -->
-
-            <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseEnfermedadPericardio" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Enfermedad del pericardio -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseEnfermedadPericardio" role="button" aria-expanded="false" aria-controls="collapseEnfermedadPericardio">
     Enfermedad del pericardio
-  </a></p>
+  </a>
+</p>
 
-	    <div class="collapse" id="collapseEnfermedadPericardio">
+<div class="collapse" id="collapseEnfermedadPericardio">
+  <input type="radio" id="pericarditis_aguda" name="enfermedad_pericardio" value="pericarditis_aguda" class="form-check-input" {{#ifequal formulario.enfermedad_pericardio "pericarditis_aguda"}}checked{{/ifequal}}>
+  <label for="pericarditis_aguda" class="form-label">Pericarditis Aguda</label><br>
 
-	    <input type="radio" id="pericarditis_aguda" name="enfermedad_pericardio" value="pericarditis_aguda" class="form-check-input">
-            <label for="pericarditis_aguda" class="form-label">Pericarditis Aguda</label><br>
-            <input type="radio" id="pericarditis_cronica" name="enfermedad_pericardio" value="pericarditis_cronica" class="form-check-input">
-            <label for="pericarditis_cronica" class="form-label">Pericarditis crónica constrictiva</label><br>
-            <input type="radio" id="taponamiento" name="enfermedad_pericardio" value="taponamiento" class="form-check-input">
-            <label for="taponamiento" class="form-label">Taponamiento</label><br><br>
-	    </div>
-	     <!-- Insuficiencia cardiaca -->
+  <input type="radio" id="pericarditis_cronica" name="enfermedad_pericardio" value="pericarditis_cronica" class="form-check-input" {{#ifequal formulario.enfermedad_pericardio "pericarditis_cronica"}}checked{{/ifequal}}>
+  <label for="pericarditis_cronica" class="form-label">Pericarditis crónica constrictiva</label><br>
 
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseInsuficienciaCardiaca" role="button" aria-expanded="false" aria-controls="collapseExample">
+  <input type="radio" id="taponamiento" name="enfermedad_pericardio" value="taponamiento" class="form-check-input" {{#ifequal formulario.enfermedad_pericardio "taponamiento"}}checked{{/ifequal}}>
+  <label for="taponamiento" class="form-label">Taponamiento</label><br><br>
+</div>
+
+<!-- Insuficiencia cardiaca -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseInsuficienciaCardiaca" role="button" aria-expanded="false" aria-controls="collapseInsuficienciaCardiaca">
     Insuficiencia Cardiaca
-  </a></p>
+  </a>
+</p>
 
-	    <div class="collapse" id="collapseInsuficienciaCardiaca">
+<div class="collapse" id="collapseInsuficienciaCardiaca">
 
-             <label class="form-label text-decoration-underline fst-italic">Clase Funcional:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="clase_I" name="clase_funcional" value="clase_I" class="form-check-input">
-            <label for="clase_I" class="form-label">I</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="clase_II" name="clase_funcional" value="clase_II" class="form-check-input">
-            <label for="clase_II" class="form-label">II</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="clase_III" name="clase_funcional" value="clase_III" class="form-check-input">
-            <label for="clase_III" class="form-label">III</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="clase_IV" name="clase_funcional" value="clase_IV" class="form-check-input">
-            <label for="clase_IV" class="form-label">IV</label><br>
-	    <input type="checkbox" id="ortopnea" name="sintomas_IC" value="ortopnea" class="form-check-input">
-            <label for="ortopnea" class="form-label text-decoration-underline fst-italic">Ortopnea</label><br>
-            <input type="checkbox" id="EAP" name="sintomas_IC" value="EAP" class="form-check-input">
-            <label for="EAP" class="form-label text-decoration-underline fst-italic">Edema agudo de pulmón</label><br><br>
+  <label class="form-label text-decoration-underline fst-italic">Clase Funcional:</label>&nbsp;&nbsp;
+  <input type="radio" id="clase_I" name="clase_funcional" value="clase_I" class="form-check-input" {{#ifequal formulario.clase_funcional "clase_I"}}checked{{/ifequal}}>
+  <label for="clase_I" class="form-label">I</label>&nbsp;&nbsp;
 
-	    </div>
+  <input type="radio" id="clase_II" name="clase_funcional" value="clase_II" class="form-check-input" {{#ifequal formulario.clase_funcional "clase_II"}}checked{{/ifequal}}>
+  <label for="clase_II" class="form-label">II</label>&nbsp;&nbsp;
 
-	     <!-- Hipertension Pulmonar -->
+  <input type="radio" id="clase_III" name="clase_funcional" value="clase_III" class="form-check-input" {{#ifequal formulario.clase_funcional "clase_III"}}checked{{/ifequal}}>
+  <label for="clase_III" class="form-label">III</label>&nbsp;&nbsp;
 
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseHipertensionPulmonar" role="button" aria-expanded="false" aria-controls="collapseExample">
+  <input type="radio" id="clase_IV" name="clase_funcional" value="clase_IV" class="form-check-input" {{#ifequal formulario.clase_funcional "clase_IV"}}checked{{/ifequal}}>
+  <label for="clase_IV" class="form-label">IV</label><br>
+
+  <input type="checkbox" id="ortopnea" name="sintomas_IC" value="ortopnea" class="form-check-input" {{#if (includes formulario.sintomas_IC "ortopnea")}}checked{{/if}}>
+  <label for="ortopnea" class="form-label text-decoration-underline fst-italic">Ortopnea</label><br>
+
+  <input type="checkbox" id="EAP" name="sintomas_IC" value="EAP" class="form-check-input" {{#if (includes formulario.sintomas_IC "EAP")}}checked{{/if}}>
+  <label for="EAP" class="form-label text-decoration-underline fst-italic">Edema agudo de pulmón</label><br><br>
+
+</div>
+
+<!-- Hipertensión Pulmonar -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseHipertensionPulmonar" role="button" aria-expanded="false" aria-controls="collapseHipertensionPulmonar">
     Hipertensión Pulmonar
-  </a></p>
+  </a>
+</p>
 
-	     <div class="collapse" id="collapseHipertensionPulmonar">
+<div class="collapse" id="collapseHipertensionPulmonar">
 
-	     <label class="form-label text-decoration-underline fst-italic">Tipo:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="HTP_primaria" name="tipo_HTP" value="HTP_primaria" class="form-check-input">
-            <label for="Primaria" class="form-label">Primaria</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="HTP_secundaria" name="tipo_HTP" value="HTP_secundaria" class="form-check-input">
-            <label for="HTP_secundaria" class="form-label">Secundaria</label><br>
-	      <label class="form-label text-decoration-underline fst-italic">Grado:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="grado_leve" name="grado_HTP" value="grado_leve" class="form-check-input">
-            <label for="grado_leve" class="form-label">Leve</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="grado_moderada" name="grado_HTP" value="grado_moderada" class="form-check-input">
-            <label for="grado_moderada" class="form-label">Moderada</label><span>&nbsp;&nbsp;</span>
-	    <input type="radio" id="grado_severa" name="grado_HTP" value="grado_severa" class="form-check-input">
-            <label for="grado_severa" class="form-label">Severa</label><br><br>
-	    </div>
+  <label class="form-label text-decoration-underline fst-italic">Tipo:</label>&nbsp;&nbsp;
+
+  <input type="radio" id="HTP_primaria" name="tipo_HTP" value="HTP_primaria" class="form-check-input" {{#ifequal formulario.tipo_HTP "HTP_primaria"}}checked{{/ifequal}}>
+  <label for="HTP_primaria" class="form-label">Primaria</label>&nbsp;&nbsp;
+
+  <input type="radio" id="HTP_secundaria" name="tipo_HTP" value="HTP_secundaria" class="form-check-input" {{#ifequal formulario.tipo_HTP "HTP_secundaria"}}checked{{/ifequal}}>
+  <label for="HTP_secundaria" class="form-label">Secundaria</label><br>
+
+  <label class="form-label text-decoration-underline fst-italic">Grado:</label>&nbsp;&nbsp;
+
+  <input type="radio" id="grado_leve" name="grado_HTP" value="grado_leve" class="form-check-input" {{#ifequal formulario.grado_HTP "grado_leve"}}checked{{/ifequal}}>
+  <label for="grado_leve" class="form-label">Leve</label>&nbsp;&nbsp;
+
+  <input type="radio" id="grado_moderada" name="grado_HTP" value="grado_moderada" class="form-check-input" {{#ifequal formulario.grado_HTP "grado_moderada"}}checked{{/ifequal}}>
+  <label for="grado_moderada" class="form-label">Moderada</label>&nbsp;&nbsp;
+
+  <input type="radio" id="grado_severa" name="grado_HTP" value="grado_severa" class="form-check-input" {{#ifequal formulario.grado_HTP "grado_severa"}}checked{{/ifequal}}>
+  <label for="grado_severa" class="form-label">Severa</label><br><br>
+
+</div>

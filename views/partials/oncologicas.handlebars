@@ -1,60 +1,67 @@
-<!-- Oncológicas -->                                                                                                                                                                                
-<p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseOncologicas" role="button" aria-expanded="false" aria-controls="collapseExample">                           
-    Oncológicas                                                                                                                                                                                                    
-  </a></p>                                                                                                                                                                                                         
-<div class="collapse" id="collapseOncologicas">                                                                                                                                                                    
-<p class="fw-semibold fst-italic">Tipo</p>                                                                                                                                                                         
-<div class="row mb-2">                                                                                                                                                                                             
-    <div class="col-3">                                                                                                                                                                                          
-        <label for="tipo_oncologia" class="form-label">Tipo:</label>
-    </div>
-    <div class="col-9">
-        <select id="tipo_oncologia" name="tipo_oncologia" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="pulmon">Pulmón</option>
-            <option value="colon">Colon</option>
-            <option value="prostata">Próstata</option>
-            <option value="mama">Mama</option>
-            <option value="utero">Útero</option>
-            <option value="cervix">Cérvix</option>
-            <option value="vesical">Vesical</option> 
-            <option value="linfoma">Linfoma</option> 
-            <option value="leucemia">Leucemia</option>
-            <option value="sarcoma">Sarcoma</option> 
-            <option value="melanoma">Melanoma</option>
-            <option value="otros_piel">Otros de piel</option>
-        </select>
-    </div>
-</div>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="otros_oncologicos" class="form-label">Otros:</label>
-    </div>
-    <div class="col-9">
-        <input type="text" id="otros_oncologicos" name="otros_oncologicos" class="form-control">
-    </div>
-</div>
+<!-- Oncológicas -->
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseOncologicas" role="button" aria-expanded="false" aria-controls="collapseOncologicas">
+    Oncológicas
+  </a>
+</p>
 
-<p class="fw-semibold fst-italic">Tratamientos coadyuvantes</p>
-<div class="row mb-2">
+<div class="collapse" id="collapseOncologicas">
+
+  <p class="fw-semibold fst-italic">Tipo</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="tratamientos_coadyuvantes" class="form-label">Tratamiento:</label>
+      <label for="tipo_oncologia" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <select id="tratamientos_coadyuvantes" name="tratamientos_coadyuvantes" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="quimioterapia">Quimioterapia</option>
-            <option value="radioterapia">Radioterapia</option>
-            <option value="ambas">Ambas</option>
-        </select>
+      <select id="tipo_oncologia" name="tipo_oncologia" class="form-select">
+        <option value="" {{#unless formulario.tipo_oncologia}}selected{{/unless}}>Selecciona</option>
+        <option value="pulmon" {{#ifequal formulario.tipo_oncologia "pulmon"}}selected{{/ifequal}}>Pulmón</option>
+        <option value="colon" {{#ifequal formulario.tipo_oncologia "colon"}}selected{{/ifequal}}>Colon</option>
+        <option value="prostata" {{#ifequal formulario.tipo_oncologia "prostata"}}selected{{/ifequal}}>Próstata</option>
+        <option value="mama" {{#ifequal formulario.tipo_oncologia "mama"}}selected{{/ifequal}}>Mama</option>
+        <option value="utero" {{#ifequal formulario.tipo_oncologia "utero"}}selected{{/ifequal}}>Útero</option>
+        <option value="cervix" {{#ifequal formulario.tipo_oncologia "cervix"}}selected{{/ifequal}}>Cérvix</option>
+        <option value="vesical" {{#ifequal formulario.tipo_oncologia "vesical"}}selected{{/ifequal}}>Vesical</option>
+        <option value="linfoma" {{#ifequal formulario.tipo_oncologia "linfoma"}}selected{{/ifequal}}>Linfoma</option>
+        <option value="leucemia" {{#ifequal formulario.tipo_oncologia "leucemia"}}selected{{/ifequal}}>Leucemia</option>
+        <option value="sarcoma" {{#ifequal formulario.tipo_oncologia "sarcoma"}}selected{{/ifequal}}>Sarcoma</option>
+        <option value="melanoma" {{#ifequal formulario.tipo_oncologia "melanoma"}}selected{{/ifequal}}>Melanoma</option>
+        <option value="otros_piel" {{#ifequal formulario.tipo_oncologia "otros_piel"}}selected{{/ifequal}}>Otros de piel</option>
+      </select>
     </div>
-</div>
-<div class="row mb-2">
+  </div>
+
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="intervenido" class="form-label">Intervenido:</label>
+      <label for="otros_oncologicos" class="form-label">Otros:</label>
     </div>
     <div class="col-9">
-        <input type="checkbox" id="intervenido" name="intervenido" value="intervenido" class="form-check-input">
+      <input type="text" id="otros_oncologicos" name="otros_oncologicos" class="form-control" value="{{formulario.otros_oncologicos}}">
     </div>
-</div>
+  </div>
+
+  <p class="fw-semibold fst-italic">Tratamientos coadyuvantes</p>
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="tratamientos_coadyuvantes" class="form-label">Tratamiento:</label>
+    </div>
+    <div class="col-9">
+      <select id="tratamientos_coadyuvantes" name="tratamientos_coadyuvantes" class="form-select">
+        <option value="" {{#unless formulario.tratamientos_coadyuvantes}}selected{{/unless}}>Selecciona</option>
+        <option value="quimioterapia" {{#ifequal formulario.tratamientos_coadyuvantes "quimioterapia"}}selected{{/ifequal}}>Quimioterapia</option>
+        <option value="radioterapia" {{#ifequal formulario.tratamientos_coadyuvantes "radioterapia"}}selected{{/ifequal}}>Radioterapia</option>
+        <option value="ambas" {{#ifequal formulario.tratamientos_coadyuvantes "ambas"}}selected{{/ifequal}}>Ambas</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="intervenido" class="form-label">Intervenido:</label>
+    </div>
+    <div class="col-9">
+      <input type="checkbox" id="intervenido" name="intervenido" value="intervenido" class="form-check-input" {{#if formulario.intervenido}}checked{{/if}}>
+    </div>
+  </div>
+
 </div>

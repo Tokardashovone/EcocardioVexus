@@ -9,11 +9,11 @@
         <label for="tipo_cefalea" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_cefalea" name="tipo_cefalea" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="migraña">Migraña</option>
-            <option value="tensional">Tensional</option>
-        </select>
+<select id="tipo_cefalea" name="tipo_cefalea" class="form-select">
+  <option value="" {{#unless formulario.tipo_cefalea}}selected{{/unless}}>Selecciona</option>
+  <option value="migraña" {{#ifequal formulario.tipo_cefalea "migraña"}}selected{{/ifequal}}>Migraña</option>
+  <option value="tensional" {{#ifequal formulario.tipo_cefalea "tensional"}}selected{{/ifequal}}>Tensional</option>
+</select>
     </div>
 </div>
 <div class="row mb-2">
@@ -21,7 +21,7 @@
         <label for="otras_cefalea" class="form-label">Otras:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otras_cefalea" name="otras_cefalea" class="form-control">
+       <input type="text" id="otras_cefalea" name="otras_cefalea" class="form-control" value="{{formulario.otras_cefalea}}">
     </div>
 </div>
 
@@ -31,12 +31,12 @@
         <label for="tipo_epilepsia" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_epilepsia" name="tipo_epilepsia" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="generalizadas">Crisis generalizadas</option>
-            <option value="parciales">Crisis parciales</option>
-            <option value="pseudocrisis">Pseudocrisis</option>
-        </select>
+<select id="tipo_epilepsia" name="tipo_epilepsia" class="form-select">
+  <option value="" {{#unless formulario.tipo_epilepsia}}selected{{/unless}}>Selecciona</option>
+  <option value="generalizadas" {{#ifequal formulario.tipo_epilepsia "generalizadas"}}selected{{/ifequal}}>Crisis generalizadas</option>
+  <option value="parciales" {{#ifequal formulario.tipo_epilepsia "parciales"}}selected{{/ifequal}}>Crisis parciales</option>
+  <option value="pseudocrisis" {{#ifequal formulario.tipo_epilepsia "pseudocrisis"}}selected{{/ifequal}}>Pseudocrisis</option>
+</select>
     </div>
 </div>
 <div class="row mb-2">
@@ -44,7 +44,7 @@
         <label for="tratamiento_epilepsia" class="form-label">Tratamiento:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="tratamiento_epilepsia" name="tratamiento_epilepsia" class="form-control">
+       <input type="text" id="tratamiento_epilepsia" name="tratamiento_epilepsia" class="form-control" value="{{formulario.tratamiento_epilepsia}}">
     </div>
 </div>
 <div class="row mb-2">
@@ -52,20 +52,20 @@
         <label for="ultima_crisis" class="form-label">Última crisis:</label>
     </div>
     <div class="col-9">
-        <input type="date" id="ultima_crisis" name="ultima_crisis" class="form-control">
+	<input type="date" id="ultima_crisis" name="ultima_crisis" class="form-control" value="{{formulario.ultima_crisis}}">
     </div>
 </div>
 
-<input type="checkbox" id="parkinson" name="parkinson" value="parkinson" class="form-check-input">
+<input type="checkbox" id="parkinson" name="parkinson" value="parkinson" class="form-check-input" {{#if formulario.parkinson}}checked{{/if}}>
 <label for="parkinson" class="form-label fw-semibold fst-italic">Parkinson</label><br>
 
-<input type="checkbox" id="miastenia_gravis" name="miastenia_gravis" value="miastenia_gravis" class="form-check-input">
+<input type="checkbox" id="miastenia_gravis" name="miastenia_gravis" value="miastenia_gravis" class="form-check-input" {{#if formulario.miastenia_gravis}}checked{{/if}}>
 <label for="miastenia_gravis" class="form-label fw-semibold fst-italic">Miastenia Gravis</label><br>
 
-<input type="checkbox" id="esclerosis_multiple" name="esclerosis_multiple" value="esclerosis_multiple" class="form-check-input">
+<input type="checkbox" id="esclerosis_multiple" name="esclerosis_multiple" value="esclerosis_multiple" class="form-check-input" {{#if formulario.esclerosis_multiple}}checked{{/if}}>
 <label for="esclerosis_multiple" class="form-label fw-semibold fst-italic">Esclerosis múltiple</label><br>
 
-<input type="checkbox" id="ela" name="ela" value="ela" class="form-check-input">
+<input type="checkbox" id="ela" name="ela" value="ela" class="form-check-input" {{#if formulario.ela}}checked{{/if}}>
 <label for="ela" class="form-label fw-semibold fst-italic">ELA</label><br>
 
 <p class="fw-semibold fst-italic">Distrofias musculares</p>
@@ -74,11 +74,11 @@
         <label for="tipo_distrofias" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_distrofias" name="tipo_distrofias" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="becker">Becker</option>
-            <option value="duchenne">Duchenne</option>
-        </select>
+<select id="tipo_distrofias" name="tipo_distrofias" class="form-select">
+  <option value="" {{#unless formulario.tipo_distrofias}}selected{{/unless}}>Selecciona</option>
+  <option value="becker" {{#ifequal formulario.tipo_distrofias "becker"}}selected{{/ifequal}}>Becker</option>
+  <option value="duchenne" {{#ifequal formulario.tipo_distrofias "duchenne"}}selected{{/ifequal}}>Duchenne</option>
+</select>
     </div>
 </div>
 <div class="row mb-2">
@@ -86,11 +86,11 @@
         <label for="otras_distrofias" class="form-label">Otras:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otras_distrofias" name="otras_distrofias" class="form-control">
+       <input type="text" id="otras_distrofias" name="otras_distrofias" class="form-control" value="{{formulario.otras_distrofias}}">
     </div>
 </div>
 
-<input type="checkbox" id="otras_miopatias" name="otras_miopatias" value="otras_miopatias" class="form-check-input">
+<input type="checkbox" id="otras_miopatias" name="otras_miopatias" value="otras_miopatias" class="form-check-input" {{#if formulario.otras_miopatias}}checked{{/if}}>
 <label for="otras_miopatias" class="form-label fw-semibold fst-italic">Otras miopatías</label><br>
 
 <p class="fw-semibold fst-italic">TCE</p>
@@ -99,13 +99,13 @@
         <label for="secuelas_tce" class="form-label">Secuelas:</label>
     </div>
     <div class="col-9">
-        <select id="secuelas_tce" name="secuelas_tce" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="afasia_disartria">Afasia / disartria</option>
-            <option value="deficit_cognitivos">Déficit cognitivos</option>
-            <option value="hemiparesia">Hemiparesia</option>
-            <option value="paresia_facial">Paresia facial</option>
-        </select>
+      <select id="secuelas_tce" name="secuelas_tce" class="form-select">
+  <option value="" {{#unless formulario.secuelas_tce}}selected{{/unless}}>Selecciona</option>
+  <option value="afasia_disartria" {{#ifequal formulario.secuelas_tce "afasia_disartria"}}selected{{/ifequal}}>Afasia / disartria</option>
+  <option value="deficit_cognitivos" {{#ifequal formulario.secuelas_tce "deficit_cognitivos"}}selected{{/ifequal}}>Déficit cognitivos</option>
+  <option value="hemiparesia" {{#ifequal formulario.secuelas_tce "hemiparesia"}}selected{{/ifequal}}>Hemiparesia</option>
+  <option value="paresia_facial" {{#ifequal formulario.secuelas_tce "paresia_facial"}}selected{{/ifequal}}>Paresia facial</option>
+</select>
     </div>
 </div>
 <div class="row mb-2">
@@ -113,7 +113,7 @@
         <label for="otras_secuelas_tce" class="form-label">Otras:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otras_secuelas_tce" name="otras_secuelas_tce" class="form-control">
+       <input type="text" id="otras_secuelas_tce" name="otras_secuelas_tce" class="form-control" value="{{formulario.otras_secuelas_tce}}">
     </div>
 </div>
 
@@ -123,11 +123,11 @@
         <label for="secuelas_medular" class="form-label">Secuelas:</label>
     </div>
     <div class="col-9">
-        <select id="secuelas_medular" name="secuelas_medular" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="paraplejia">Paraplejia</option>
-            <option value="tetraplejia">Tetraplejia</option>
-        </select>
+<select id="secuelas_medular" name="secuelas_medular" class="form-select">
+  <option value="" {{#unless formulario.secuelas_medular}}selected{{/unless}}>Selecciona</option>
+  <option value="paraplejia" {{#ifequal formulario.secuelas_medular "paraplejia"}}selected{{/ifequal}}>Paraplejia</option>
+  <option value="tetraplejia" {{#ifequal formulario.secuelas_medular "tetraplejia"}}selected{{/ifequal}}>Tetraplejia</option>
+</select>
     </div>
 </div>
 <div class="row mb-2">
@@ -135,23 +135,23 @@
         <label for="otros_secuelas_medular" class="form-label">Otros:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otros_secuelas_medular" name="otros_secuelas_medular" class="form-control">
+       <input type="text" id="otros_secuelas_medular" name="otros_secuelas_medular" class="form-control" value="{{formulario.otros_secuelas_medular}}">
     </div>
 </div>
 
-<input type="checkbox" id="hidrocefalia" name="hidrocefalia" value="hidrocefalia" class="form-check-input">
+<input type="checkbox" id="hidrocefalia" name="hidrocefalia" value="hidrocefalia" class="form-check-input" {{#if formulario.hidrocefalia}}checked{{/if}}>
 <label for="hidrocefalia" class="form-label fw-semibold fst-italic">Hidrocefalia</label><br>
 
-<input type="checkbox" id="neoplasia" name="neoplasia" value="neoplasia" class="form-check-input">
+<input type="checkbox" id="neoplasia" name="neoplasia" value="neoplasia" class="form-check-input" {{#if formulario.neoplasia}}checked{{/if}}>
 <label for="neoplasia" class="form-label fw-semibold fst-italic">Neoplasia</label><br>
 
-<input type="checkbox" id="hemorragia_intracraneal" name="hemorragia_intracraneal" value="hemorragia_intracraneal" class="form-check-input">
+<input type="checkbox" id="hemorragia_intracraneal" name="hemorragia_intracraneal" value="hemorragia_intracraneal" class="form-check-input" {{#if formulario.hemorragia_intracraneal}}checked{{/if}}>
 <label for="hemorragia_intracraneal" class="form-label fw-semibold fst-italic">Hemorragia intracraneal</label><br>
 
-<input type="checkbox" id="mielomeningocele" name="mielomeningocele" value="mielomeningocele" class="form-check-input">
+<input type="checkbox" id="mielomeningocele" name="mielomeningocele" value="mielomeningocele" class="form-check-input" {{#if formulario.mielomeningocele}}checked{{/if}}>
 <label for="mielomeningocele" class="form-label fw-semibold fst-italic">Mielomeningocele</label><br>
 
-<input type="checkbox" id="paralisis_cerebral" name="paralisis_cerebral" value="paralisis_cerebral" class="form-check-input">
+<input type="checkbox" id="paralisis_cerebral" name="paralisis_cerebral" value="paralisis_cerebral" class="form-check-input" {{#if formulario.paralisis_cerebral}}checked{{/if}}>
 <label for="paralisis_cerebral" class="form-label fw-semibold fst-italic">Parálisis cerebral</label><br>
 
 <div class="row mb-2">
@@ -159,7 +159,7 @@
         <label for="otros_neurologicas" class="form-label fw-semibold fst-italic">Otros:</label>
     </div>
     <div class="col-11">
-        <input type="text" id="otros_neurologicas" name="otros_neurologicas" class="form-control">
+	<input type="text" id="otros_neurologicas" name="otros_neurologicas" class="form-control" value="{{formulario.otros_neurologicas}}">
     </div>
 </div>
 </div>

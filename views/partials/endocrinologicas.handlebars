@@ -1,62 +1,72 @@
-<!-- Endocrinológicas -->                                                                                                                                                                                          
-<p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseEndocrinologicas" role="button" aria-expanded="false" aria-controls="collapseExample">                      
-    Endocrinológicas                                                                                                                                                                                               
-  </a></p>                                                                                                                                                                                                         
-<div class="collapse" id="collapseEndocrinologicas">                                                                                                                                                               
-<p class="fw-semibold fst-italic">Hipertiroidismo</p>                                                                                                                                                              
-<div class="row mb-2">                                                                                                                                                                                             
-    <div class="col-3">                                                                                                                                                                                            
-        <label for="tipo_hipertiroidismo" class="form-label">Tipo:</label>                                                                                                                                         
-    </div>                                                                                                                                                                                                         
-    <div class="col-9">                                                                                                                                                                                            
-        <select id="tipo_hipertiroidismo" name="tipo_hipertiroidismo" class="form-select">                                                                                                                         
-	    <option value="">Selecciona</option>
-            <option value="adenoma_toxico">Adenoma tóxico</option>                                                                                                                                                 
-            <option value="bocio_toxico_multinodular">Bocio tóxico multinodular</option>                                                                                                                           
-            <option value="enfermedad_graves">Enfermedad de Graves</option>                                                                                                                                        
-        </select>                                                                                                                                                                                                  
-    </div>                                                                                                                                                                                                         
-</div>    
-<div class="row mb-2">
-    <div class="col-3">                             
-        <label for="otras_hipertiroidismo" class="form-label">Otros:</label>                                     
-    </div>                                                                                                       
-    <div class="col-9">                             
-        <input type="text" id="otras_hipertiroidismo" name="otras_hipertiroidismo" class="form-control">             </div>     
-</div>                                                                                                           
-<div class="row mb-2">                              
-    <div class="col-3">                                                                                                  <label for="intervenido" class="form-label">Intervenido:</label>                                                                                                                                           
-    </div>                                                                                                       
-    <div class="col-9">                             
-        <input type="checkbox" id="intervenido" name="intervenido" value="intervenido" class="form-check-input">     </div>
-</div>                                                                                                           
+<!-- Endocrinológicas -->
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseEndocrinologicas" role="button" aria-expanded="false" aria-controls="collapseEndocrinologicas">
+    Endocrinológicas
+  </a>
+</p>
+<div class="collapse" id="collapseEndocrinologicas">
 
-<input type="checkbox" id="hipotiroidismo" name="hipotiroidismo" value="hipotiroidismo" class="form-check-input">
-<label for="hipotiroidismo" class="form-label fw-semibold fst-italic">Hipotiroidismo</label><br>
+  <p class="fw-semibold fst-italic">Hipertiroidismo</p>
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="tipo_hipertiroidismo" class="form-label">Tipo:</label>
+    </div>
+    <div class="col-9">
+      <select id="tipo_hipertiroidismo" name="tipo_hipertiroidismo" class="form-select">
+        <option value="" {{#unless formulario.tipo_hipertiroidismo}}selected{{/unless}}>Selecciona</option>
+        <option value="adenoma_toxico" {{#ifequal formulario.tipo_hipertiroidismo "adenoma_toxico"}}selected{{/ifequal}}>Adenoma tóxico</option>
+        <option value="bocio_toxico_multinodular" {{#ifequal formulario.tipo_hipertiroidismo "bocio_toxico_multinodular"}}selected{{/ifequal}}>Bocio tóxico multinodular</option>
+        <option value="enfermedad_graves" {{#ifequal formulario.tipo_hipertiroidismo "enfermedad_graves"}}selected{{/ifequal}}>Enfermedad de Graves</option>
+      </select>
+    </div>
+  </div>
 
-<input type="checkbox" id="hiperparatiroidismo" name="hiperparatiroidismo" value="hiperparatiroidismo" class="form-check-input">
-<label for="hiperparatiroidismo" class="form-label fw-semibold fst-italic">Hiperparatiroidismo</label><br>
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="otras_hipertiroidismo" class="form-label">Otros:</label>
+    </div>
+    <div class="col-9">
+      <input type="text" id="otras_hipertiroidismo" name="otras_hipertiroidismo" class="form-control" value="{{formulario.otras_hipertiroidismo}}">
+    </div>
+  </div>
 
-<input type="checkbox" id="hipoparatiroidismo" name="hipoparatiroidismo" value="hipoparatiroidismo" class="form-check-input"><label for="hipoparatiroidismo" class="form-label fw-semibold fst-italic">Hipoparatiroidismo</label><br>                                                                                                           
-                                                                                                                 
-<input type="checkbox" id="diabetes_insipida" name="diabetes_insipida" value="diabetes_insipida" class="form-check-input">
-<label for="diabetes_insipida" class="form-label fw-semibold fst-italic">Diabetes insípida</label><br>                                                                                                             
-                            
-<input type="checkbox" id="ssiadh" name="ssiadh" value="ssiadh" class="form-check-input">           
-<label for="ssiadh" class="form-label fw-semibold fst-italic">SSIADH</label><br> 
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="intervenido" class="form-label">Intervenido:</label>
+    </div>
+    <div class="col-9">
+      <input type="checkbox" id="intervenido" name="intervenido" value="intervenido" class="form-check-input" {{#if formulario.intervenido}}checked{{/if}}>
+    </div>
+  </div>
 
-<input type="checkbox" id="feocromocitoma" name="feocromocitoma" value="feocromocitoma" class="form-check-input">                                                                                                  
-<label for="feocromocitoma" class="form-label fw-semibold fst-italic">Feocromocitoma</label><br>                                                                                                                   
+  <input type="checkbox" id="hipotiroidismo" name="hipotiroidismo" value="hipotiroidismo" class="form-check-input" {{#if formulario.hipotiroidismo}}checked{{/if}}>
+  <label for="hipotiroidismo" class="form-label fw-semibold fst-italic">Hipotiroidismo</label><br>
 
-<input type="checkbox" id="tumor_carcinoide" name="tumor_carcinoide" value="tumor_carcinoide" class="form-check-input">
-<label for="tumor_carcinoide" class="form-label fw-semibold fst-italic">Tumor carcinoide</label><br>                                                                                                               
+  <input type="checkbox" id="hiperparatiroidismo" name="hiperparatiroidismo" value="hiperparatiroidismo" class="form-check-input" {{#if formulario.hiperparatiroidismo}}checked{{/if}}>
+  <label for="hiperparatiroidismo" class="form-label fw-semibold fst-italic">Hiperparatiroidismo</label><br>
 
-<div class="row mb-2">                              
-    <div class="col-1">                             
-        <label for="otros_endocrinologicas" class="form-label fw-semibold fst-italic">Otros:</label>                                                                                                               
-    </div>                                          
-    <div class="col-11">                            
-        <input type="text" id="otros_endocrinologicas" name="otros_endocrinologicas" class="form-control">                                                                                                         
-    </div>                                          
-</div>                                              
-</div>   
+  <input type="checkbox" id="hipoparatiroidismo" name="hipoparatiroidismo" value="hipoparatiroidismo" class="form-check-input" {{#if formulario.hipoparatiroidismo}}checked{{/if}}>
+  <label for="hipoparatiroidismo" class="form-label fw-semibold fst-italic">Hipoparatiroidismo</label><br>
+
+  <input type="checkbox" id="diabetes_insipida" name="diabetes_insipida" value="diabetes_insipida" class="form-check-input" {{#if formulario.diabetes_insipida}}checked{{/if}}>
+  <label for="diabetes_insipida" class="form-label fw-semibold fst-italic">Diabetes insípida</label><br>
+
+  <input type="checkbox" id="ssiadh" name="ssiadh" value="ssiadh" class="form-check-input" {{#if formulario.ssiadh}}checked{{/if}}>
+  <label for="ssiadh" class="form-label fw-semibold fst-italic">SSIADH</label><br>
+
+  <input type="checkbox" id="feocromocitoma" name="feocromocitoma" value="feocromocitoma" class="form-check-input" {{#if formulario.feocromocitoma}}checked{{/if}}>
+  <label for="feocromocitoma" class="form-label fw-semibold fst-italic">Feocromocitoma</label><br>
+
+  <input type="checkbox" id="tumor_carcinoide" name="tumor_carcinoide" value="tumor_carcinoide" class="form-check-input" {{#if formulario.tumor_carcinoide}}checked{{/if}}>
+  <label for="tumor_carcinoide" class="form-label fw-semibold fst-italic">Tumor carcinoide</label><br>
+
+  <div class="row mb-2">
+    <div class="col-1">
+      <label for="otros_endocrinologicas" class="form-label fw-semibold fst-italic">Otros:</label>
+    </div>
+    <div class="col-11">
+      <input type="text" id="otros_endocrinologicas" name="otros_endocrinologicas" class="form-control" value="{{formulario.otros_endocrinologicas}}">
+    </div>
+  </div>
+
+</div>

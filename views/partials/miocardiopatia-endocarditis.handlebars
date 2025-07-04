@@ -1,84 +1,93 @@
-
-	    <!-- Miocardiopatía -->
-
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseMiocardiopatia" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Miocardiopatía -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseMiocardiopatia" role="button" aria-expanded="false" aria-controls="collapseMiocardiopatia">
     Miocardiopatía
-  </a></p>
+  </a>
+</p>
 
-	     <div class="collapse" id="collapseMiocardiopatia">
+<div class="collapse" id="collapseMiocardiopatia">
 
-	     <label class="form-label text-decoration-underline fst-italic">Dilatada:</label><br>
-            <input type="radio" id="isquemica" name="dilatada" value="isquemica" class="form-check-input">
-            <label for="isquemica" class="form-label">Isquemica</label><br>
-            <input type="radio" id="etilica" name="dilatada" value="etilica" class="form-check-input">
-            <label for="etilica" class="form-label">Etílica</label><br>
-            <input type="radio" id="por_conectivopatia" name="dilatada" value="por_conectivopatia" class="form-check-input">
-            <label for="por_conectivopatia" class="form-label">Asociada a conectivopatía</label><br>
-	    <input type="radio" id="idiopatica" name="dilatada" value="idiopatica" class="form-check-input">
-            <label for="etilica" class="form-label">Idiopática</label><br>
-            <input type="radio" id="miocarditis" name="dilatada" value="por_miocarditis" class="form-check-input">
-            <label for="por_miocarditis" class="form-label">miocarditis</label><br> 
+  <label class="form-label text-decoration-underline fst-italic">Dilatada:</label><br>
 
-	    <div class="row">
-                <div class="col-1">
-			<input type="radio" id="otros" name="dilatada" value="por_otros" class="form-check-input">
-                        <label class="form-label" for="por_otros">Otros:</label>
-                </div>
-                <div class="col-8">
-                        <input type="text" id="otros_input_text" name="dilatada_input" class="form-control">
-                </div>
-            </div>
+  <input type="radio" id="isquemica" name="dilatada" value="isquemica" class="form-check-input" {{#ifequal formulario.dilatada "isquemica"}}checked{{/ifequal}}>
+  <label for="isquemica" class="form-label">Isquémica</label><br>
 
-	    <br>
-   	    
-	    <label class="form-label text-decoration-underline fst-italic">Hipertrófica Obstructiva:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="hipertrofica_obstructiva_si" name="hipertrofica_obstructiva" value="hipertrofica_obstructiva_si" class="form-check-input">
-            <label for="hipertrofica_obstructiva_si" class="form-label">Si</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="hipertrofica_obstructiva_no" name="hipertrofica_obstructiva" value="hipertrofica_obstructiva_no" class="form-check-input">
-            <label for="hipertrofica_obstructiva_no" class="form-label">No</label>
-            <br>
+  <input type="radio" id="etilica" name="dilatada" value="etilica" class="form-check-input" {{#ifequal formulario.dilatada "etilica"}}checked{{/ifequal}}>
+  <label for="etilica" class="form-label">Etílica</label><br>
 
-	    <label class="form-label text-decoration-underline fst-italic">Restrictiva:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="restrictiva_si" name="restrictiva" value="restrictiva_si" class="form-check-input">
-            <label for="restrictiva_si" class="form-label">Si</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="restrictiva_no" name="restrictiva" value="restrictiva_no" class="form-check-input">
-            <label for="restrictiva_no" class="form-label">No</label>
+  <input type="radio" id="por_conectivopatia" name="dilatada" value="por_conectivopatia" class="form-check-input" {{#ifequal formulario.dilatada "por_conectivopatia"}}checked{{/ifequal}}>
+  <label for="por_conectivopatia" class="form-label">Asociada a conectivopatía</label><br>
 
-	    </div>
+  <input type="radio" id="idiopatica" name="dilatada" value="idiopatica" class="form-check-input" {{#ifequal formulario.dilatada "idiopatica"}}checked{{/ifequal}}>
+  <label for="idiopatica" class="form-label">Idiopática</label><br>
+
+  <input type="radio" id="miocarditis" name="dilatada" value="por_miocarditis" class="form-check-input" {{#ifequal formulario.dilatada "por_miocarditis"}}checked{{/ifequal}}>
+  <label for="miocarditis" class="form-label">Miocarditis</label><br>
+
+  <div class="row">
+    <div class="col-1">
+      <input type="radio" id="otros" name="dilatada" value="por_otros" class="form-check-input" {{#ifequal formulario.dilatada "por_otros"}}checked{{/ifequal}}>
+      <label class="form-label" for="otros">Otros:</label>
+    </div>
+    <div class="col-8">
+      <input type="text" id="otros_input_text" name="dilatada_input" class="form-control" value="{{formulario.dilatada_input}}">
+    </div>
+  </div>
+
+  <br>
+
+  <label class="form-label text-decoration-underline fst-italic">Hipertrófica Obstructiva:</label>&nbsp;&nbsp;
+  <input type="radio" id="hipertrofica_obstructiva_si" name="hipertrofica_obstructiva" value="hipertrofica_obstructiva_si" class="form-check-input" {{#ifequal formulario.hipertrofica_obstructiva "hipertrofica_obstructiva_si"}}checked{{/ifequal}}>
+  <label for="hipertrofica_obstructiva_si" class="form-label">Sí</label>&nbsp;&nbsp;
+  <input type="radio" id="hipertrofica_obstructiva_no" name="hipertrofica_obstructiva" value="hipertrofica_obstructiva_no" class="form-check-input" {{#ifequal formulario.hipertrofica_obstructiva "hipertrofica_obstructiva_no"}}checked{{/ifequal}}>
+  <label for="hipertrofica_obstructiva_no" class="form-label">No</label><br>
+
+  <label class="form-label text-decoration-underline fst-italic">Restrictiva:</label>&nbsp;&nbsp;
+  <input type="radio" id="restrictiva_si" name="restrictiva" value="restrictiva_si" class="form-check-input" {{#ifequal formulario.restrictiva "restrictiva_si"}}checked{{/ifequal}}>
+  <label for="restrictiva_si" class="form-label">Sí</label>&nbsp;&nbsp;
+  <input type="radio" id="restrictiva_no" name="restrictiva" value="restrictiva_no" class="form-check-input" {{#ifequal formulario.restrictiva "restrictiva_no"}}checked{{/ifequal}}>
+  <label for="restrictiva_no" class="form-label">No</label>
+
+</div>
             
-
-	     <!-- Endocarditis -->
-
-             <p class="fw-semibold fst-italic"><a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseEndocarditis" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Endocarditis -->
+<p class="fw-semibold fst-italic">
+  <a class="text-reset text-decoration-none" data-bs-toggle="collapse" href="#collapseEndocarditis" role="button" aria-expanded="false" aria-controls="collapseEndocarditis">
     Endocarditis
-  </a></p>
+  </a>
+</p>
 
-	     <div class="collapse" id="collapseEndocarditis">
+<div class="collapse" id="collapseEndocarditis">
 
-             <label class="form-label text-decoration-underline fst-italic">Afectación valvular:</label><br>
-            <input type="checkbox" id="aortica" name="afectacion_valvular" value="aortica" class="form-check-input">
-            <label for="aortica" class="form-label">Aórtica</label><br>
-            <input type="checkbox" id="mitral" name="afectacion_valvular" value="mitral" class="form-check-input">
-            <label for="Mitral" class="form-label">Mitral</label><br>
-            <input type="checkbox" id="pulmonar" name="afectacion_valvular" value="pulmonar" class="form-check-input">
-            <label for="pulmonar" class="form-label">Pulmonar</label><br>
-            <input type="checkbox" id="tricuspidea" name="afectacion_valvular" value="tricuspidea" class="form-check-input">
-            <label for="Tricuspidea" class="form-label">Tricuspídea</label><br>
-           
-	    <label class="form-label text-decoration-underline fst-italic">Sustitución valvular:</label><br>
-            <input type="radio" id="biologica" name="sustitucion_valvular" value="biologica" class="form-check-input">
-            <label for="biologica" class="form-label">Biológica</label><br>
-            <input type="radio" id="mecanica" name="sustitucion_valvular" value="mecanica" class="form-check-input">
-            <label for="Mecánica" class="form-label">Mecánica</label><br>
+  <label class="form-label text-decoration-underline fst-italic">Afectación valvular:</label><br>
 
-	    <div class="row py-1">
-                <div class="col-1 ">
-                        <label class="fw-italic" for="fecha_valvula">Fecha:</label>
-                </div>
-                <div class="col-3">
-                        <input type="date" id="fecha_valvula" name="fecha_valvula" class="form-control" >
-                </div>
+  <input type="checkbox" id="aortica" name="afectacion_valvular" value="aortica" class="form-check-input" {{#if (includes formulario.afectacion_valvular "aortica")}}checked{{/if}}>
+  <label for="aortica" class="form-label">Aórtica</label><br>
 
-            </div>
-	    </div>
+  <input type="checkbox" id="mitral" name="afectacion_valvular" value="mitral" class="form-check-input" {{#if (includes formulario.afectacion_valvular "mitral")}}checked{{/if}}>
+  <label for="mitral" class="form-label">Mitral</label><br>
 
+  <input type="checkbox" id="pulmonar" name="afectacion_valvular" value="pulmonar" class="form-check-input" {{#if (includes formulario.afectacion_valvular "pulmonar")}}checked{{/if}}>
+  <label for="pulmonar" class="form-label">Pulmonar</label><br>
+
+  <input type="checkbox" id="tricuspidea" name="afectacion_valvular" value="tricuspidea" class="form-check-input" {{#if (includes formulario.afectacion_valvular "tricuspidea")}}checked{{/if}}>
+  <label for="tricuspidea" class="form-label">Tricuspídea</label><br>
+
+  <label class="form-label text-decoration-underline fst-italic">Sustitución valvular:</label><br>
+
+  <input type="radio" id="biologica" name="sustitucion_valvular" value="biologica" class="form-check-input" {{#ifequal formulario.sustitucion_valvular "biologica"}}checked{{/ifequal}}>
+  <label for="biologica" class="form-label">Biológica</label><br>
+
+  <input type="radio" id="mecanica" name="sustitucion_valvular" value="mecanica" class="form-check-input" {{#ifequal formulario.sustitucion_valvular "mecanica"}}checked{{/ifequal}}>
+  <label for="mecanica" class="form-label">Mecánica</label><br>
+
+  <div class="row py-1">
+    <div class="col-1">
+      <label class="fw-italic" for="fecha_valvula">Fecha:</label>
+    </div>
+    <div class="col-3">
+      <input type="date" id="fecha_valvula" name="fecha_valvula" class="form-control" value="{{formulario.fecha_valvula}}">
+    </div>
+  </div>
+
+</div>

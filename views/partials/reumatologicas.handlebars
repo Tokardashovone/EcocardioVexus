@@ -1,40 +1,45 @@
 <!-- Reumatológicas -->
- <p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseReumatologicas" role="button" aria-expanded="false" aria-controls="collapseExample">
-     Reumatológicas
-   </a></p>
- <div class="collapse" id="collapseReumatologicas">
- <input type="checkbox" id="artritis_reumatoide" name="artritis_reumatoide" value="artritis_reumatoide" class="form-check-input">
- <label for="artritis_reumatoide" class="form-label fw-semibold fst-italic">Artritis reumatoide</label><br>
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseReumatologicas" role="button" aria-expanded="false" aria-controls="collapseReumatologicas">
+    Reumatológicas
+  </a>
+</p>
+<div class="collapse" id="collapseReumatologicas">
 
- <input type="checkbox" id="lupus_eritematoso" name="lupus_eritematoso" value="lupus_eritematoso" class="form-check-input">
- <label for="lupus_eritematoso" class="form-label fw-semibold fst-italic">Lupus eritematoso sistémico</label><br>
+  <input type="checkbox" id="artritis_reumatoide" name="artritis_reumatoide" value="artritis_reumatoide" class="form-check-input" {{#if formulario.artritis_reumatoide}}checked{{/if}}>
+  <label for="artritis_reumatoide" class="form-label fw-semibold fst-italic">Artritis reumatoide</label><br>
 
- <input type="checkbox" id="espondilitis_anquilosante" name="espondilitis_anquilosante" value="espondilitis_anquilosante" class="form-check-input">
- <label for="espondilitis_anquilosante" class="form-label fw-semibold fst-italic">Espondilitis anquilosante</label><br>
+  <input type="checkbox" id="lupus_eritematoso" name="lupus_eritematoso" value="lupus_eritematoso" class="form-check-input" {{#if formulario.lupus_eritematoso}}checked{{/if}}>
+  <label for="lupus_eritematoso" class="form-label fw-semibold fst-italic">Lupus eritematoso sistémico</label><br>
 
- <input type="checkbox" id="polimiositis_dermatomio" name="polimiositis_dermatomio" value="polimiositis_dermatomio" class="form-check-input">
- <label for="polimiositis_dermatomio" class="form-label fw-semibold fst-italic">Polimiositis/Dermatomio</label><br>
+  <input type="checkbox" id="espondilitis_anquilosante" name="espondilitis_anquilosante" value="espondilitis_anquilosante" class="form-check-input" {{#if formulario.espondilitis_anquilosante}}checked{{/if}}>
+  <label for="espondilitis_anquilosante" class="form-label fw-semibold fst-italic">Espondilitis anquilosante</label><br>
 
- <input type="checkbox" id="sindrome_sjogren" name="sindrome_sjogren" value="sindrome_sjogren" class="form-check-input">
- <label for="sindrome_sjogren" class="form-label fw-semibold fst-italic">Síndrome de Sjögren</label><br>
+  <input type="checkbox" id="polimiositis_dermatomio" name="polimiositis_dermatomio" value="polimiositis_dermatomio" class="form-check-input" {{#if formulario.polimiositis_dermatomio}}checked{{/if}}>
+  <label for="polimiositis_dermatomio" class="form-label fw-semibold fst-italic">Polimiositis/Dermatomio</label><br>
 
- <input type="checkbox" id="granulomatosis_wegener" name="granulomatosis_wegener" value="granulomatosis_wegener" class="form-check-input">
- <label for="granulomatosis_wegener" class="form-label fw-semibold fst-italic">Granulomatosis de Wegener</label><br>
+  <input type="checkbox" id="sindrome_sjogren" name="sindrome_sjogren" value="sindrome_sjogren" class="form-check-input" {{#if formulario.sindrome_sjogren}}checked{{/if}}>
+  <label for="sindrome_sjogren" class="form-label fw-semibold fst-italic">Síndrome de Sjögren</label><br>
 
- <input type="checkbox" id="enfermedad_behcet" name="enfermedad_behcet" value="enfermedad_behcet" class="form-check-input">
- <label for="enfermedad_behcet" class="form-label fw-semibold fst-italic">Enfermedad de Behçet</label><br>
- <input type="checkbox" id="tromboangeitis_abliterante" name="tromboangeitis_abliterante" value="tromboangeitis_abliterante" class="form-check-input">
- <label for="tromboangeitis_abliterante" class="form-label fw-semibold fst-italic">Tromboangeitis obliterante</label><br>
+  <input type="checkbox" id="granulomatosis_wegener" name="granulomatosis_wegener" value="granulomatosis_wegener" class="form-check-input" {{#if formulario.granulomatosis_wegener}}checked{{/if}}>
+  <label for="granulomatosis_wegener" class="form-label fw-semibold fst-italic">Granulomatosis de Wegener</label><br>
 
- <input type="checkbox" id="osteoartrosis" name="osteoartrosis" value="osteoartrosis" class="form-check-input">
- <label for="osteoartrosis" class="form-label fw-semibold fst-italic">Osteoartrosis</label><br>
+  <input type="checkbox" id="enfermedad_behcet" name="enfermedad_behcet" value="enfermedad_behcet" class="form-check-input" {{#if formulario.enfermedad_behcet}}checked{{/if}}>
+  <label for="enfermedad_behcet" class="form-label fw-semibold fst-italic">Enfermedad de Behçet</label><br>
 
- <div class="row mb-2">
-     <div class="col-1">
-         <label for="otros_reumatologicas" class="form-label fw-semibold fst-italic">Otros:</label>
-     </div>
-     <div class="col-11">
-         <input type="text" id="otros_reumatologicas" name="otros_reumatologicas" class="form-control">
-     </div>
- </div>
- </div>
+  <input type="checkbox" id="tromboangeitis_abliterante" name="tromboangeitis_abliterante" value="tromboangeitis_abliterante" class="form-check-input" {{#if formulario.tromboangeitis_abliterante}}checked{{/if}}>
+  <label for="tromboangeitis_abliterante" class="form-label fw-semibold fst-italic">Tromboangeitis obliterante</label><br>
+
+  <input type="checkbox" id="osteoartrosis" name="osteoartrosis" value="osteoartrosis" class="form-check-input" {{#if formulario.osteoartrosis}}checked{{/if}}>
+  <label for="osteoartrosis" class="form-label fw-semibold fst-italic">Osteoartrosis</label><br>
+
+  <div class="row mb-2">
+    <div class="col-1">
+      <label for="otros_reumatologicas" class="form-label fw-semibold fst-italic">Otros:</label>
+    </div>
+    <div class="col-11">
+      <input type="text" id="otros_reumatologicas" name="otros_reumatologicas" class="form-control" value="{{formulario.otros_reumatologicas}}">
+    </div>
+  </div>
+
+</div>

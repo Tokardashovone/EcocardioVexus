@@ -1,69 +1,54 @@
-<!-- Psiquiátricas -->                                                                                                                                                                                             
-<p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapsePsiquiatricas" role="button" aria-expanded="false" aria-controls="collapseExample">                         
-    Psiquiátricas                                                                                                                                                                                                  
-  </a></p>                                                                                                                                                                                                         
-<div class="collapse" id="collapsePsiquiatricas">                                                                                                                                                                  
-<input type="checkbox" id="sintomatologia_ansiosa_depresiva" name="sintomatologia_ansiosa_depresiva" value="sintomatologia_ansiosa_depresiva" class="form-check-input">                                            
-<label for="sintomatologia_ansiosa_depresiva" class="form-label fw-semibold fst-italic">Sintomatología ansiosa/depresiva</label><br>                                                                               
-                                                                                                                                                                                                                   
-<input type="checkbox" id="trastornos_depresivos" name="trastornos_depresivos" value="trastornos_depresivos" class="form-check-input">                                                                             
-<label for="trastornos_depresivos" class="form-label fw-semibold fst-italic">Trastornos depresivos</label><br>                                                                                                     
-                                                                                                                                                                                                                   
-<input type="checkbox" id="trastornos_bipolares" name="trastornos_bipolares" value="trastornos_bipolares" class="form-check-input">                                                                                
-<label for="trastornos_bipolares" class="form-label fw-semibold fst-italic">Trastornos bipolares</label><br>                                                                                                       
-                                                                                                                                                                                                                   
-<input type="checkbox" id="esquizofrenias" name="esquizofrenias" value="esquizofrenias" class="form-check-input">                                                                                                  
-<label for="esquizofrenias" class="form-label fw-semibold fst-italic">Esquizofrenias</label><br>
+<!-- Psiquiátricas -->
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapsePsiquiatricas" role="button" aria-expanded="false" aria-controls="collapsePsiquiatricas">
+    Psiquiátricas
+  </a>
+</p>
 
-<input type="checkbox" id="trastornos_fobicos" name="trastornos_fobicos" value="trastornos_fobicos" class="form-check-input">
-<label for="trastornos_fobicos" class="form-label fw-semibold fst-italic">Trastornos fóbicos</label><br>
+<div class="collapse" id="collapsePsiquiatricas">
 
-<input type="checkbox" id="trastornos_obsesivos" name="trastornos_obsesivos" value="trastornos_obsesivos" class="form-check-input">
-<label for="trastornos_obsesivos" class="form-label fw-semibold fst-italic">Trastornos obsesivos</label><br>
+  <input type="checkbox" id="sintomatologia_ansiosa_depresiva" name="sintomatologia_ansiosa_depresiva" value="sintomatologia_ansiosa_depresiva" class="form-check-input" {{#if formulario.sintomatologia_ansiosa_depresiva}}checked{{/if}}>
+  <label for="sintomatologia_ansiosa_depresiva" class="form-label fw-semibold fst-italic">Sintomatología ansiosa/depresiva</label><br>
 
-<p class="fw-semibold fst-italic">Trastornos alimenticios</p>
-<div class="row mb-2">
+  <input type="checkbox" id="trastornos_depresivos" name="trastornos_depresivos" value="trastornos_depresivos" class="form-check-input" {{#if formulario.trastornos_depresivos}}checked{{/if}}>
+  <label for="trastornos_depresivos" class="form-label fw-semibold fst-italic">Trastornos depresivos</label><br>
+
+  <input type="checkbox" id="trastornos_bipolares" name="trastornos_bipolares" value="trastornos_bipolares" class="form-check-input" {{#if formulario.trastornos_bipolares}}checked{{/if}}>
+  <label for="trastornos_bipolares" class="form-label fw-semibold fst-italic">Trastornos bipolares</label><br>
+
+  <input type="checkbox" id="esquizofrenias" name="esquizofrenias" value="esquizofrenias" class="form-check-input" {{#if formulario.esquizofrenias}}checked{{/if}}>
+  <label for="esquizofrenias" class="form-label fw-semibold fst-italic">Esquizofrenias</label><br>
+
+  <input type="checkbox" id="trastornos_fobicos" name="trastornos_fobicos" value="trastornos_fobicos" class="form-check-input" {{#if formulario.trastornos_fobicos}}checked{{/if}}>
+  <label for="trastornos_fobicos" class="form-label fw-semibold fst-italic">Trastornos fóbicos</label><br>
+
+  <input type="checkbox" id="trastornos_obsesivos" name="trastornos_obsesivos" value="trastornos_obsesivos" class="form-check-input" {{#if formulario.trastornos_obsesivos}}checked{{/if}}>
+  <label for="trastornos_obsesivos" class="form-label fw-semibold fst-italic">Trastornos obsesivos</label><br>
+
+  <p class="fw-semibold fst-italic">Trastornos alimenticios</p>
+  <select id="tipo_alimenticios" name="tipo_alimenticios" class="form-select">
+    <option value="" {{#unless formulario.tipo_alimenticios}}selected{{/unless}}>Selecciona</option>
+    <option value="anorexia" {{#ifequal formulario.tipo_alimenticios "anorexia"}}selected{{/ifequal}}>Anorexia</option>
+    <option value="bulimia" {{#ifequal formulario.tipo_alimenticios "bulimia"}}selected{{/ifequal}}>Bulimia</option>
+    <option value="ambas" {{#ifequal formulario.tipo_alimenticios "ambas"}}selected{{/ifequal}}>Ambas</option>
+  </select>
+
+  <p class="fw-semibold fst-italic mt-3">Demencias</p>
+  <select id="tipo_demencias" name="tipo_demencias" class="form-select">
+    <option value="" {{#unless formulario.tipo_demencias}}selected{{/unless}}>Selecciona</option>
+    <option value="alzheimer" {{#ifequal formulario.tipo_demencias "alzheimer"}}selected{{/ifequal}}>Alzheimer</option>
+    <option value="senil" {{#ifequal formulario.tipo_demencias "senil"}}selected{{/ifequal}}>Senil</option>
+  </select>
+
+  <input type="text" id="otras_demencias" name="otras_demencias" class="form-control mt-2" value="{{formulario.otras_demencias}}">
+
+  <div class="row mb-2 mt-3">
     <div class="col-3">
-        <label for="tipo_alimenticios" class="form-label">Tipo:</label>
+      <label for="otra_enfermedad_psiquiatrica" class="form-label fw-semibold fst-italic">Otra enfermedad psiquiátrica:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_alimenticios" name="tipo_alimenticios" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="anorexia">Anorexia</option>
-            <option value="bulimia">Bulimia</option> 
-            <option value="ambas">Ambas</option>
-        </select>
+      <input type="text" id="otra_enfermedad_psiquiatrica" name="otra_enfermedad_psiquiatrica" class="form-control" value="{{formulario.otra_enfermedad_psiquiatrica}}">
     </div>
-</div>
+  </div>
 
-<p class="fw-semibold fst-italic">Demencias</p>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="tipo_demencias" class="form-label">Tipo:</label>
-    </div>
-    <div class="col-9">
-        <select id="tipo_demencias" name="tipo_demencias" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="alzheimer">Alzheimer</option>
-            <option value="senil">Senil</option>
-        </select>
-    </div>
-</div>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="otras_demencias" class="form-label">Otras:</label>
-    </div>
-    <div class="col-9">
-        <input type="text" id="otras_demencias" name="otras_demencias" class="form-control">
-    </div>
-</div>
-
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="otra_enfermedad_psiquiatrica" class="form-label fw-semibold fst-italic">Otra enfermedad psiquiátrica:</label>
-    </div>
-    <div class="col-9">
-        <input type="text" id="otra_enfermedad_psiquiatrica" name="otra_enfermedad_psiquiatrica" class="form-control">
-    </div>
-</div>
 </div>

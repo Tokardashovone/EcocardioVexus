@@ -111,6 +111,16 @@ app.post("/submit", upload.fields([
             }
         }
 
+	// Correccion para otros_digestivo
+	if (Array.isArray(req.body.otros_digestivo)) {
+	  req.body.otros_digestivo = req.body.otros_digestivo.join(', ');
+	}
+
+	if (Array.isArray(req.body.otros_digestivo)) {
+	  req.body.otros_digestivo = req.body.otros_digestivo.length ? req.body.otros_digestivo.join(', ') : '';
+	}
+
+
 	// **Corrección para `intervenido`, que llega como array**
 	if (Array.isArray(req.body.intervenido)) {
     		datosFormulario.intervenido = req.body.intervenido.includes("intervenido_si");

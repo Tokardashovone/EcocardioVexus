@@ -1,60 +1,73 @@
-	    <!-- Neumológicas -->
-            <p class="fw-bold"><a class="text-decoration-none text-reset"  data-bs-toggle="collapse" href="#collapseNeumologicas" role="button" aria-expanded="false" aria-controls="collapseExample">
+<!-- Neumológicas -->
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseNeumologicas" role="button" aria-expanded="false" aria-controls="collapseNeumologicas">
     Neumológicas
-  </a></p>
+  </a>
+</p>
 
-	    <div class="collapse" id="collapseNeumologicas">
-	    <p class="fw-semibold fst-italic">EPOC</p>
-	    <input type="radio" id="bronquitis_cronica" name="tipo_EPOC" value="bronquitis_cronica" class="form-check-input">
-            <label for="isquemico" class="form-label">Bronquitis crónica</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="enfisema" name="tipo_EPOC" value="enfisema" class="form-check-input">
-            <label for="enfisema" class="form-label">Enfisema</label><br>
+<div class="collapse" id="collapseNeumologicas">
 
-	    <label class="form-label fst-italic">Escala de disnea:</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="disnea_I" name="escala_disnea" value="disnea_I" class="form-check-input">
-            <label for="disnea_I" class="form-label">I</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="disnea_II" name="escala_disnea" value="disnea_II" class="form-check-input">
-            <label for="disnea_II" class="form-label">II</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="disnea_III" name="escala_disnea" value="disnea_III" class="form-check-input">
-            <label for="disnea_III" class="form-label">III</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="disnea_IV" name="escala_disnea" value="disnea_IV" class="form-check-input">
-            <label for="disnea_IV" class="form-label">IV</label><br>	    
-	    <input type="checkbox" id="oxigeno_domiciliario" name="tratamiento_EPOC" value="oxigeno_domiciliario" class="form-check-input">
-            <label for="oxigeno_domiciliario" class="form-label fst-italic">Oxigenoterapia Domiciliaria</label><br><br>
+  <p class="fw-semibold fst-italic">EPOC</p>
+  <input type="radio" id="bronquitis_cronica" name="tipo_EPOC" value="bronquitis_cronica" class="form-check-input" {{#ifequal formulario.tipo_EPOC "bronquitis_cronica"}}checked{{/ifequal}}>
+  <label for="bronquitis_cronica" class="form-label">Bronquitis crónica</label>&nbsp;&nbsp;
 
-	    <p class="fw-semibold fst-italic">SAOS</p>
-	    <input type="radio" id="con_CPAP" name="tratamiento_SAOS" value="con_CPAP" class="form-check-input">
-            <label for="isquemico" class="form-label">con CPAP</label><span>&nbsp;&nbsp;</span>
-            <input type="radio" id="sin_CPAP" name="tratamiento_SAOS" value="sin_CPAP" class="form-check-input">
-            <label for="sin_CPAP" class="form-label">sin CPAP</label><br><br>
+  <input type="radio" id="enfisema" name="tipo_EPOC" value="enfisema" class="form-check-input" {{#ifequal formulario.tipo_EPOC "enfisema"}}checked{{/ifequal}}>
+  <label for="enfisema" class="form-label">Enfisema</label><br>
 
-	    <input type="checkbox" id="asma" name="asma" value="asma" class="form-check-input">
-            <label for="sin_CPAP" class="form-label fw-semibold fst-italic">ASMA</label><br><br>
+  <label class="form-label fst-italic">Escala de disnea:</label>&nbsp;&nbsp;
+  <input type="radio" id="disnea_I" name="escala_disnea" value="disnea_I" class="form-check-input" {{#ifequal formulario.escala_disnea "disnea_I"}}checked{{/ifequal}}>
+  <label for="disnea_I" class="form-label">I</label>&nbsp;&nbsp;
 
-	    <p class="fw-semibold fst-italic">Neumopatías Intersiticiales</p>
-	    <input type="checkbox" id="fibrosis_pulmonar" name="neumopatias_intersticiales" value="fibrosis_pulmonar" class="form-check-input">
-            <label for="isquemico" class="form-label fst-italic">Fibrosis Pulmonar Idiopática</label><br>
-            <div class="row py-2">
-                <div class="col-3">
-		    <input type="checkbox" id="otras_NI" name="neumopatias_intersticiales" value="otras_NI" class="form-check-input">
-                    <label for="otras_NI" class="form-label fst-italic">Otras Neumopatías Intersticiales:</label>
-￼               </div>
-                <div class="col-8">
-                        <input type="text" id="input_otras_NI" name="neumopatias_intersticiales" class="form-control">             
-                </div>
-            </div>
-	    <input type="checkbox" id="oxigeno_domiciliario_NI" name="tratamiento_NI" value="oxigeno_domiciliario_NI" class="form-check-input">
-            <label for="oxigeno_domiciliario_NI" class="form-label fst-italic">Oxigenoterapia Domiciliaria</label><br><br>
+  <input type="radio" id="disnea_II" name="escala_disnea" value="disnea_II" class="form-check-input" {{#ifequal formulario.escala_disnea "disnea_II"}}checked{{/ifequal}}>
+  <label for="disnea_II" class="form-label">II</label>&nbsp;&nbsp;
 
-	    <input type="checkbox" id="cor_pulmonale" name="cor_pulmonale" value="cor_pulmonale" class="form-check-input">
-            <label for="cor_pulmonale" class="form-label fst-italic">Cor Pulmonale</label><br>
-             <div class="row py-2">
-                <div class="col-3">
-		    <input type="checkbox" id="otras_nemopatias" name="otras_neumopatias" value="otras_neumopatias" class="form-check-input">
-                    <label for="otras_NI" class="form-label fw-semibold fst-italic">Otras Neumopatías:</label>
-￼               </div>
-                <div class="col-8">
-                        <input type="text" id="input_otras_neumopatias" name="otras_neumopatias" class="form-control">             
-                </div>
-            </div>
-	    </div>
+  <input type="radio" id="disnea_III" name="escala_disnea" value="disnea_III" class="form-check-input" {{#ifequal formulario.escala_disnea "disnea_III"}}checked{{/ifequal}}>
+  <label for="disnea_III" class="form-label">III</label>&nbsp;&nbsp;
+
+  <input type="radio" id="disnea_IV" name="escala_disnea" value="disnea_IV" class="form-check-input" {{#ifequal formulario.escala_disnea "disnea_IV"}}checked{{/ifequal}}>
+  <label for="disnea_IV" class="form-label">IV</label><br>
+
+  <input type="checkbox" id="oxigeno_domiciliario" name="tratamiento_EPOC" value="oxigeno_domiciliario" class="form-check-input" {{#if formulario.tratamiento_EPOC}}checked{{/if}}>
+  <label for="oxigeno_domiciliario" class="form-label fst-italic">Oxigenoterapia Domiciliaria</label><br><br>
+
+  <p class="fw-semibold fst-italic">SAOS</p>
+  <input type="radio" id="con_CPAP" name="tratamiento_SAOS" value="con_CPAP" class="form-check-input" {{#ifequal formulario.tratamiento_SAOS "con_CPAP"}}checked{{/ifequal}}>
+  <label for="con_CPAP" class="form-label">con CPAP</label>&nbsp;&nbsp;
+
+  <input type="radio" id="sin_CPAP" name="tratamiento_SAOS" value="sin_CPAP" class="form-check-input" {{#ifequal formulario.tratamiento_SAOS "sin_CPAP"}}checked{{/ifequal}}>
+  <label for="sin_CPAP" class="form-label">sin CPAP</label><br><br>
+
+  <input type="checkbox" id="asma" name="asma" value="asma" class="form-check-input" {{#if formulario.asma}}checked{{/if}}>
+  <label for="asma" class="form-label fw-semibold fst-italic">ASMA</label><br><br>
+
+  <p class="fw-semibold fst-italic">Neumopatías Intersticiales</p>
+  <input type="checkbox" id="fibrosis_pulmonar" name="neumopatias_intersticiales" value="fibrosis_pulmonar" class="form-check-input" {{#if (includes formulario.neumopatias_intersticiales "fibrosis_pulmonar")}}checked{{/if}}>
+  <label for="fibrosis_pulmonar" class="form-label fst-italic">Fibrosis Pulmonar Idiopática</label><br>
+
+  <div class="row py-2">
+    <div class="col-3">
+      <input type="checkbox" id="otras_NI" name="neumopatias_intersticiales" value="otras_NI" class="form-check-input" {{#if (includes formulario.neumopatias_intersticiales "otras_NI")}}checked{{/if}}>
+      <label for="otras_NI" class="form-label fst-italic">Otras Neumopatías Intersticiales:</label>
+    </div>
+    <div class="col-8">
+      <input type="text" id="input_otras_NI" name="input_otras_NI" class="form-control" value="{{formulario.input_otras_NI}}">
+    </div>
+  </div>
+
+  <input type="checkbox" id="oxigeno_domiciliario_NI" name="tratamiento_NI" value="oxigeno_domiciliario_NI" class="form-check-input" {{#if formulario.tratamiento_NI}}checked{{/if}}>
+  <label for="oxigeno_domiciliario_NI" class="form-label fst-italic">Oxigenoterapia Domiciliaria</label><br><br>
+
+  <input type="checkbox" id="cor_pulmonale" name="cor_pulmonale" value="cor_pulmonale" class="form-check-input" {{#if formulario.cor_pulmonale}}checked{{/if}}>
+  <label for="cor_pulmonale" class="form-label fst-italic">Cor Pulmonale</label><br>
+
+  <div class="row py-2">
+    <div class="col-3">
+      <input type="checkbox" id="otras_nemopatias" name="otras_neumopatias" value="otras_neumopatias" class="form-check-input" {{#if formulario.otras_neumopatias}}checked{{/if}}>
+      <label for="otras_nemopatias" class="form-label fw-semibold fst-italic">Otras Neumopatías:</label>
+    </div>
+    <div class="col-8">
+      <input type="text" id="input_otras_neumopatias" name="input_otras_neumopatias" class="form-control" value="{{formulario.input_otras_neumopatias}}">
+    </div>
+  </div>
+
+</div>

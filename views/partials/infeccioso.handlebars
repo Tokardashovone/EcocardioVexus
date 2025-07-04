@@ -1,114 +1,121 @@
 <!-- Infeccioso -->
-<p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseInfeccioso" role="button" aria-expanded="false" aria-controls="collapseExample">
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseInfeccioso" role="button" aria-expanded="false" aria-controls="collapseInfeccioso">
     Infeccioso
-  </a></p>
+  </a>
+</p>
+
 <div class="collapse" id="collapseInfeccioso">
-<p class="fw-semibold fst-italic">VIH</p>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="cd4_cifra" class="form-label">Cifra CD4:</label>
-    </div>
-    <div class="col-9">
-        <input type="number" id="cd4_cifra" name="cd4_cifra" class="form-control">
-    </div>
-</div>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="clasificacion_vih" class="form-label">Clasificación:</label>
-    </div>
-    <div class="col-9">
-        <select id="clasificacion_vih" name="clasificacion_vih" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="a">A</option>
-            <option value="b">B</option>
-            <option value="c">C</option>
-        </select>
-    </div>
-</div>
 
-<!-- Hepatitis -->
-<p class="fw-semibold fst-italic">Hepatitis</p>
-<div class="row mb-2">
+  <p class="fw-semibold fst-italic">VIH</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="tipo_hepatitis" class="form-label">Tipo:</label>
+      <label for="cd4_cifra" class="form-label">Cifra CD4:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_hepatitis" name="tipo_hepatitis" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="a">A</option>
-            <option value="b">B</option>
-            <option value="c">C</option>
-            <option value="e">E</option>
-        </select>
+      <input type="number" id="cd4_cifra" name="cd4_cifra" class="form-control" value="{{formulario.cd4_cifra}}">
     </div>
-</div>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="otras_hepatitis" class="form-label">Otros:</label>
-    </div>
-    <div class="col-9">
-        <input type="text" id="otras_hepatitis" name="otras_hepatitis" class="form-control">
-    </div>
-</div>
+  </div>
 
-<!-- TBC -->
-<p class="fw-semibold fst-italic">TBC</p>
-<div class="row mb-2">
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="fecha_tbc" class="form-label">Fecha:</label>
+      <label for="clasificacion_vih" class="form-label">Clasificación:</label>
     </div>
     <div class="col-9">
-        <input type="date" id="fecha_tbc" name="fecha_tbc" class="form-control">
+      <select id="clasificacion_vih" name="clasificacion_vih" class="form-select">
+        <option value="" {{#unless formulario.clasificacion_vih}}selected{{/unless}}>Selecciona</option>
+        <option value="a" {{#ifequal formulario.clasificacion_vih "a"}}selected{{/ifequal}}>A</option>
+        <option value="b" {{#ifequal formulario.clasificacion_vih "b"}}selected{{/ifequal}}>B</option>
+        <option value="c" {{#ifequal formulario.clasificacion_vih "c"}}selected{{/ifequal}}>C</option>
+      </select>
     </div>
-</div>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="secuelas_tbc" class="form-label">Secuelas:</label>
-    </div>
-    <div class="col-9">
-        <select id="secuelas_tbc" name="secuelas_tbc" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="bronquiectasias">Bronquiectasias</option>
-            <option value="pleural">Pleural</option>
-            <option value="ganglionar">Ganglionar</option>
-            <option value="osea">Ósea</option>
-        </select>
-    </div>
-</div>
-<div class="row mb-2">
-    <div class="col-3">
-        <label for="otras_secuelas_tbc" class="form-label">Otras:</label>
-    </div>
-    <div class="col-9">
-        <input type="text" id="otras_secuelas_tbc" name="otras_secuelas_tbc" class="form-control">
-    </div>
-</div>
+  </div>
 
-
-<p class="fw-semibold fst-italic">Meningitis</p>
-<div class="row mb-2">
+  <p class="fw-semibold fst-italic">Hepatitis</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="tipo_meningitis" class="form-label">Tipo:</label>
+      <label for="tipo_hepatitis" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="tipo_meningitis" name="tipo_meningitis" class="form-control">
+      <select id="tipo_hepatitis" name="tipo_hepatitis" class="form-select">
+        <option value="" {{#unless formulario.tipo_hepatitis}}selected{{/unless}}>Selecciona</option>
+        <option value="a" {{#ifequal formulario.tipo_hepatitis "a"}}selected{{/ifequal}}>A</option>
+        <option value="b" {{#ifequal formulario.tipo_hepatitis "b"}}selected{{/ifequal}}>B</option>
+        <option value="c" {{#ifequal formulario.tipo_hepatitis "c"}}selected{{/ifequal}}>C</option>
+        <option value="e" {{#ifequal formulario.tipo_hepatitis "e"}}selected{{/ifequal}}>E</option>
+      </select>
     </div>
-</div>
-<div class="row mb-2">
+  </div>
+
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="secuelas_meningitis" class="form-label">Secuelas:</label>
+      <label for="otras_hepatitis" class="form-label">Otros:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="secuelas_meningitis" name="secuelas_meningitis" class="form-control">
+      <input type="text" id="otras_hepatitis" name="otras_hepatitis" class="form-control" value="{{formulario.otras_hepatitis}}">
     </div>
-</div>
+  </div>
 
-<div class="row mb-2">
+  <p class="fw-semibold fst-italic">TBC</p>
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="fecha_tbc" class="form-label">Fecha:</label>
+    </div>
+    <div class="col-9">
+      <input type="date" id="fecha_tbc" name="fecha_tbc" class="form-control" value="{{formulario.fecha_tbc}}">
+    </div>
+  </div>
+
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="secuelas_tbc" class="form-label">Secuelas:</label>
+    </div>
+    <div class="col-9">
+      <select id="secuelas_tbc" name="secuelas_tbc" class="form-select">
+        <option value="" {{#unless formulario.secuelas_tbc}}selected{{/unless}}>Selecciona</option>
+        <option value="bronquiectasias" {{#ifequal formulario.secuelas_tbc "bronquiectasias"}}selected{{/ifequal}}>Bronquiectasias</option>
+        <option value="pleural" {{#ifequal formulario.secuelas_tbc "pleural"}}selected{{/ifequal}}>Pleural</option>
+        <option value="ganglionar" {{#ifequal formulario.secuelas_tbc "ganglionar"}}selected{{/ifequal}}>Ganglionar</option>
+        <option value="osea" {{#ifequal formulario.secuelas_tbc "osea"}}selected{{/ifequal}}>Ósea</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="otras_secuelas_tbc" class="form-label">Otras:</label>
+    </div>
+    <div class="col-9">
+      <input type="text" id="otras_secuelas_tbc" name="otras_secuelas_tbc" class="form-control" value="{{formulario.otras_secuelas_tbc}}">
+    </div>
+  </div>
+
+  <p class="fw-semibold fst-italic">Meningitis</p>
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="tipo_meningitis" class="form-label">Tipo:</label>
+    </div>
+    <div class="col-9">
+      <input type="text" id="tipo_meningitis" name="tipo_meningitis" class="form-control" value="{{formulario.tipo_meningitis}}">
+    </div>
+  </div>
+
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="secuelas_meningitis" class="form-label">Secuelas:</label>
+    </div>
+    <div class="col-9">
+      <input type="text" id="secuelas_meningitis" name="secuelas_meningitis" class="form-control" value="{{formulario.secuelas_meningitis}}">
+    </div>
+  </div>
+
+  <div class="row mb-2">
     <div class="col-1">
-        <label for="otros_infeccioso" class="form-label fw-semibold fst-italic">Otros:</label>
+      <label for="otros_infeccioso" class="form-label fw-semibold fst-italic">Otros:</label>
     </div>
     <div class="col-11">
-        <input type="text" id="otros_infeccioso" name="otros_infeccioso" class="form-control">
+      <input type="text" id="otros_infeccioso" name="otros_infeccioso" class="form-control" value="{{formulario.otros_infeccioso}}">
     </div>
-</div>
+  </div>
+
 </div>

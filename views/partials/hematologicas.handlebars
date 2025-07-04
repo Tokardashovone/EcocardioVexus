@@ -1,80 +1,87 @@
-<!-- Hematológicas -->                                                                                                                                                                                             
-<p class="fw-bold"><a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseHematologicas" role="button" aria-expanded="false" aria-controls="collapseExample">                         
-    Hematológicas                                                                                                                                                                                                  
-  </a></p>                                                                                                                                                                                                         
-<div class="collapse" id="collapseHematologicas">                                                                                                                                                                  
-<input type="checkbox" id="purpura_trombopenica_idiopatica" name="purpura_trombopenica_idiopatica" value="purpura_trombopenica_idiopatica" class="form-check-input">                                               
-<label for="purpura_trombopenica_idiopatica" class="form-label fw-semibold fst-italic">Púrpura trombopénica idiopática</label><br>                                                                                 
-                                                                                                                                                                                                                   
-<input type="checkbox" id="purpura_trombopenica_trombotica" name="purpura_trombopenica_trombotica" value="purpura_trombopenica_trombotica" class="form-check-input">                                               
-<label for="purpura_trombopenica_trombotica" class="form-label fw-semibold fst-italic">Púrpura trombopénica trombótica</label><br>                                                                                 
-                                                                                                                                                                                                                   
-<input type="checkbox" id="enfermedad_von_willebrand" name="enfermedad_von_willebrand" value="enfermedad_von_willebrand" class="form-check-input">                                                                 
-<label for="enfermedad_von_willebrand" class="form-label fw-semibold fst-italic">Enfermedad Von Willebrand</label><br>                                                                                             
-                                                                                                                                                                                                                   
-<input type="checkbox" id="otras_trombocitopatias" name="otras_trombocitopatias" value="otras_trombocitopatias" class="form-check-input">                                                                          
-<label for="otras_trombocitopatias" class="form-label fw-semibold fst-italic">Otras trombocitopatías</label><br>                                                                                                   
-                                                                                                                                                                                                                   
-<input type="checkbox" id="hemofilia_a" name="hemofilia_a" value="hemofilia_a" class="form-check-input">                                                                                                           
-<label for="hemofilia_a" class="form-label fw-semibold fst-italic">Hemofilia A</label><br>                                                                                                                         
-                                                                                                                                                                                                                   
-<p class="fw-semibold fst-italic">Trastornos protrombóticos</p>                                                                                                                                                    
-<div class="row mb-2">                                                                                                                                                                                             
-    <div class="col-3">                                                                                                                                                                                            
-        <label for="tipo_trastornos" class="form-label">Tipo:</label>                                                                                                                                              
-    </div>                                                                                                                                                                                                         
-    <div class="col-9">                                                                                                                                                                                            
-        <select id="tipo_trastornos" name="tipo_trastornos" class="form-select">                                                                                                                                   
-	    <option value="">Selecciona</option>
-            <option value="antitrombina_iii">Déficit Antitrombina III</option>
-            <option value="proteina_c">Déficit proteína C</option>
-            <option value="proteina_s">Déficit proteína S</option>
-        </select>
-    </div>
-</div>
-<div class="row mb-2">
+<!-- Hematológicas -->
+<p class="fw-bold">
+  <a class="text-decoration-none text-reset" data-bs-toggle="collapse" href="#collapseHematologicas" role="button" aria-expanded="false" aria-controls="collapseHematologicas">
+    Hematológicas
+  </a>
+</p>
+
+<div class="collapse" id="collapseHematologicas">
+
+  <input type="checkbox" id="purpura_trombopenica_idiopatica" name="purpura_trombopenica_idiopatica" value="purpura_trombopenica_idiopatica" class="form-check-input" {{#if formulario.purpura_trombopenica_idiopatica}}checked{{/if}}>
+  <label for="purpura_trombopenica_idiopatica" class="form-label fw-semibold fst-italic">Púrpura trombopénica idiopática</label><br>
+
+  <input type="checkbox" id="purpura_trombopenica_trombotica" name="purpura_trombopenica_trombotica" value="purpura_trombopenica_trombotica" class="form-check-input" {{#if formulario.purpura_trombopenica_trombotica}}checked{{/if}}>
+  <label for="purpura_trombopenica_trombotica" class="form-label fw-semibold fst-italic">Púrpura trombopénica trombótica</label><br>
+
+  <input type="checkbox" id="enfermedad_von_willebrand" name="enfermedad_von_willebrand" value="enfermedad_von_willebrand" class="form-check-input" {{#if formulario.enfermedad_von_willebrand}}checked{{/if}}>
+  <label for="enfermedad_von_willebrand" class="form-label fw-semibold fst-italic">Enfermedad Von Willebrand</label><br>
+
+  <input type="checkbox" id="otras_trombocitopatias" name="otras_trombocitopatias" value="otras_trombocitopatias" class="form-check-input" {{#if formulario.otras_trombocitopatias}}checked{{/if}}>
+  <label for="otras_trombocitopatias" class="form-label fw-semibold fst-italic">Otras trombocitopatías</label><br>
+
+  <input type="checkbox" id="hemofilia_a" name="hemofilia_a" value="hemofilia_a" class="form-check-input" {{#if formulario.hemofilia_a}}checked{{/if}}>
+  <label for="hemofilia_a" class="form-label fw-semibold fst-italic">Hemofilia A</label><br>
+
+  <p class="fw-semibold fst-italic">Trastornos protrombóticos</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="otros_trastornos" class="form-label">Otros:</label>
+      <label for="tipo_trastornos" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otros_trastornos" name="otros_trastornos" class="form-control">
+      <select id="tipo_trastornos" name="tipo_trastornos" class="form-select">
+        <option value="" {{#unless formulario.tipo_trastornos}}selected{{/unless}}>Selecciona</option>
+        <option value="antitrombina_iii" {{#ifequal formulario.tipo_trastornos "antitrombina_iii"}}selected{{/ifequal}}>Déficit Antitrombina III</option>
+        <option value="proteina_c" {{#ifequal formulario.tipo_trastornos "proteina_c"}}selected{{/ifequal}}>Déficit proteína C</option>
+        <option value="proteina_s" {{#ifequal formulario.tipo_trastornos "proteina_s"}}selected{{/ifequal}}>Déficit proteína S</option>
+      </select>
     </div>
-</div>
+  </div>
 
-<p class="fw-semibold fst-italic">Anemia</p>
-<div class="row mb-2">
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="tipo_anemia" class="form-label">Tipo:</label>
+      <label for="otros_trastornos" class="form-label">Otros:</label>
     </div>
     <div class="col-9">
-        <select id="tipo_anemia" name="tipo_anemia" class="form-select">
-	    <option value="">Selecciona</option>
-            <option value="ferropenica">Ferropénica</option>
-            <option value="hemoliticas">Hemolíticas</option>
-            <option value="megaloblastica">Megaloblástica</option>
-            <option value="talasemia_mayor">Talasemia mayor</option>
-            <option value="talasemia_minor">Talasemia minor</option>
-        </select>
+      <input type="text" id="otros_trastornos" name="otros_trastornos" class="form-control" value="{{formulario.otros_trastornos}}">
     </div>
-</div>
-<div class="row mb-2">
+  </div>
+
+  <p class="fw-semibold fst-italic">Anemia</p>
+  <div class="row mb-2">
     <div class="col-3">
-        <label for="otras_anemia" class="form-label">Otras:</label>
+      <label for="tipo_anemia" class="form-label">Tipo:</label>
     </div>
     <div class="col-9">
-        <input type="text" id="otras_anemia" name="otras_anemia" class="form-control">
+      <select id="tipo_anemia" name="tipo_anemia" class="form-select">
+        <option value="" {{#unless formulario.tipo_anemia}}selected{{/unless}}>Selecciona</option>
+        <option value="ferropenica" {{#ifequal formulario.tipo_anemia "ferropenica"}}selected{{/ifequal}}>Ferropénica</option>
+        <option value="hemoliticas" {{#ifequal formulario.tipo_anemia "hemoliticas"}}selected{{/ifequal}}>Hemolíticas</option>
+        <option value="megaloblastica" {{#ifequal formulario.tipo_anemia "megaloblastica"}}selected{{/ifequal}}>Megaloblástica</option>
+        <option value="talasemia_mayor" {{#ifequal formulario.tipo_anemia "talasemia_mayor"}}selected{{/ifequal}}>Talasemia mayor</option>
+        <option value="talasemia_minor" {{#ifequal formulario.tipo_anemia "talasemia_minor"}}selected{{/ifequal}}>Talasemia minor</option>
+      </select>
     </div>
-</div>
+  </div>
 
-<input type="checkbox" id="neutropenia" name="neutropenia" value="neutropenia" class="form-check-input">
-<label for="neutropenia" class="form-label fw-semibold fst-italic">Neutropenia</label><br>
+  <div class="row mb-2">
+    <div class="col-3">
+      <label for="otras_anemia" class="form-label">Otras:</label>
+    </div>
+    <div class="col-9">
+      <input type="text" id="otras_anemia" name="otras_anemia" class="form-control" value="{{formulario.otras_anemia}}">
+    </div>
+  </div>
 
-<div class="row mb-2">
+  <input type="checkbox" id="neutropenia" name="neutropenia" value="neutropenia" class="form-check-input" {{#if formulario.neutropenia}}checked{{/if}}>
+  <label for="neutropenia" class="form-label fw-semibold fst-italic">Neutropenia</label><br>
+
+  <div class="row mb-2">
     <div class="col-1">
-        <label for="otros_hematologicas" class="form-label fw-semibold fst-italic">Otros:</label>
+      <label for="otros_hematologicas" class="form-label fw-semibold fst-italic">Otros:</label>
     </div>
     <div class="col-11">
-        <input type="text" id="otros_hematologicas" name="otros_hematologicas" class="form-control">
+      <input type="text" id="otros_hematologicas" name="otros_hematologicas" class="form-control" value="{{formulario.otros_hematologicas}}">
     </div>
-</div>
+  </div>
+
 </div>

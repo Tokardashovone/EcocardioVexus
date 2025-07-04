@@ -1,50 +1,71 @@
 <!-- Ecografía Pulmonar -->
 <fieldset class="border border-2 border-primary rounded p-5 mb-5">
+  <h3>
+    <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseEcografiaPulmonar">
+      ECOGRAFÍA PULMONAR
+    </button>
+  </h3>
 
-<h3><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseExample">                                                 
-    ECOGRAFIA PULMONAR                                                                                             
-  </button></h3> 
-
-   <div class="collapse" id="collapseEcografiaPulmonar">
+  <div class="collapse" id="collapseEcografiaPulmonar">
 
     <!-- Líneas B -->
     <p class="fw-semibold">Líneas B:</p>
+
     <div class="form-check">
-        <input class="form-check-input" type="checkbox" id="lineas_b_basal" name="lineas_b[]" value="campo_basal">
-        <label class="form-check-label" for="lineas_b_basal">Campo Basal</label>
+      <input class="form-check-input" type="checkbox" id="lineas_b_basal" name="lineas_b[]" value="campo_basal"
+        {{#if (includes formulario.lineas_b "campo_basal")}}checked{{/if}}>
+      <label class="form-check-label" for="lineas_b_basal">Campo Basal</label>
     </div>
+
     <div class="form-check">
-        <input class="form-check-input" type="checkbox" id="lineas_b_medio" name="lineas_b[]" value="campo_medio">
-        <label class="form-check-label" for="lineas_b_medio">Campo Medio</label>
+      <input class="form-check-input" type="checkbox" id="lineas_b_medio" name="lineas_b[]" value="campo_medio"
+        {{#if (includes formulario.lineas_b "campo_medio")}}checked{{/if}}>
+      <label class="form-check-label" for="lineas_b_medio">Campo Medio</label>
     </div>
+
     <div class="form-check">
-        <input class="form-check-input" type="checkbox" id="lineas_b_apical" name="lineas_b[]" value="campo_apical">
-        <label class="form-check-label" for="lineas_b_apical">Campo Apical</label>
+      <input class="form-check-input" type="checkbox" id="lineas_b_apical" name="lineas_b[]" value="campo_apical"
+        {{#if (includes formulario.lineas_b "campo_apical")}}checked{{/if}}>
+      <label class="form-check-label" for="lineas_b_apical">Campo Apical</label>
     </div>
+
     <br>
 
-    <!-- Derrame Pleural -->
-    <label class="fw-bold">Derrame Pleural:</label>
-    <div class="row">
-        <div class="col-md-4">
-            <label for="distancia_base_diafragma" class="form-label fst-italic">Distancia Base-Diafragma (D):</label>
-            <input type="number" step="any"  id="distancia_base_diafragma" name="distancia_base_diafragma" class="form-control">
-        </div>
-        <div class="col-md-4">
-            <label for="distancia_pared_pulmon" class="form-label fst-italic">Distancia Pared-Pulmón (C):</label>
-            <input type="number" step="any" id="distancia_pared_pulmon" name="distancia_pared_pulmon" class="form-control">
-        </div>
-        <div class="col-md-4">
-            <label for="altura_derrame" class="form-label fst-italic">Altura del Derrame (H):</label>
-            <input type="number" step="any"  id="altura_derrame" name="altura_derrame" class="form-control">
-        </div>
-    </div>
+<!-- Derrame Pleural -->
+<label class="fw-bold">Derrame Pleural:</label>
+<div class="row">
+  <div class="col-md-4">
+    <label for="distancia_base_diafragma" class="form-label fst-italic">Distancia Base-Diafragma (D):</label>
+    <input type="number" step="any" id="distancia_base_diafragma" name="distancia_base_diafragma" class="form-control"
+      value="{{formulario.distancia_base_diafragma}}">
+  </div>
+  <div class="col-md-4">
+    <label for="distancia_pared_pulmon" class="form-label fst-italic">Distancia Pared-Pulmón (C):</label>
+    <input type="number" step="any" id="distancia_pared_pulmon" name="distancia_pared_pulmon" class="form-control"
+      value="{{formulario.distancia_pared_pulmon}}">
+  </div>
+  <div class="col-md-4">
+    <label for="altura_derrame" class="form-label fst-italic">Altura del Derrame (H):</label>
+    <input type="number" step="any" id="altura_derrame" name="altura_derrame" class="form-control"
+      value="{{formulario.altura_derrame}}">
+  </div>
+</div>
 
-<div class="row mb-2">
-         <div class="col">
-                 <label for="ecografia_pulmonar_imagenes" class="form-label fw-semibold">Subir imágenes de Ecografia Pulmonar:</label>
-                 <input type="file" id="ecografia_pulmonar_imagenes" name="ecografia_pulmonar_imagenes" multiple class="form-control" accept="image/*">
-         </div>
+<div class="row mb-2 mt-4">
+  <div class="col">
+    <label for="ecografia_pulmonar_imagenes" class="form-label fw-semibold">Subir imágenes de Ecografía Pulmonar:</label>
+    <input type="file" id="ecografia_pulmonar_imagenes" name="ecografia_pulmonar_imagenes" multiple class="form-control" accept="image/*">
+
+    {{#if formulario.ecografia_pulmonar_imagenes}}
+      <p class="text-muted mt-2">Imágenes ya subidas:</p>
+      <ul>
+        {{#each formulario.ecografia_pulmonar_imagenes}}
+          <li><a href="/uploads/{{this}}" target="_blank">{{this}}</a></li>
+        {{/each}}
+      </ul>
+    {{/if}}
+  </div>
 </div>
-</div>
+
+    
 </fieldset>
