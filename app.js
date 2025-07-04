@@ -9,40 +9,54 @@ const path = require("path");
 const app = express();
 
 // Configuración de Handlebars
-app.engine("handlebars", exphbs.engine({
-    partialsDir: "views/partials/",
-    defaultLayout: false,
-    runtimeOptions: {
-	allowProtoPropertiesByDefault: true,
-    	allowProtoMethodsByDefault: true	
+
+
+const hbs = exphbs.create({
+  partialsDir: "views/partials/",
+  defaultLayout: false,
+  runtimeOptions: {
+    allowProtoPropertiesByDefault: true,
+    allowProtoMethodsByDefault: true
+  },
+  helpers: {
+
+    equals: function (a, b) {
+        return a === b;
+    },
+    
+    // Helper de bloque: comparación no estricta
+    ifequal: function (a, b, options) {
+      if (typeof options === "object" && typeof options.fn === "function") {
+        if (a == b) {
+          return options.fn(this);
+        } else {
+          return typeof options.inverse === "function" ? options.inverse(this) : "";
+        }
+      } else {
+        console.warn("⚠️ 'ifequal' usado como helper inline. Usa mejor 'ifequalAttr'.");
+        return "";
+      }
+    },
+
+    // ✅ Helper inline para atributos HTML como selected o checked
+    ifequalAttr: function (a, b, attr = "selected") {
+      return a == b ? attr : "";
+    },
+
+    // Helper para arrays (por ejemplo, checkboxes múltiples)
+    includes: function (array, value) {
+      if (Array.isArray(array)) {
+        return array.includes(value);
+      }
+      return false;
     }
-}));
-
-// helper handlebars
-const handlebars = require("handlebars");
-
-// Helper "equals" (estricta comparación)
-handlebars.registerHelper("equals", function (a, b, options) {
-  return a === b ? options.fn(this) : options.inverse(this);
-});
-
-// Helper "ifequal" (comparación no estricta, útil si hay tipos distintos)
-handlebars.registerHelper("ifequal", function (a, b, options) {
-  return a == b ? options.fn(this) : options.inverse(this);
-});
-
-// Helper "includes" (para checkboxes múltiples, arrays)
-handlebars.registerHelper("includes", function (array, value) {
-  if (Array.isArray(array)) {
-    return array.includes(value);
   }
-  return false;
 });
 
-
-
+app.engine("handlebars", hbs.engine);
 app.set("view engine", "handlebars");
 app.set("views", "./views");
+
 
 // Configurar almacenamiento de imágenes en carpetas por número de historia
 const storage = multer.diskStorage({

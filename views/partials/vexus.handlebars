@@ -33,13 +33,14 @@
         <label for="doppler_VH" class="form-label fst-italic">Doppler Vena Hepática:</label>
       </div>
       <div class="col-9">
-        <select id="doppler_VH" name="doppler_VH" class="form-select">
-          <option value="" {{#unless formulario.doppler_VH}}selected{{/unless}}>Selecciona</option>
-          <option value="normal" {{#ifequal formulario.doppler_VH "normal"}}selected{{/ifequal}}>S > D</option>
-          <option value="leve" {{#ifequal formulario.doppler_VH "leve"}}selected{{/ifequal}}>S < D</option>
-          <option value="grave" {{#ifequal formulario.doppler_VH "grave"}}selected{{/ifequal}}>S reversa</option>
-          <option value="indeterminado" {{#ifequal formulario.doppler_VH "indeterminado"}}selected{{/ifequal}}>Indeterminado</option>
-        </select>
+       <select id="doppler_VH" name="doppler_VH" class="form-select">
+  <option value="" {{#unless formulario.doppler_VH}}selected{{/unless}}>Selecciona</option>
+  <option value="normal" {{ifequalAttr formulario.doppler_VH "normal"}}>S &gt; D</option>
+  <option value="leve" {{ifequalAttr formulario.doppler_VH "leve"}}>S &lt; D</option>
+  <option value="grave" {{ifequalAttr formulario.doppler_VH "grave"}}>S reversa</option>
+  <option value="indeterminado" {{ifequalAttr formulario.doppler_VH "indeterminado"}}>Indeterminado</option>
+</select>
+
       </div>
     </div>
 
@@ -49,13 +50,14 @@
         <label for="doppler_VP" class="form-label fst-italic">Doppler Vena Porta:</label>
       </div>
       <div class="col-9">
-        <select id="doppler_VP" name="doppler_VP" class="form-select">
-          <option value="" {{#unless formulario.doppler_VP}}selected{{/unless}}>Selecciona</option>
-          <option value="normal" {{#ifequal formulario.doppler_VP "normal"}}selected{{/ifequal}}> &gt; 30% normal</option>
-          <option value="leve" {{#ifequal formulario.doppler_VP "leve"}}selected{{/ifequal}}> 30-49% leve</option>
-          <option value="grave" {{#ifequal formulario.doppler_VP "grave"}}selected{{/ifequal}}> &gt; 50% grave</option>
-          <option value="indeterminado" {{#ifequal formulario.doppler_VP "indeterminado"}}selected{{/ifequal}}>Indeterminado</option>
-        </select>
+       <select id="doppler_VP" name="doppler_VP" class="form-select">
+  <option value="" {{#unless formulario.doppler_VP}}selected{{/unless}}>Selecciona</option>
+  <option value="normal" {{ifequalAttr formulario.doppler_VP "normal"}}>&gt; 30% normal</option>
+  <option value="leve" {{ifequalAttr formulario.doppler_VP "leve"}}>30-49% leve</option>
+  <option value="grave" {{ifequalAttr formulario.doppler_VP "grave"}}>&gt; 50% grave</option>
+  <option value="indeterminado" {{ifequalAttr formulario.doppler_VP "indeterminado"}}>Indeterminado</option>
+</select>
+
       </div>
     </div>
 
@@ -65,13 +67,14 @@
         <label for="doppler_IR" class="form-label fst-italic">Doppler Vena Intrarrenal:</label>
       </div>
       <div class="col-9">
-        <select id="doppler_IR" name="doppler_IR" class="form-select">
-          <option value="" {{#unless formulario.doppler_IR}}selected{{/unless}}>Selecciona</option>
-          <option value="normal" {{#ifequal formulario.doppler_IR "normal"}}selected{{/ifequal}}>Flujo continuo normal</option>
-          <option value="leve" {{#ifequal formulario.doppler_IR "leve"}}selected{{/ifequal}}>Flujo discontinuo con ondas S y D</option>
-          <option value="grave" {{#ifequal formulario.doppler_IR "grave"}}selected{{/ifequal}}>Flujo discontinuo solo con onda D</option>
-          <option value="indeterminado" {{#ifequal formulario.doppler_IR "indeterminado"}}selected{{/ifequal}}>Indeterminado</option>
-        </select>
+       <select id="doppler_IR" name="doppler_IR" class="form-select">
+  	<option value="" {{#unless formulario.doppler_IR}}selected{{/unless}}>Selecciona</option>
+  	<option value="normal" {{ifequalAttr formulario.doppler_IR "normal"}}>Flujo continuo normal</option>
+  	<option value="leve" {{ifequalAttr formulario.doppler_IR "leve"}}>Flujo discontinuo con ondas S y D</option>
+  	<option value="grave" {{ifequalAttr formulario.doppler_IR "grave"}}>Flujo discontinuo solo con onda D</option>
+  	<option value="indeterminado" {{ifequalAttr formulario.doppler_IR "indeterminado"}}>Indeterminado</option>
+       </select>
+
       </div>
     </div>
 
