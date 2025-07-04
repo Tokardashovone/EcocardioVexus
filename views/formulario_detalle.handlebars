@@ -25,14 +25,24 @@
         ANTECEDENTES
         </button></h2>
         <div class="collapse" id="collapseAntecedentes">
+
+    {{#if formulario.edad}}
+         <h3 class="mt-4">Edad</h3>
+         <p><strong>Edad del paciente:</strong> {{formulario.edad}} años</p>
+    {{/if}}
+
+    {{#if formulario.sexo}}
+         <h3 class="mt-4">Sexo</h3>
+         <p><strong>Sexo del paciente:</strong> {{formulario.sexo}}</p>
+    {{/if}}
         
 	 <h3 class="mt-4">Alergias</h3>
     {{#if formulario.alergias}} 
         <p><strong>Alergias:</strong> {{formulario.alergias}}</p> 
     {{/if}}
 
-    <h3 class="mt-4">Tabaquismo</h3>
     {{#if formulario.tabaquismo}} 
+    <h3 class="mt-4">Tabaquismo</h3
         <p><strong>Fumador:</strong> {{formulario.tabaquismo}}</p> 
     {{/if}}
     {{#if formulario.cantidad_cigarrillos}} 
@@ -48,8 +58,9 @@
         <p><strong>Tiempo sin fumar:</strong> {{formulario.tiempo_ex_fumador}}</p> 
     {{/if}}
 
-    <h3 class="mt-4">Alcohol</h3>
-    {{#if formulario.alcohol}} 
+
+    {{#if formulario.alcohol}}
+    <h3 class="mt-4">Alcohol</h3> 
         <p><strong>Bebedor:</strong> {{formulario.alcohol}}</p> 
     {{/if}}
     {{#if formulario.bebedor}} 
@@ -59,9 +70,10 @@
         <p><strong>Ex-bebedor:</strong> {{formulario.ex_bebedor}}</p> 
     {{/if}}
 
-    <h3 class="mt-4">Otros Hábitos</h3>
+   
     {{#if formulario.otros}} 
-        <p><strong>Uso de otras sustancias:</strong> {{formulario.otros}}</p> 
+       <h3 class="mt-4">Otros Hábitos</h3> 
+       <p><strong>Uso de otras sustancias:</strong> {{formulario.otros}}</p> 
     {{/if}}
     {{#if formulario.tipo_otros}} 
         <p><strong>Tipo de sustancia:</strong> {{formulario.tipo_otros}}</p> 
@@ -74,36 +86,42 @@
         </button></h2>
         <div class="collapse" id="collapseEnfermedadesAsociadas">
 
-        <h3 class="mt-4">HTA</h3>
-        {{#if formulario.control_HTA}} <p><strong>Control de HTA:</strong> {{formulario.control_HTA}}</p> {{/if}}
+       
+        {{#if formulario.control_HTA}}  <h3 class="mt-4">HTA</h3> <p><strong>Control de HTA:</strong> {{formulario.control_HTA}}</p> {{/if}}
         {{#if formulario.tratamiento_HTA}} <p><strong>Tratamiento HTA:</strong> {{formulario.tratamiento_HTA}}</p> {{/if}}
 
-	 <h3 class="mt-4">Obesidad</h3>
-    {{#if formulario.obesidad}} 
+	
+    {{#if formulario.obesidad}}
+	<h3 class="mt-4">Obesidad</h3> 
         <p><strong>Clasificación:</strong> {{formulario.obesidad}}</p> 
     {{/if}}
 
-    <h3 class="mt-4">Dislipemia</h3>
+   
     {{#if formulario.dislipemia}} 
-        <p><strong>Tipo:</strong> {{formulario.dislipemia}}</p> 
+         <h3 class="mt-4">Dislipemia</h3>  
+         <p><strong>Tipo:</strong> {{formulario.dislipemia}}</p> 
     {{/if}}
 
-    <h3 class="mt-4">Diabetes Mellitus</h3>
+   
     {{#if formulario.tipo_diabetes}} 
+        <h3 class="mt-4">Diabetes Mellitus</h3>
         <p><strong>Tipo:</strong> {{formulario.tipo_diabetes}}</p> 
     {{/if}}
     {{#if formulario.tratamiento_diabetes}} 
         <p><strong>Tratamiento:</strong> {{formulario.tratamiento_diabetes}}</p> 
     {{/if}}
 
-	  <h3 class="mt-4">Aneurisma Aórtico</h3>
+	
     {{#if formulario.toracico}} 
+        <h3 class="mt-4">Aneurisma Aórtico</h3>
         <p><strong>Torácico:</strong> {{formulario.toracico}}</p> 
     {{/if}}
     {{#if formulario.abdominal}} 
+        <h3 class="mt-4">Aneurisma Aórtico</h3>
         <p><strong>Abdominal:</strong> {{formulario.abdominal}}</p> 
     {{/if}}
     {{#if formulario.intervenido}} 
+        <h3 class="mt-4">Aneurisma Aórtico</h3>
         <p><strong>Intervenido:</strong> {{formulario.intervenido}}</p> 
     {{/if}}
 

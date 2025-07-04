@@ -44,6 +44,12 @@ const FormularioSchema = new mongoose.Schema({
 
     // Antecedentes generales
     alergias: String,
+    edad: Number,
+  sexo: {
+    type: String,
+    enum: ['masculino', 'femenino'],
+    required: true
+  },
 
     // Hábitos tóxicos
     tabaquismo: String, // "si" o "no"

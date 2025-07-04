@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <h1 class="m-5 text-center">FORMULARIO ECOGRAFIA CARDIACA, PULMONAR Y VEXUS</h1>
 
 
-    <form action="/submit" method="POST" enctype="multipart/form-data">
+    <form action="{{#if formulario}}/actualizar/{{formulario._id}}{{else}}/submit{{/if}}" method="POST" enctype="multipart/form-data">
 
 	{{> datos-administrativos }}
 
@@ -75,22 +75,22 @@ document.addEventListener("DOMContentLoaded", function () {
 	   
 	    <!-- Obesidad -->
 	    <label for="Obesidad" class="form-label fw-semibold">Obesidad:</label>
-            <select class="form-select" id="Obesidad" name="Obesidad" >
-                <option value="">Selecciona</option>
-		<option value="sobrepeso">Sobrepeso    IMC 25-30</option>
-                <option value="moderada">Moderada     IMC 30-35</option>
-                <option value="grave">Grave        IMC 35-40</option>
-                <option value="morbida">Mórbida      IMC > 40</option>
-                <option value="supermorbida">Supermórbida IMC > 55</option>
+            <select class="form-select" id="obesidad" name="obesidad" >
+                <option value="" {{#unless formulario.obesidad}}selected{{/unless}}>Selecciona</option>
+		<option value="sobrepeso" {{ifequalAttr formulario.obesidad "sobrepeso"}}>Sobrepeso    IMC 25-30</option>
+                <option value="moderada" {{ifequalAttr formulario.obesidad "moderada"}}>Moderada     IMC 30-35</option>
+                <option value="grave" {{ifequalAttr formulario.obesidad "grave"}}>Grave        IMC 35-40</option>
+                <option value="morbida" {{ifequalAttr formulario.obesidad "morbida"}}>Mórbida      IMC > 40</option>
+                <option value="supermorbida" {{ifequalAttr formulario.obesidad "supermorbida"}}>Supermórbida IMC > 55</option>
             </select><br><br>
       
  	    <!-- Dislipemia -->
             <label for="Dislipemia" class="form-label fw-semibold">Dislipemia:</label>
-            <select class="form-select" id="Obesidad" name="Obesidad" >
-                <option value="">Selecciona</option>
-	        <option value="hipercolesterolemia">Hipercolesterolemia</option>
-                <option value="hipertrigliceridemia">Hipertrigliceridemia</option>
-                <option value="mixta">Mixta</option>
+            <select class="form-select" id="Dislipemia" name="dislipemia" >
+                <option value="" {{#unless formulario.dislipemia}}selected{{/unless}}>Selecciona</option>
+	        <option value="hipercolesterolemia" {{ifequalAttr formulario.dislipemia "hipercolesterolemia"}}>Hipercolesterolemia</option>
+                <option value="hipertrigliceridemia" {{ifequalAttr formulario.dislipemia "hipertrigliceridemia"}}>Hipertrigliceridemia</option>
+                <option value="mixta" {{ifequalAttr formulario.dislipemia "mixta"}}>Mixta</option>
 
             </select><br><br>
     
@@ -98,15 +98,15 @@ document.addEventListener("DOMContentLoaded", function () {
 	    <p class="fw-bold">Diabetes Mellitus</p>
             <label for="tipo_diabetes" class="form-label fst-italic">Tipo de Diabetes:</label>
             <select class="form-select" id="tipo_diabetes" name="tipo-diabetes" >
-                <option value="">Selecciona</option>
-		<option value="tipo_I">Tipo I</option>
-                <option value="tipo_II">Tipo II</option>
+                <option value="" {{#unless formulario.tipo_diabetes}}selected{{/unless}}>Selecciona</option>
+		<option value="tipo_I" {{ifequalAttr formulario.tipo_diabetes "tipo_I"}}>Tipo I</option>
+                <option value="tipo_II" {{ifequalAttr formulario.tipo_diabetes "tipo_II"}}>Tipo II</option>
             </select><br>
 	    <label for="tratamiento" class="form-label fst-italic">Tratamiento</label>
-            <select class="form-select" id="tratamiento" name="tratamiento" >
-                <option value="">Selecciona</option>
-		<option value="ado">ADO</option>
-                <option value="insulinoterapia">Insulinoterapia</option>
+            <select class="form-select" id="tratamiento_diabetes" name="tratamiento_diabetes" >
+                <option value="" {{#unless formulario.tratamiento_diabetes}}selected{{/unless}}>Selecciona</option>
+		<option value="ado" {{ifequalAttr formulario.tratamiento_diabetes "ado"}}>ADO</option>
+                <option value="insulinoterapia" {{ifequalAttr formulario.tratamiento_diabetes "insulinoterapia"}}>Insulinoterapia</option>
             </select><br><br>
         
 	    <!-- Cardiovasculares -->
@@ -125,16 +125,16 @@ document.addEventListener("DOMContentLoaded", function () {
 	    <div class="collapse" id="collapseHTA">
 
             <select class="form-select" id="control_HTA" name="control_HTA" >
-                <option value="">Selecciona</option>
-		<option value="buen_control">Buen control</option>
-                <option value="tipo_II">Mal control</option>
+                <option value="" {{ifequalAttr formulario.control_HTA ""}}>Selecciona</option>
+		<option value="buen_control" {{ifequalAttr formulario.control_HTA "buen_control"}}>Buen control</option>
+                <option value="mal_control" {{ifequalAttr formulario.control_HTA "mal_control"}}>Mal control</option>
             </select><br><br>
 	    <div class="row">
 	    	<div class="col-2">
 	        	<label class="fw-italic" for="tratamiento_HTA">Tratamiento:</label>
 		</div>
 		<div class="col-8">
-		        <input type="text" id="tratamiento_HTA" name="tratamiento_HTA" class="form-control">
+		        <input type="text" id="tratamiento_HTA" name="tratamiento_HTA" class="form-control" value="{{formulario.tratamiento_HTA}}">
 	        </div>
 
 	    </div>
@@ -186,13 +186,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	{{> ecografia-pulmonar }}
         
-	<div class="row m-2">
-		<div class="col">
-			<button type="submit" class="btn btn-success mt-3">Enviar</button>
-			<a href="/formularios" class="btn btn-primary mt-3">Ver Formularios</a>
-		</div>
-	</div>
-    </form>
+ <!-- Botón de envío -->
+  <div class="row m-2">
+    <div class="col">
+      <button type="submit" class="btn btn-success mt-3">
+        {{#if formulario}}Modificar{{else}}Enviar{{/if}}
+      </button>
+
+      <a href="/formularios" class="btn btn-primary mt-3">Ver Formularios</a>
+    </div>
+  </div>
+</form>
 
 </div>
 </div>
