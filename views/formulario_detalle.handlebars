@@ -576,6 +576,36 @@
 
 </div>
 
+<!-- 🩺 Escalas de Gravedad -->
+<h2 class="m-3">
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGravedadEscalas" aria-expanded="false" aria-controls="collapseGravedadEscalas">
+    Escalas de Gravedad
+  </button>
+</h2>
+
+<div class="collapse" id="collapseGravedadEscalas">
+  <h3 class="mt-4">Evaluación de Severidad Clínica</h3>
+
+  {{#if formulario.glasgow_total}} 
+    <p><strong>Escala de Glasgow:</strong> {{formulario.glasgow_total}} puntos</p>
+  {{/if}}
+
+  {{#if formulario.apache2}} 
+    <p><strong>APACHE II:</strong> {{formulario.apache2}} puntos</p>
+  {{/if}}
+
+  {{#if formulario.saps2}} 
+    <p><strong>SAPS II:</strong> {{formulario.saps2}} puntos</p>
+  {{/if}}
+
+  {{#if formulario.sofa}} 
+    <p><strong>SOFA:</strong> {{formulario.sofa}} puntos</p>
+  {{/if}}
+
+  
+</div>
+
+
         <!-- 📌 Ecocardiografía -->
 
 	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcocardiografia" aria-expanded="false" aria-controls="collapseExample">
@@ -608,6 +638,20 @@
         {{#if formulario.doppler_porta}} <p><strong>Doppler vena porta:</strong> {{formulario.doppler_porta}}</p> {{/if}}
         {{#if formulario.doppler_intrarrenal}} <p><strong>Doppler intrarrenal:</strong> {{formulario.doppler_intrarrenal}}</p> {{/if}}
 
+<h3 class="mt-4">Evaluación VExUS</h3>
+
+  {{#if formulario.gravedad_vexus_grados}} 
+    <p><strong>Grado VEXUS:</strong> {{formulario.gravedad_vexus_grados}}</p>
+  {{else}} 
+    <p><strong>Grado VEXUS:</strong> No evaluable</p>
+  {{/if}}
+
+  {{#if formulario.gravedad_vexus_estadios}} 
+    <p><strong>Estadio VEXUS:</strong> {{formulario.gravedad_vexus_estadios}}</p>
+  {{else}} 
+    <p><strong>Estadio VEXUS:</strong> No evaluable</p>
+  {{/if}}
+
 	 <h4>Imágenes de Vexus</h4>
         {{#each formulario.vexus_imagenes}}
             <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Vexus">
@@ -615,29 +659,52 @@
 
 	</div>
 
-        <!-- 📌 Ecografía Pulmonar -->
+<!-- 📌 Ecografía Pulmonar -->
+<h2 class="m-3">
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseExample">
+    ECOGRAFIA PULMONAR
+  </button>
+</h2>
 
-	<h2 class="m-3" ><button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseExample">
-        ECOGRAFIA PULMONAR
-        </button></h2>
-        <div class="collapse" id="collapseEcografiaPulmonar">
+<div class="collapse" id="collapseEcografiaPulmonar">
+  <h3 class="mt-4">Ecografía Pulmonar</h3>
 
-        <h3 class="mt-4">Ecografía Pulmonar</h3>
+  <!-- Líneas B Derecha -->
+  {{#if formulario.lineas_b_derecha}}
+    <p><strong>Líneas B (Pulmón Derecho):</strong>
+      {{#each formulario.lineas_b_derecha}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+    </p>
+  {{/if}}
+
+  <!-- Líneas B Izquierda -->
+  {{#if formulario.lineas_b_izquierda}}
+    <p><strong>Líneas B (Pulmón Izquierdo):</strong>
+      {{#each formulario.lineas_b_izquierda}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+    </p>
+  {{/if}}
+
+  <!-- Derrame Pleural Derecho -->
+  {{#if formulario.distancia_pared_pulmon_derecho}} <p><strong>Distancia pared-pulmón (Derecho):</strong> {{formulario.distancia_pared_pulmon_derecho}}</p> {{/if}}
+  {{#if formulario.distancia_base_diafragma_derecho}} <p><strong>Distancia base-diafragma (Derecho):</strong> {{formulario.distancia_base_diafragma_derecho}}</p> {{/if}}
+  {{#if formulario.altura_derrame_derecho}} <p><strong>Altura del derrame (Derecho):</strong> {{formulario.altura_derrame_derecho}}</p> {{/if}}
+
+  <!-- Derrame Pleural Izquierdo -->
+  {{#if formulario.distancia_pared_pulmon_izquierdo}} <p><strong>Distancia pared-pulmón (Izquierdo):</strong> {{formulario.distancia_pared_pulmon_izquierdo}}</p> {{/if}}
+  {{#if formulario.distancia_base_diafragma_izquierdo}} <p><strong>Distancia base-diafragma (Izquierdo):</strong> {{formulario.distancia_base_diafragma_izquierdo}}</p> {{/if}}
+  {{#if formulario.altura_derrame_izquierdo}} <p><strong>Altura del derrame (Izquierdo):</strong> {{formulario.altura_derrame_izquierdo}}</p> {{/if}}
+
+  <!-- Imágenes -->
+  <h4>Imágenes de Ecografía Pulmonar</h4>
+  {{#each formulario.ecografia_pulmonar_imagenes}}
+    <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Ecografía Pulmonar">
+  {{/each}}
+</div>
+
+<!-- Botones de navegación -->
+<a href="/formularios" class="btn btn-secondary mt-3">Volver</a>
+<a href="/editar/{{formulario._id}}" class="btn btn-warning mt-3">Modificar</a>
 
 
-        {{#if formulario.lineas_b}} <p><strong>Líneas B:</strong> {{#each formulario.lineas_b}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
-        {{#if formulario.distancia_pared_pulmon}} <p><strong>Distancia pared-pulmón:</strong> {{formulario.distancia_pared_pulmon}}</p> {{/if}}
-        {{#if formulario.distancia_base_diafragma}} <p><strong>Distancia base-diafragma:</strong> {{formulario.distancia_base_diafragma}}</p> {{/if}}
-        {{#if formulario.altura_derrame}} <p><strong>Altura del derrame:</strong> {{formulario.altura_derrame}}</p> {{/if}}
-        <h4>Imágenes de Ecografía Pulmonar</h4>
-        {{#each formulario.ecografia_pulmonar_imagenes}}
-            <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Ecografía Pulmonar">
-        {{/each}}
-
-	</div>
-
-        <a href="/formularios" class="btn btn-secondary mt-3">Volver</a>
-	<a href="/editar/{{formulario._id}}" class="btn btn-warning mt-3">Modificar</a>
 
     </div>
 

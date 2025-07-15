@@ -414,7 +414,7 @@ function calcularAPACHE2(body) {
     else score += 0;
   }
 
-  // 🩸 Hematocrito (si lo tienes, aquí lo puedes añadir)
+  // 🩸 Hematocrito (mi version en hemoglobina)
 
 const hemoglobina = parseFloat(body.hemoglobina);
 if (!isNaN(hemoglobina)) {
@@ -491,6 +491,50 @@ if (!isNaN(hemoglobina)) {
   return score;
 }
 
+// Funciones para gravedad en grados y estadio vexus
+
+function calcularVexusGrado({ colapso_VCI, doppler_VH, doppler_VP, doppler_IR }) {
+  const colapso = parseFloat(colapso_VCI);
+  const dopplers = [doppler_VH, doppler_VP, doppler_IR];
+
+  // Si hay algún doppler indeterminado, no se puede calcular
+  if (dopplers.includes("indeterminado") || isNaN(colapso)) {
+    return null; // O "no evaluable"
+  }
+
+  const numModerados = dopplers.filter(v => v === "leve").length;
+  const numGraves = dopplers.filter(v => v === "grave").length;
+
+  if (colapso < 50) return 0;
+
+  if (numGraves >= 2) return 3;
+  else if (numGraves >= 1 || numModerados >= 2) return 2;
+  else if (numModerados >= 1) return 1;
+  return 0;
+}
+
+function calcularVexusEstadio({ colapso_VCI, doppler_VH, doppler_VP, doppler_IR }) {
+  const colapsoVCI = parseFloat(colapso_VCI);
+  const dopplers = [doppler_VH, doppler_VP, doppler_IR];
+
+  if (dopplers.includes("indeterminado")) return null;
+  if (isNaN(colapsoVCI)) return null;
+
+  const normales = dopplers.filter(v => v === "normal").length;
+  const leves = dopplers.filter(v => v === "leve").length;
+  const graves = dopplers.filter(v => v === "grave").length;
+
+  if (colapsoVCI < 50) {
+    if (graves === 0 && leves === 0) return "A";
+    else return "C";
+  }
+
+  if (graves >= 2) return "E";
+  else if (graves >= 1) return "C";
+  else if (leves >= 2) return "B";
+  else if (leves >= 1) return "A";
+  return "A";
+}
 
 
 // Ruta para guardar el formulario en MongoDB con imágenes
@@ -621,6 +665,8 @@ datosFormulario.apache2 = calcularAPACHE2({
   glasgow_total: datosFormulario.glasgow_total
 });
 
+datosFormulario.gravedad_vexus_grados = calcularVexusGrado(req.body);
+datosFormulario.gravedad_vexus_estadios = calcularVexusEstadio(req.body);
 
 
         // Guardar el formulario en MongoDB con todos los datos e imágenes

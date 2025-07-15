@@ -15,33 +15,33 @@
 <label for="apertura_ocular" class="fw-semibold">Apertura ocular:</label>
 <select id="apertura_ocular" name="apertura_ocular" class="form-control">
   <option value="">Seleccionar</option>
-  <option value="4" {{ifequal formulario.apertura_ocular "4"}}selected{{/ifequal}}>4 - Espontánea</option>
-  <option value="3" {{ifequal formulario.apertura_ocular "3"}}selected{{/ifequal}}>3 - A la voz</option>
-  <option value="2" {{ifequal formulario.apertura_ocular "2"}}selected{{/ifequal}}>2 - Al dolor</option>
-  <option value="1" {{ifequal formulario.apertura_ocular "1"}}selected{{/ifequal}}>1 - No responde</option>
+  <option value="4" {{ifequalAttr formulario.apertura_ocular "4"}}>4 - Espontánea</option>
+  <option value="3" {{ifequalAttr formulario.apertura_ocular "3"}}>3 - A la voz</option>
+  <option value="2" {{ifequalAttr formulario.apertura_ocular "2"}}>2 - Al dolor</option>
+  <option value="1" {{ifequalAttr formulario.apertura_ocular "1"}}>1 - No responde</option>
 </select><br>
 
 <!-- Respuesta verbal -->
 <label for="respuesta_verbal" class="fw-semibold">Respuesta verbal:</label>
 <select id="respuesta_verbal" name="respuesta_verbal" class="form-control">
   <option value="">Seleccionar</option>
-  <option value="5" {{ifequal formulario.respuesta_verbal "5"}}selected{{/ifequal}}>5 - Orientado</option>
-  <option value="4" {{ifequal formulario.respuesta_verbal "4"}}selected{{/ifequal}}>4 - Confuso</option>
-  <option value="3" {{ifequal formulario.respuesta_verbal "3"}}selected{{/ifequal}}>3 - Palabras inapropiadas</option>
-  <option value="2" {{ifequal formulario.respuesta_verbal "2"}}selected{{/ifequal}}>2 - Sonidos incomprensibles</option>
-  <option value="1" {{ifequal formulario.respuesta_verbal "1"}}selected{{/ifequal}}>1 - No responde</option>
+  <option value="5" {{ifequalAttr formulario.respuesta_verbal "5"}}>5 - Orientado</option>
+  <option value="4" {{ifequalAttr formulario.respuesta_verbal "4"}}>4 - Confuso</option>
+  <option value="3" {{ifequalAttr formulario.respuesta_verbal "3"}}>3 - Palabras inapropiadas</option>
+  <option value="2" {{ifequalAttr formulario.respuesta_verbal "2"}}>2 - Sonidos incomprensibles</option>
+  <option value="1" {{ifequalAttr formulario.respuesta_verbal "1"}}>1 - No responde</option>
 </select><br>
 
 <!-- Respuesta motora -->
 <label for="respuesta_motora" class="fw-semibold">Respuesta motora:</label>
 <select id="respuesta_motora" name="respuesta_motora" class="form-control">
   <option value="">Seleccionar</option>
-  <option value="6" {{ifequal formulario.respuesta_motora "6"}}selected{{/ifequal}}>6 - Obedece órdenes</option>
-  <option value="5" {{ifequal formulario.respuesta_motora "5"}}selected{{/ifequal}}>5 - Localiza el dolor</option>
-  <option value="4" {{ifequal formulario.respuesta_motora "4"}}selected{{/ifequal}}>4 - Retira al dolor</option>
-  <option value="3" {{ifequal formulario.respuesta_motora "3"}}selected{{/ifequal}}>3 - Flexión anormal</option>
-  <option value="2" {{ifequal formulario.respuesta_motora "2"}}selected{{/ifequal}}>2 - Extensión anormal</option>
-  <option value="1" {{ifequal formulario.respuesta_motora "1"}}selected{{/ifequal}}>1 - No responde</option>
+  <option value="6" {{ifequalAttr formulario.respuesta_motora "6"}}>6 - Obedece órdenes</option>
+  <option value="5" {{ifequalAttr formulario.respuesta_motora "5"}}>5 - Localiza el dolor</option>
+  <option value="4" {{ifequalAttr formulario.respuesta_motora "4"}}>4 - Retira al dolor</option>
+  <option value="3" {{ifequalAttr formulario.respuesta_motora "3"}}>3 - Flexión anormal</option>
+  <option value="2" {{ifequalAttr formulario.respuesta_motora "2"}}>2 - Extensión anormal</option>
+  <option value="1" {{ifequalAttr formulario.respuesta_motora "1"}}>1 - No responde</option>
 </select><br>
 
 

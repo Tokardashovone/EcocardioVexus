@@ -368,6 +368,12 @@ doppler_VP: String, // "normal", "leve", "grave", "indeterminado"
 doppler_IR: String, // "normal", "leve", "grave", "indeterminado"
 vexus_imagenes: { type: [String], default: [] },
 
+//Grados Vexus
+
+gravedad_vexus_grados: { type: Number, default: null },
+gravedad_vexus_estadios: { type: String, default: null }, // Puede ser "A"–"E" o null
+
+
 // Ecografía Pulmonar
 
 // Líneas B por lado
