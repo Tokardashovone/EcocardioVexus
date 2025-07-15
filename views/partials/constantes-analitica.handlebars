@@ -8,11 +8,51 @@
 
   <div class="collapse" id="collapseConstantesAnalitica">
 
+    <!-- Sección Glasgow -->
+<h3 class="mt-4">Escala  Glasgow</h3>
+
+<!-- Apertura ocular -->
+<label for="apertura_ocular" class="fw-semibold">Apertura ocular:</label>
+<select id="apertura_ocular" name="apertura_ocular" class="form-control">
+  <option value="">Seleccionar</option>
+  <option value="4" {{ifequal formulario.apertura_ocular "4"}}selected{{/ifequal}}>4 - Espontánea</option>
+  <option value="3" {{ifequal formulario.apertura_ocular "3"}}selected{{/ifequal}}>3 - A la voz</option>
+  <option value="2" {{ifequal formulario.apertura_ocular "2"}}selected{{/ifequal}}>2 - Al dolor</option>
+  <option value="1" {{ifequal formulario.apertura_ocular "1"}}selected{{/ifequal}}>1 - No responde</option>
+</select><br>
+
+<!-- Respuesta verbal -->
+<label for="respuesta_verbal" class="fw-semibold">Respuesta verbal:</label>
+<select id="respuesta_verbal" name="respuesta_verbal" class="form-control">
+  <option value="">Seleccionar</option>
+  <option value="5" {{ifequal formulario.respuesta_verbal "5"}}selected{{/ifequal}}>5 - Orientado</option>
+  <option value="4" {{ifequal formulario.respuesta_verbal "4"}}selected{{/ifequal}}>4 - Confuso</option>
+  <option value="3" {{ifequal formulario.respuesta_verbal "3"}}selected{{/ifequal}}>3 - Palabras inapropiadas</option>
+  <option value="2" {{ifequal formulario.respuesta_verbal "2"}}selected{{/ifequal}}>2 - Sonidos incomprensibles</option>
+  <option value="1" {{ifequal formulario.respuesta_verbal "1"}}selected{{/ifequal}}>1 - No responde</option>
+</select><br>
+
+<!-- Respuesta motora -->
+<label for="respuesta_motora" class="fw-semibold">Respuesta motora:</label>
+<select id="respuesta_motora" name="respuesta_motora" class="form-control">
+  <option value="">Seleccionar</option>
+  <option value="6" {{ifequal formulario.respuesta_motora "6"}}selected{{/ifequal}}>6 - Obedece órdenes</option>
+  <option value="5" {{ifequal formulario.respuesta_motora "5"}}selected{{/ifequal}}>5 - Localiza el dolor</option>
+  <option value="4" {{ifequal formulario.respuesta_motora "4"}}selected{{/ifequal}}>4 - Retira al dolor</option>
+  <option value="3" {{ifequal formulario.respuesta_motora "3"}}selected{{/ifequal}}>3 - Flexión anormal</option>
+  <option value="2" {{ifequal formulario.respuesta_motora "2"}}selected{{/ifequal}}>2 - Extensión anormal</option>
+  <option value="1" {{ifequal formulario.respuesta_motora "1"}}selected{{/ifequal}}>1 - No responde</option>
+</select><br>
+
+
     <!-- Sección de Constantes -->
     <h3 class="mt-4">Constantes</h3>
 
     <label for="temperatura" class="fw-semibold">Temperatura (°C):</label>
     <input type="number" step="any" id="temperatura" name="temperatura" class="form-control" value="{{formulario.temperatura}}"><br>
+
+    <label for="FiO2" class="fw-semibold">FiO2 (%):</label>
+    <input type="number" step="any" id="FiO2" name="FiO2" class="form-control" value="{{formulario.FiO2}}"><br>
 
     <label for="presion_sistolica" class="fw-semibold">Presión Arterial Sistólica (mmHg):</label>
     <input type="number" id="presion_sistolica" name="presion_sistolica" class="form-control" value="{{formulario.presion_sistolica}}"><br>
@@ -32,8 +72,18 @@
     <label for="frecuencia_cardiaca" class="fw-semibold">Frecuencia cardiaca:</label>
     <input type="number" id="frecuencia_cardiaca" name="frecuencia_cardiaca" class="form-control" value="{{formulario.frecuencia_cardiaca}}"><br>
 
+    <label for="diuresis_ml_hora" class="fw-semibold">FiO2 (%):</label>
+    <input type="number" step="any" id="diuresis_ml_hora" name="diuresis_ml_hora" class="form-control" value="{{formulario.diuresis_ml_hora}}"><br>
+
+
     <!-- Sección de Analítica -->
     <h3 class="mt-4">Analítica</h3>
+
+    <label for="sodio" class="fw-semibold">Na (mg/dL):</label>
+    <input type="number" step="any" id="sodio" name="sodio" class="form-control" value="{{formulario.sodio}}"><br>
+
+    <label for="potasio" class="fw-semibold">K (mg/dL):</label>
+    <input type="number" step="any" id="potasio" name="potasio" class="form-control" value="{{formulario.potasio}}"><br>
 
     <label for="cr" class="fw-semibold">Creatinina (Cr mg/dL):</label>
     <input type="number" step="any" id="cr" name="cr" class="form-control" value="{{formulario.cr}}"><br>
@@ -47,8 +97,8 @@
     <label for="gpt" class="fw-semibold">GPT (mg/dL):</label>
     <input type="number" step="any" id="gpt" name="gpt" class="form-control" value="{{formulario.gpt}}"><br>
 
-    <label for="bt" class="fw-semibold">Bilirrubina Total (BT mg/dL):</label>
-    <input type="number" step="any" id="bt" name="bt" class="form-control" value="{{formulario.bt}}"><br>
+    <label for="bilirrubina" class="fw-semibold">Bilirrubina Total (BT mg/dL):</label>
+    <input type="number" step="any" id="bt" name="bilirrubina" class="form-control" value="{{formulario.bilirrubina}}"><br>
 
     <label for="pcr" class="fw-semibold">Proteína C Reactiva (PCR mg/L):</label>
     <input type="number" step="any" id="pcr" name="pcr" class="form-control" value="{{formulario.pcr}}"><br>
@@ -65,11 +115,11 @@
     <label for="bicarbonato" class="fw-semibold">Bicarbonato: (mmol/L)</label>
     <input type="number" step="any" id="bicarbonato" name="bicarbonato" class="form-control" value="{{formulario.bicarbonato}}"><br>
 
-    <label for="pao2" class="fw-semibold">PaO₂ (mmHg):</label>
-    <input type="number" id="pao2" name="pao2" class="form-control" value="{{formulario.pao2}}"><br>
+    <label for="paO2" class="fw-semibold">PaO₂ (mmHg):</label>
+    <input type="number" id="paO2" name="paO2" class="form-control" value="{{formulario.paO2}}"><br>
 
-    <label for="paco2" class="fw-semibold">PaCO₂ (mmHg):</label>
-    <input type="number" id="paco2" name="paco2" class="form-control" value="{{formulario.paco2}}"><br>
+    <label for="paCo2" class="fw-semibold">PaCO₂ (mmHg):</label>
+    <input type="number" id="paCo2" name="paCo2" class="form-control" value="{{formulario.paCo2}}"><br>
 
     <label for="hemoglobina" class="fw-semibold">Hemoglobina (g/dL):</label>
     <input type="number" step="any" id="hemoglobina" name="hemoglobina" class="form-control" value="{{formulario.hemoglobina}}"><br>

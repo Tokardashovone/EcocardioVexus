@@ -311,7 +311,7 @@ polimiositis_dermatomio: Boolean,
 sindrome_sjogren: Boolean,
 granulomatosis_wegener: Boolean,
 enfermedad_behcet: Boolean,
-tromboangeitis_abliterante: Boolean,
+tromboangeitis_obliterante: Boolean,
 osteoartrosis: Boolean,
 otros_reumatologicas: String,
 
@@ -319,6 +319,8 @@ otros_reumatologicas: String,
 
     // Analitica y Constantes
     temperatura: Number,
+    FiO2: Number,
+    diuresis_ml_hora: Number,
     presion_sistolica: Number,
     presion_diastolica: Number,
     presion_media: Number,
@@ -327,22 +329,36 @@ otros_reumatologicas: String,
     frecuencia_cardiaca: Number,
     cr: Number,
     urea: Number,
+    sodio: Number,
+    potasio: Number,
     got: Number,
     gpt: Number,
-    bt: Number,
+    bilirrubina: Number,
     pcr: Number,
     pct: Number,
     lactico: Number,
     ph: Number,
     bicarbonato: Number,
-    pao2: Number,
-    paco2: Number,
+    paO2: Number,
+    paCo2: Number,
     hemoglobina: Number,
     leucocitos: Number,
     plaquetas: Number,
     inr: Number,
     tpta: Number,
     actividad_protrombina: Number,
+
+// Escala de Coma de Glasgow
+apertura_ocular: { type: Number, default: null },
+respuesta_verbal: { type: Number, default: null },
+respuesta_motora: { type: Number, default: null },
+glasgow_total: { type: Number, default: null }, // Puedes calcularlo en el backend si quieres almacenar el total
+
+// Escalas de Gravedad
+saps2: { type: Number, default: null },
+sofa: { type: Number, default: null },
+apache2: { type: Number, default: null },
+
 
 // VEXUS
 diametro_VCI: Number,
@@ -351,12 +367,26 @@ doppler_VH: String, // "normal", "leve", "grave", "indeterminado"
 doppler_VP: String, // "normal", "leve", "grave", "indeterminado"
 doppler_IR: String, // "normal", "leve", "grave", "indeterminado"
 vexus_imagenes: { type: [String], default: [] },
- // Ecografía Pulmonar
-    lineas_b: { type: [String], default: [] }, // Se guarda como un array de strings (puede haber varias líneas B)
-    distancia_base_diafragma: { type: Number, default: null },
-    distancia_pared_pulmon: { type: Number, default: null },
-    altura_derrame: { type: Number, default: null },
-    ecografia_pulmonar_imagenes: { type: [String], default: [] }
+
+// Ecografía Pulmonar
+
+// Líneas B por lado
+lineas_b_derecha: { type: [String], default: [] },
+lineas_b_izquierda: { type: [String], default: [] },
+
+// Derrame Pleural Derecho
+distancia_base_diafragma_derecho: { type: Number, default: null },
+distancia_pared_pulmon_derecho: { type: Number, default: null },
+altura_derrame_derecho: { type: Number, default: null },
+
+// Derrame Pleural Izquierdo
+distancia_base_diafragma_izquierdo: { type: Number, default: null },
+distancia_pared_pulmon_izquierdo: { type: Number, default: null },
+altura_derrame_izquierdo: { type: Number, default: null },
+
+// Imágenes generales de ecografía pulmonar
+ecografia_pulmonar_imagenes: { type: [String], default: [] }
+
 
 });
 
