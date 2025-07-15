@@ -474,13 +474,13 @@
         {{#if formulario.tipo_intervencion}} <p><strong>Tipo de intervención:</strong> {{formulario.tipo_intervencion}}</p> {{/if}}
         {{#if formulario.ventilacion}} <p><strong>Tipo de ventilación:</strong> {{formulario.ventilacion}}</p> 
 
-        {{#equals formulario.ventilacion "mecanica"}}
+        {{#ifequal formulario.ventilacion "mecanica"}}
         <p><strong>Volumen Tidal:</strong> {{formulario.volumen_tidal}}</p>
         <p><strong>Frecuencia Respiratoria:</strong> {{formulario.frecuencia_respiratoria}}</p>
         <p><strong>Presión Pico:</strong> {{formulario.presion_pico}}</p>
         <p><strong>PEEP:</strong> {{formulario.peep}}</p>
         <p><strong>EtCO2:</strong> {{formulario.etco2}}</p>
-        {{/equals}}
+        {{/ifequal}}
 
 	{{/if}}
 
@@ -603,8 +603,12 @@
 
         <h3 class="mt-4">VEXUS</h3>
         {{#if formulario.diametro_VCI}} <p><strong>Diámetro VCI:</strong> {{formulario.diametro_VCI}}</p> {{/if}}
+	{{#if formulario.colapso_VCI}}  <p><strong>Colapso VCI:</strong> {{formulario.colapso_VCI}}%</p> {{/if}}
         {{#if formulario.doppler_VH}} <p><strong>Doppler VH:</strong> {{formulario.doppler_VH}}</p> {{/if}}
-        <h4>Imágenes de Vexus</h4>
+        {{#if formulario.doppler_porta}} <p><strong>Doppler vena porta:</strong> {{formulario.doppler_porta}}</p> {{/if}}
+        {{#if formulario.doppler_intrarrenal}} <p><strong>Doppler intrarrenal:</strong> {{formulario.doppler_intrarrenal}}</p> {{/if}}
+
+	 <h4>Imágenes de Vexus</h4>
         {{#each formulario.vexus_imagenes}}
             <img src="{{formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Vexus">
         {{/each}}
@@ -619,6 +623,10 @@
         <div class="collapse" id="collapseEcografiaPulmonar">
 
         <h3 class="mt-4">Ecografía Pulmonar</h3>
+
+
+        {{#if formulario.lineas_b}} <p><strong>Líneas B:</strong> {{#each formulario.lineas_b}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+        {{#if formulario.distancia_pared_pulmon}} <p><strong>Distancia pared-pulmón:</strong> {{formulario.distancia_pared_pulmon}}</p> {{/if}}
         {{#if formulario.distancia_base_diafragma}} <p><strong>Distancia base-diafragma:</strong> {{formulario.distancia_base_diafragma}}</p> {{/if}}
         {{#if formulario.altura_derrame}} <p><strong>Altura del derrame:</strong> {{formulario.altura_derrame}}</p> {{/if}}
         <h4>Imágenes de Ecografía Pulmonar</h4>
