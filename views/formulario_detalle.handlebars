@@ -17,7 +17,7 @@
         {{#if formulario.usuario}} <p><strong>Usuario:</strong> {{formulario.usuario}}</p> {{/if}}
         {{#if formulario.numero_historia}} <p><strong>Número de Historia:</strong> {{formulario.numero_historia}}</p> {{/if}}
         {{#if formulario.fecha}} <p><strong>Fecha:</strong> {{formulario.fecha}}</p> {{/if}}
-        {{#if formulario.hora}} <p><strong>Hora:</strong> {{formulario.hora}}</p> {{/if}}
+
 
 	</div>
 
@@ -822,23 +822,35 @@
   <h3 class="mt-4">Evaluación de Severidad Clínica</h3>
 
   {{#if formulario.glasgow_total}} 
-    <p><strong>Escala de Glasgow:</strong> {{formulario.glasgow_total}} puntos</p>
+    <p>
+      <strong>Escala de Glasgow:</strong> {{formulario.glasgow_total}} puntos 
+      <span class="text-muted">(Rango: 3–15 · 13–15: leve · 9–12: moderada · ≤8: grave)</span>
+    </p>
   {{/if}}
 
   {{#if formulario.apache2}} 
-    <p><strong>APACHE II:</strong> {{formulario.apache2}} puntos</p>
+    <p>
+      <strong>APACHE II:</strong> {{formulario.apache2}} puntos 
+      <span class="text-muted">(Rango: 0–71 · ≤10: leve · 11–20: moderada · 21–30: grave · >30: crítica)</span>
+    </p>
   {{/if}}
 
   {{#if formulario.saps2}} 
-    <p><strong>SAPS II:</strong> {{formulario.saps2}} puntos</p>
+    <p>
+      <strong>SAPS II:</strong> {{formulario.saps2}} puntos 
+      <span class="text-muted">(Rango: 0–163 · ≤30: leve · 31–50: moderada · 51–70: grave · >70: crítica)</span>
+    </p>
   {{/if}}
 
   {{#if formulario.sofa}} 
-    <p><strong>SOFA:</strong> {{formulario.sofa}} puntos</p>
+    <p>
+      <strong>SOFA:</strong> {{formulario.sofa}} puntos 
+      <span class="text-muted">(Rango: 0–24 · ≤6: leve · 7–12: moderada · 13–18: grave · >18: crítica)</span>
+    </p>
   {{/if}}
+</div>
 
   
-</div>
 
         <!-- 📌 Ecocardiografía -->
 
@@ -947,34 +959,68 @@
   {{/if}}
 
 
-
-
 <h4>Pulmón Derecho</h4>
 {{#if formulario.volumenes_dcho.balik}}
   <p>Volumen (Balik): {{formulario.volumenes_dcho.balik}} ml</p>
+{{else}}
+  <p style="color: red;">Volumen (Balik): valor inválido</p>
 {{/if}}
+
 {{#if formulario.volumenes_dcho.eibenberger}}
   <p>Volumen (Eibenberger): {{formulario.volumenes_dcho.eibenberger}} ml</p>
+{{else}}
+  <p style="color: red;">Volumen (Eibenberger): valor inválido</p>
 {{/if}}
+
 {{#if formulario.volumenes_dcho.goecke}}
   <p>Volumen (Goecke): {{formulario.volumenes_dcho.goecke}} ml</p>
+{{else}}
+  <p style="color: red;">Volumen (Goecke): valor inválido</p>
 {{/if}}
+
 {{#if formulario.volumenes_dcho.promedio}}
   <p><strong>Promedio estimado:</strong> {{formulario.volumenes_dcho.promedio}} ml</p>
+{{else}}
+  <p style="color: orange;"><strong>Promedio estimado:</strong> no disponible</p>
 {{/if}}
+
+{{#if formulario.volumenes_dcho.alerta}}
+  <div class="alert alert-warning">
+    ⚠️ Algunos valores fueron descartados por ser inválidos. Revisa las medidas del pulmón derecho.
+  </div>
+{{/if}}
+
+<hr>
 
 <h4>Pulmón Izquierdo</h4>
 {{#if formulario.volumenes_izdo.balik}}
   <p>Volumen (Balik): {{formulario.volumenes_izdo.balik}} ml</p>
+{{else}}
+  <p style="color: red;">Volumen (Balik): valor inválido</p>
 {{/if}}
+
 {{#if formulario.volumenes_izdo.eibenberger}}
   <p>Volumen (Eibenberger): {{formulario.volumenes_izdo.eibenberger}} ml</p>
+{{else}}
+  <p style="color: red;">Volumen (Eibenberger): valor inválido</p>
 {{/if}}
+
 {{#if formulario.volumenes_izdo.goecke}}
   <p>Volumen (Goecke): {{formulario.volumenes_izdo.goecke}} ml</p>
+{{else}}
+  <p style="color: red;">Volumen (Goecke): valor inválido</p>
 {{/if}}
+
 {{#if formulario.volumenes_izdo.promedio}}
   <p><strong>Promedio estimado:</strong> {{formulario.volumenes_izdo.promedio}} ml</p>
+{{else}}
+  <p style="color: orange;"><strong>Promedio estimado:</strong> no disponible</p>
+{{/if}}
+
+{{#if formulario.volumenes_izdo.alerta}}
+  <div class="alert alert-warning">
+    ⚠️ Algunos valores fueron descartados por ser inválidos. Revisa las medidas del pulmón izquierdo.
+  </div>
 {{/if}}
 
 

@@ -222,6 +222,34 @@ if (req.body.ventilacion === "mecanica") {
         });
 
 
+// Calcular volúmenes pulmonares
+datosFormulario.volumenes_dcho = calcularVolumenPulmon({
+  distancia_pared: req.body.distancia_pared_pulmon_derecho,
+  base_diafragma: req.body.distancia_base_diafragma_derecho,
+  altura_derrame: req.body.altura_derrame_derecho
+});
+
+datosFormulario.volumenes_izdo = calcularVolumenPulmon({
+  distancia_pared: req.body.distancia_pared_pulmon_izquierdo,
+  base_diafragma: req.body.distancia_base_diafragma_izquierdo,
+  altura_derrame: req.body.altura_derrame_izquierdo
+});
+
+// Calcular VEXUS
+datosFormulario.grado_vexus = calcularVexusGrado({
+  diametro_VCI: req.body.diametro_VCI,
+  doppler_VH: req.body.doppler_VH,
+  doppler_VP: req.body.doppler_VP,
+  doppler_IR: req.body.doppler_IR
+});
+
+datosFormulario.estadio_vexus = calcularVexusEstadio({
+  diametro_VCI: req.body.diametro_VCI,
+  doppler_VH: req.body.doppler_VH,
+  doppler_VP: req.body.doppler_VP,
+  doppler_IR: req.body.doppler_IR
+});
+
 
 // Calcular puntuaciones de gravedad
 datosFormulario.glasgow_total = calcularGlasgow(req.body);
@@ -238,7 +266,6 @@ datosFormulario.apache2 = calcularAPACHE2({
         const fechaActual = new Date();
 	const nuevoFormulario = new Formulario({
             fecha: fechaActual,
-            hora: fechaActual,
             usuario: usuario,
             numero_historia: numeroHistoria,
             ...datosFormulario,
@@ -278,35 +305,6 @@ app.get("/formulario/:id", async (req, res) => {
  procesarAntecedentes(formulario);
 
 
-// Calcular VEXUS en tiempo real
-formulario.grado_vexus = calcularVexusGrado({
-  diametro_VCI: formulario.diametro_VCI,
-  doppler_VH: formulario.doppler_VH,
-  doppler_VP: formulario.doppler_VP,
-  doppler_IR: formulario.doppler_IR
-});
-
-formulario.estadio_vexus = calcularVexusEstadio({
-  diametro_VCI: formulario.diametro_VCI,
-  doppler_VH: formulario.doppler_VH,
-  doppler_VP: formulario.doppler_VP,
-  doppler_IR: formulario.doppler_IR
-});
-
-// Derrame pleural
-
-formulario.volumenes_dcho = calcularVolumenPulmon({
-  distancia_pared: formulario.distancia_pared_pulmon_derecho,
-  base_diafragma: formulario.distancia_base_diafragma_derecho,
-  altura_derrame: formulario.altura_derrame_derecho
-});
-
-formulario.volumenes_izdo = calcularVolumenPulmon({
-  distancia_pared: formulario.distancia_pared_pulmon_izquierdo,
-  base_diafragma: formulario.distancia_base_diafragma_izquierdo,
-  altura_derrame: formulario.altura_derrame_izquierdo
-});
-
 console.log("Formulario cargado:", formulario);
 
         res.render("formulario_detalle", { formulario });
@@ -319,6 +317,45 @@ console.log("Formulario cargado:", formulario);
 // Ruta de eliminar formulario
 
 app.post("/eliminar/:id", async (req, res) => {
+  try {
+    // 1. Buscar el formulario antes de eliminarlo
+    const formulario = await Formulario.findById(req.params.id);
+    if (!formulario) {
+      return res.status(404).send("Formulario no encontrado.");
+    }
+
+    const numeroHistoria = formulario.numero_historia;
+
+    // 2. Validar que el número de historia sea un entero
+    if (!Number.isInteger(numeroHistoria)) {
+      console.warn(`⚠️ Número de historia inválido: ${numeroHistoria}`);
+      return res.status(400).send("Número de historia inválido.");
+    }
+
+    // 3. Construir la ruta de la carpeta
+    const carpetaImagenes = path.join(__dirname, "uploads", String(numeroHistoria));
+
+    // 4. Eliminar la carpeta si existe
+    if (fs.existsSync(carpetaImagenes)) {
+      fs.rmSync(carpetaImagenes, { recursive: true, force: true });
+      console.log(`✅ Carpeta eliminada: ${carpetaImagenes}`);
+    } else {
+      console.log(`⚠️ Carpeta no encontrada: ${carpetaImagenes}`);
+    }
+
+    // 5. Eliminar el formulario de MongoDB
+    await Formulario.findByIdAndDelete(req.params.id);
+
+    res.redirect("/formularios");
+  } catch (error) {
+    console.error("Error al eliminar el formulario:", error);
+    res.status(500).send("Error al eliminar el formulario.");
+  }
+});
+
+
+/* Ruta antigua de eliminar formulario, sin eliminar las imagenes de uploads
+app.post("/eliminar/:id", async (req, res) => {
     try {
         await Formulario.findByIdAndDelete(req.params.id);
         res.redirect("/formularios"); // Redirige a la lista después de eliminar
@@ -327,6 +364,7 @@ app.post("/eliminar/:id", async (req, res) => {
         res.status(500).send("Error al eliminar el formulario.");
     }
 });
+*/
 
 // Ruta para modificar un formulario
 

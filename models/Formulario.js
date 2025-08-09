@@ -6,7 +6,7 @@ const FormularioSchema = new mongoose.Schema({
     usuario: String,
     numero_historia: Number,
     fecha: { type: String, required: true },
-    hora: { type: String, required: true },
+
 
     // Proceso Actual
     intervencion_quirurgica: String,
@@ -370,6 +370,8 @@ doppler_VP: String, // "normal", "leve", "grave", "indeterminado"
 doppler_IR: String, // "normal", "leve", "grave", "indeterminado"
 vexus_imagenes: { type: [String], default: [] },
 
+grado_vexus: { type: Number, default: null },
+estadio_vexus: { type: Number, default: null },
 
 
 // Ecografía Pulmonar
@@ -387,6 +389,22 @@ altura_derrame_derecho: { type: Number, default: null },
 distancia_base_diafragma_izquierdo: { type: Number, default: null },
 distancia_pared_pulmon_izquierdo: { type: Number, default: null },
 altura_derrame_izquierdo: { type: Number, default: null },
+
+// Volúmenes calculados - Pulmón Derecho
+  volumenes_dcho: {
+    balik: { type: Number, default: null },
+    eibenberger: { type: Number, default: null },
+    goecke: { type: Number, default: null },
+    promedio: { type: Number, default: null }
+  },
+
+  // Volúmenes calculados - Pulmón Izquierdo
+  volumenes_izdo: {
+    balik: { type: Number, default: null },
+    eibenberger: { type: Number, default: null },
+    goecke: { type: Number, default: null },
+    promedio: { type: Number, default: null }
+  },
 
 // Imágenes generales de ecografía pulmonar
 ecografia_pulmonar_imagenes: { type: [String], default: [] }
