@@ -9,20 +9,13 @@
 
         <!-- Campo Usuario que rellena el formulario -->
         <label class="fw-semibold" for="usuario">Usuario:</label>
-        <input type="text" id="usuario" name="usuario" class="form-control" value="{{formulario.usuario}}"><br><br>
+        <input type="text" id="usuario" placeholder="Médico que introduce los datos"  name="usuario" class="form-control" value="{{formulario.usuario}}"><br><br>
 
         <!-- Número de Historia -->
         <label class="fw-semibold" for="numero_historia">Número de Historia:</label>
         <input type="number" id="numero_historia" name="numero_historia" class="form-control" value="{{formulario.numero_historia}}"><br><br>
 
-        <!-- Fecha -->
-        <label for="fecha" class="form-label fw-semibold">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" class="form-control" required value="{{formulario.fecha}}">
-        <br><br>
 
-        <!-- Hora -->
-        <label for="hora" class="form-label fw-semibold">Hora:</label>
-        <input type="time" id="hora" name="hora" class="form-control" required value="{{formulario.hora}}">
 
     </div>
 

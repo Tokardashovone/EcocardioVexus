@@ -53,47 +53,52 @@
     <br><hr>
 
     <!-- 🌊 Derrame Pleural Derecho -->
-    <label class="fw-bold mt-4">Derrame Pleural - Pulmón Derecho:</label>
-    <div class="row">
-      <div class="col-md-4">
-        <label for="distancia_base_diafragma_derecho" class="form-label fst-italic">Distancia Base-Diafragma (D):</label>
-        <input type="number" step="any" id="distancia_base_diafragma_derecho" name="distancia_base_diafragma_derecho" class="form-control"
-          value="{{formulario.distancia_base_diafragma_derecho}}">
-      </div>
-      <div class="col-md-4">
-        <label for="distancia_pared_pulmon_derecho" class="form-label fst-italic">Distancia Pared-Pulmón (C):</label>
-        <input type="number" step="any" id="distancia_pared_pulmon_derecho" name="distancia_pared_pulmon_derecho" class="form-control"
-          value="{{formulario.distancia_pared_pulmon_derecho}}">
-      </div>
-      <div class="col-md-4">
-        <label for="altura_derrame_derecho" class="form-label fst-italic">Altura del Derrame (H):</label>
-        <input type="number" step="any" id="altura_derrame_derecho" name="altura_derrame_derecho" class="form-control"
-          value="{{formulario.altura_derrame_derecho}}">
-      </div>
-    </div>
-
+<label class="fw-bold mt-4">Derrame Pleural - Pulmón Derecho:</label>
+<div class="row">
+<div class="col-md-4">
+  <label for="distancia_base_diafragma_derecho" class="form-label fst-italic">Distancia Base-Diafragma (D) <span class="text-muted">(mm)</span>:</label>
+  <input type="number" min="10" step="any" id="distancia_base_diafragma_derecho" name="distancia_base_diafragma_derecho" class="form-control"
+    value="{{formulario.distancia_base_diafragma_derecho}}">
+</div>
+<div class="col-md-4">
+  <label for="distancia_pared_pulmon_derecho" class="form-label fst-italic">Distancia Pared-Pulmón (C) <span class="text-muted">(mm)</span>:</label>
+  <input type="number" min="5" step="any" id="distancia_pared_pulmon_derecho" name="distancia_pared_pulmon_derecho" class="form-control"
+    value="{{formulario.distancia_pared_pulmon_derecho}}">
+</div>
+<div class="col-md-4">
+  <label for="altura_derrame_derecho" class="form-label fst-italic">Altura del Derrame (H) <span class="text-muted">(cm)</span>:</label>
+  <input type="number" min="1" step="any" id="altura_derrame_derecho" name="altura_derrame_derecho" class="form-control"
+    value="{{formulario.altura_derrame_derecho}}">
+</div>
+</div>
     <br>
+<!-- 🌊 Derrame Pleural Izquierdo -->
+<label class="fw-bold mt-4">Derrame Pleural - Pulmón Izquierdo:</label>
+<div class="row">
+  <div class="col-md-4">
+    <label for="distancia_base_diafragma_izquierdo" class="form-label fst-italic">
+      Distancia Base-Diafragma (D) <span class="text-muted">(mm)</span>:
+    </label>
+    <input type="number" min="10" step="any" id="distancia_base_diafragma_izquierdo" name="distancia_base_diafragma_izquierdo" class="form-control"
+      value="{{formulario.distancia_base_diafragma_izquierdo}}">
+  </div>
 
-    <!-- 🌊 Derrame Pleural Izquierdo -->
-    <label class="fw-bold mt-4">Derrame Pleural - Pulmón Izquierdo:</label>
-    <div class="row">
-      <div class="col-md-4">
-        <label for="distancia_base_diafragma_izquierdo" class="form-label fst-italic">Distancia Base-Diafragma (D):</label>
-        <input type="number" step="any" id="distancia_base_diafragma_izquierdo" name="distancia_base_diafragma_izquierdo" class="form-control"
-          value="{{formulario.distancia_base_diafragma_izquierdo}}">
-      </div>
-      <div class="col-md-4">
-        <label for="distancia_pared_pulmon_izquierdo" class="form-label fst-italic">Distancia Pared-Pulmón (C):</label>
-        <input type="number" step="any" id="distancia_pared_pulmon_izquierdo" name="distancia_pared_pulmon_izquierdo" class="form-control"
-          value="{{formulario.distancia_pared_pulmon_izquierdo}}">
-      </div>
-      <div class="col-md-4">
-        <label for="altura_derrame_izquierdo" class="form-label fst-italic">Altura del Derrame (H):</label>
-        <input type="number" step="any" id="altura_derrame_izquierdo" name="altura_derrame_izquierdo" class="form-control"
-          value="{{formulario.altura_derrame_izquierdo}}">
-      </div>
-    </div>
+  <div class="col-md-4">
+    <label for="distancia_pared_pulmon_izquierdo" class="form-label fst-italic">
+      Distancia Pared-Pulmón (C) <span class="text-muted">(mm)</span>:
+    </label>
+    <input type="number" min="5" step="any" id="distancia_pared_pulmon_izquierdo" name="distancia_pared_pulmon_izquierdo" class="form-control"
+      value="{{formulario.distancia_pared_pulmon_izquierdo}}">
+  </div>
 
+  <div class="col-md-4">
+    <label for="altura_derrame_izquierdo" class="form-label fst-italic">
+      Altura del Derrame (H) <span class="text-muted">(cm)</span>:
+    </label>
+    <input type="number" min="1" step="any" id="altura_derrame_izquierdo" name="altura_derrame_izquierdo" class="form-control"
+      value="{{formulario.altura_derrame_izquierdo}}">
+  </div>
+</div>
  
 
 <div class="row mb-2 mt-4">

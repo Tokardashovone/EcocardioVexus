@@ -66,8 +66,10 @@ const FormularioSchema = new mongoose.Schema({
     tipo_otros: String, // Cannabis, Heroína, Cocaína, etc.
    
      // Arritmias
+
     cronica: String, // "Con ACO" o "Sin ACO"
-    tratamiento_FA: { type: [String], default: [] }, // Tratamiento de FA (fibrilación auricular)
+    tratamiento_cronica: String,    
+    tratamiento_paroxistica: String,
     paroxistica: String, // "Con ACO" o "Sin ACO"
     enfermedad_del_seno: String, // "Si" o "No"
     bloqueo_AV: String, // "primer grado", "segundo grado", "tercer grado"
@@ -368,10 +370,6 @@ doppler_VP: String, // "normal", "leve", "grave", "indeterminado"
 doppler_IR: String, // "normal", "leve", "grave", "indeterminado"
 vexus_imagenes: { type: [String], default: [] },
 
-//Grados Vexus
-
-gravedad_vexus_grados: { type: Number, default: null },
-gravedad_vexus_estadios: { type: String, default: null }, // Puede ser "A"–"E" o null
 
 
 // Ecografía Pulmonar
