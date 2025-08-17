@@ -24,6 +24,47 @@ const hbs = exphbs.create({
   },
   helpers: {
 
+// Escalas de Gravedad
+
+clasificarGravedad: function (escala, valor) {
+  if (typeof valor !== "number") return "";
+
+  switch (escala) {
+    case "glasgow":
+      if (valor >= 13) return "leve";
+      if (valor >= 9) return "moderada";
+      return "grave";
+
+    case "apache2":
+      if (valor <= 10) return "leve";
+      if (valor <= 20) return "moderada";
+      if (valor <= 30) return "grave";
+      return "crítica";
+
+    case "saps2":
+      if (valor <= 30) return "leve";
+      if (valor <= 50) return "moderada";
+      if (valor <= 70) return "grave";
+      return "crítica";
+
+    case "sofa":
+      if (valor <= 6) return "leve";
+      if (valor <= 12) return "moderada";
+      if (valor <= 18) return "grave";
+      return "crítica";
+
+    default:
+      return "";
+  }
+},
+
+
+ // ✅ Nuevo helper 'or'
+    or: function () {
+      const args = Array.from(arguments).slice(0, -1); // El último es el objeto de opciones
+      return args.some(Boolean);
+    },
+
     equals: function (a, b) {
         return a === b;
     },
@@ -236,19 +277,22 @@ datosFormulario.volumenes_izdo = calcularVolumenPulmon({
 });
 
 // Calcular VEXUS
-datosFormulario.grado_vexus = calcularVexusGrado({
+const grado = calcularVexusGrado({
   diametro_VCI: req.body.diametro_VCI,
   doppler_VH: req.body.doppler_VH,
   doppler_VP: req.body.doppler_VP,
   doppler_IR: req.body.doppler_IR
 });
 
-datosFormulario.estadio_vexus = calcularVexusEstadio({
+const estadio = calcularVexusEstadio({
   diametro_VCI: req.body.diametro_VCI,
   doppler_VH: req.body.doppler_VH,
   doppler_VP: req.body.doppler_VP,
   doppler_IR: req.body.doppler_IR
 });
+
+datosFormulario.grado_vexus = grado !== null ? String(grado) : null;
+datosFormulario.estadio_vexus = estadio !== null ? String(estadio) : null;
 
 
 // Calcular puntuaciones de gravedad
@@ -263,9 +307,12 @@ datosFormulario.apache2 = calcularAPACHE2({
 
 
         // Guardar el formulario en MongoDB con todos los datos e imágenes
-        const fechaActual = new Date();
+
+	const fechaActual = new Date();
+	const fechaMadrid = new Date(fechaActual.toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
+
 	const nuevoFormulario = new Formulario({
-            fecha: fechaActual,
+            fecha: fechaMadrid,
             usuario: usuario,
             numero_historia: numeroHistoria,
             ...datosFormulario,
@@ -304,6 +351,22 @@ app.get("/formulario/:id", async (req, res) => {
 // Procesar Atnecedentes par que no aparezcan si no hay datos:
  procesarAntecedentes(formulario);
 
+ // Formatear la fecha en zona horaria de Madrid
+        if (formulario.fecha) {
+            const opciones = {
+                timeZone: "Europe/Madrid",
+                year: "numeric",
+                month: "long", // o "short" si prefieres abreviado
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            };
+
+            // Versión en español
+            formulario.fechaFormateadaES = new Date(formulario.fecha).toLocaleString("es-ES", opciones);
+
+           
+        }
 
 console.log("Formulario cargado:", formulario);
 
@@ -353,18 +416,60 @@ app.post("/eliminar/:id", async (req, res) => {
   }
 });
 
+//Ruta para eliminar imagen específica
+app.post("/eliminar-imagen/:id", async (req, res) => {
+  try {
+    const formulario = await Formulario.findById(req.params.id);
+    if (!formulario) return res.status(404).send("Formulario no encontrado.");
 
-/* Ruta antigua de eliminar formulario, sin eliminar las imagenes de uploads
-app.post("/eliminar/:id", async (req, res) => {
-    try {
-        await Formulario.findByIdAndDelete(req.params.id);
-        res.redirect("/formularios"); // Redirige a la lista después de eliminar
-    } catch (error) {
-        console.error("Error al eliminar el formulario:", error);
-        res.status(500).send("Error al eliminar el formulario.");
+    const numeroHistoria = formulario.numero_historia;
+    const nombreImagen = req.body.imagen;
+    const tipo = req.body.tipo;
+
+    const rutaImagen = path.join(__dirname, "uploads", String(numeroHistoria), nombreImagen);
+
+    // Eliminar archivo físico
+    if (fs.existsSync(rutaImagen)) {
+      try {
+        fs.unlinkSync(rutaImagen);
+        console.log(`✅ Imagen eliminada: ${rutaImagen}`);
+      } catch (fsError) {
+        console.warn(`⚠️ Error al eliminar archivo físico: ${fsError.message}`);
+        // No detenemos el flujo, pero lo registramos
+      }
+    } else {
+      console.warn(`⚠️ Imagen no encontrada en disco: ${rutaImagen}`);
     }
+
+    // Eliminar referencia en MongoDB
+    const camposValidos = {
+      vexus: "vexus_imagenes",
+      ecocardiografia: "ecocardiografia_imagenes",
+      ecografia_pulmonar: "ecografia_pulmonar_imagenes"
+    };
+
+    const campo = camposValidos[tipo];
+    if (!campo) return res.status(400).send("Tipo de imagen inválido.");
+
+    // Verificar que el campo exista y sea un array
+    if (!Array.isArray(formulario[campo])) {
+      console.warn(`⚠️ El campo ${campo} no es un array en el formulario.`);
+      return res.status(500).send("Error interno al procesar la imagen.");
+    }
+
+    // Eliminar la imagen del array
+    formulario[campo] = formulario[campo].filter(img => img !== nombreImagen);
+
+    // Guardar cambios
+    await formulario.save();
+
+    res.redirect(`/formulario/${req.params.id}`);
+  } catch (error) {
+    console.error("❌ Error al eliminar imagen:", error);
+    res.status(500).send("Error al eliminar imagen.");
+  }
 });
-*/
+
 
 // Ruta para modificar un formulario
 

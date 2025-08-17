@@ -20,12 +20,12 @@ const FormularioSchema = new mongoose.Schema({
     noradrenalina: Number,    
 
     // Obesidad y Dislipemia
-    obesidad: { type: String, enum: ["sobrepeso", "moderada", "grave", "morbida", "supermorbida"] },
-    dislipemia: { type: String, enum: ["hipercolesterolemia", "hipertrigliceridemia", "mixta"] },
+    obesidad: { type: String, enum: ["sobrepeso", "moderada", "grave", "morbida", "supermorbida",""] },
+    dislipemia: { type: String, enum: ["hipercolesterolemia", "hipertrigliceridemia", "mixta", ""] },
     
     // Diabetes Mellitus
     tipo_diabetes: { type: String, enum: ["tipo_I", "tipo_II"] },
-    tratamiento_diabetes: { type: String, enum: ["ado", "insulinoterapia"] },
+    tratamiento_diabetes: { type: String, enum: ["ado", "insulinoterapia", ""] },
 
     // HTA
     control_HTA: { type: String, enum: ["buen_control", "mal_control", ""], default: "" },
@@ -48,7 +48,7 @@ const FormularioSchema = new mongoose.Schema({
   sexo: {
     type: String,
     enum: ['masculino', 'femenino'],
-    required: true
+    required: false
   },
 
     // Hábitos tóxicos
@@ -370,8 +370,15 @@ doppler_VP: String, // "normal", "leve", "grave", "indeterminado"
 doppler_IR: String, // "normal", "leve", "grave", "indeterminado"
 vexus_imagenes: { type: [String], default: [] },
 
+estadio_vexus: {
+  type: String,
+  required: false,
+  default: null
+},
+
+
 grado_vexus: { type: Number, default: null },
-estadio_vexus: { type: Number, default: null },
+
 
 
 // Ecografía Pulmonar

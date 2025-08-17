@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title>Detalles del Formulario</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
 </head>
 <body>
     <div class="container">
@@ -16,7 +18,7 @@
 
         {{#if formulario.usuario}} <p><strong>Usuario:</strong> {{formulario.usuario}}</p> {{/if}}
         {{#if formulario.numero_historia}} <p><strong>Número de Historia:</strong> {{formulario.numero_historia}}</p> {{/if}}
-        {{#if formulario.fecha}} <p><strong>Fecha:</strong> {{formulario.fecha}}</p> {{/if}}
+        {{#if formulario.fechaFormateadaES}} <p><strong>Fecha:</strong> {{formulario.fechaFormateadaES}}</p> {{/if}}
 
 
 	</div>
@@ -821,33 +823,57 @@
 <div class="collapse" id="collapseGravedadEscalas">
   <h3 class="mt-4">Evaluación de Severidad Clínica</h3>
 
-  {{#if formulario.glasgow_total}} 
-    <p>
-      <strong>Escala de Glasgow:</strong> {{formulario.glasgow_total}} puntos 
-      <span class="text-muted">(Rango: 3–15 · 13–15: leve · 9–12: moderada · ≤8: grave)</span>
-    </p>
-  {{/if}}
+{{#if formulario.glasgow_total}} 
+  <p>
+    <strong>Escala de Glasgow:</strong> {{formulario.glasgow_total}} puntos 
+    <span class="text-muted">
+      (Rango: 3–15 · 
+      {{#if (equals (clasificarGravedad "glasgow" formulario.glasgow_total) "leve")}}<span class="text-dark fw-bold">13–15: leve</span>{{else}}13–15: leve{{/if}} · 
+      {{#if (equals (clasificarGravedad "glasgow" formulario.glasgow_total) "moderada")}}<span class="text-dark fw-bold">9–12: moderada</span>{{else}}9–12: moderada{{/if}} · 
+      {{#if (equals (clasificarGravedad "glasgow" formulario.glasgow_total) "grave")}}<span class="text-dark fw-bold">≤8: grave</span>{{else}}≤8: grave{{/if}})
+    </span>
+  </p>
+{{/if}}
 
-  {{#if formulario.apache2}} 
-    <p>
-      <strong>APACHE II:</strong> {{formulario.apache2}} puntos 
-      <span class="text-muted">(Rango: 0–71 · ≤10: leve · 11–20: moderada · 21–30: grave · >30: crítica)</span>
-    </p>
-  {{/if}}
+{{#if formulario.apache2}} 
+  <p>
+    <strong>APACHE II:</strong> {{formulario.apache2}} puntos 
+    <span class="text-muted">
+      (Rango: 0–71 · 
+      {{#if (equals (clasificarGravedad "apache2" formulario.apache2) "leve")}}<span class="text-dark fw-bold">≤10: leve</span>{{else}}≤10: leve{{/if}} · 
+      {{#if (equals (clasificarGravedad "apache2" formulario.apache2) "moderada")}}<span class="text-dark fw-bold">11–20: moderada</span>{{else}}11–20: moderada{{/if}} · 
+      {{#if (equals (clasificarGravedad "apache2" formulario.apache2) "grave")}}<span class="text-dark fw-bold">21–30: grave</span>{{else}}21–30: grave{{/if}} · 
+      {{#if (equals (clasificarGravedad "apache2" formulario.apache2) "crítica")}}<span class="text-dark fw-bold">>30: crítica</span>{{else}}>30: crítica{{/if}})
+    </span>
+  </p>
+{{/if}}
 
-  {{#if formulario.saps2}} 
-    <p>
-      <strong>SAPS II:</strong> {{formulario.saps2}} puntos 
-      <span class="text-muted">(Rango: 0–163 · ≤30: leve · 31–50: moderada · 51–70: grave · >70: crítica)</span>
-    </p>
-  {{/if}}
+{{#if formulario.saps2}} 
+  <p>
+    <strong>SAPS II:</strong> {{formulario.saps2}} puntos 
+    <span class="text-muted">
+      (Rango: 0–163 · 
+      {{#if (equals (clasificarGravedad "saps2" formulario.saps2) "leve")}}<span class="text-dark fw-bold">≤30: leve</span>{{else}}≤30: leve{{/if}} · 
+      {{#if (equals (clasificarGravedad "saps2" formulario.saps2) "moderada")}}<span class="text-dark fw-bold">31–50: moderada</span>{{else}}31–50: moderada{{/if}} · 
+      {{#if (equals (clasificarGravedad "saps2" formulario.saps2) "grave")}}<span class="text-dark fw-bold">51–70: grave</span>{{else}}51–70: grave{{/if}} · 
+      {{#if (equals (clasificarGravedad "saps2" formulario.saps2) "crítica")}}<span class="text-dark fw-bold">>70: crítica</span>{{else}}>70: crítica{{/if}})
+    </span>
+  </p>
+{{/if}}
 
-  {{#if formulario.sofa}} 
-    <p>
-      <strong>SOFA:</strong> {{formulario.sofa}} puntos 
-      <span class="text-muted">(Rango: 0–24 · ≤6: leve · 7–12: moderada · 13–18: grave · >18: crítica)</span>
-    </p>
-  {{/if}}
+{{#if formulario.sofa}} 
+  <p>
+    <strong>SOFA:</strong> {{formulario.sofa}} puntos 
+    <span class="text-muted">
+      (Rango: 0–24 · 
+      {{#if (equals (clasificarGravedad "sofa" formulario.sofa) "leve")}}<span class="text-dark fw-bold">≤6: leve</span>{{else}}≤6: leve{{/if}} · 
+      {{#if (equals (clasificarGravedad "sofa" formulario.sofa) "moderada")}}<span class="text-dark fw-bold">7–12: moderada</span>{{else}}7–12: moderada{{/if}} · 
+      {{#if (equals (clasificarGravedad "sofa" formulario.sofa) "grave")}}<span class="text-dark fw-bold">13–18: grave</span>{{else}}13–18: grave{{/if}} · 
+      {{#if (equals (clasificarGravedad "sofa" formulario.sofa) "crítica")}}<span class="text-dark fw-bold">>18: crítica</span>{{else}}>18: crítica{{/if}})
+    </span>
+  </p>
+{{/if}}
+
 </div>
 
   
@@ -889,10 +915,23 @@
   {{#if formulario.em_cualitativa}} <p><strong>EM (PHT):</strong> {{formulario.em_cualitativa}}</p> {{/if}}
   {{#if formulario.itv_em}} <p><strong>ITV EM:</strong> {{formulario.itv_em}}</p> {{/if}}
 
-<h4>Imágenes Ecocardiografia</h4>
-        {{#each formulario.ecocardiografia_imagenes}}
-            <img src="/uploads/{{../formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Ecocardiografia">
-        {{/each}}
+<h4>Imágenes de Ecocardiografía</h4>
+<div class="row">
+  {{#each formulario.ecocardiografia_imagenes}}
+    <div class="col-md-4 mb-3">
+      <div class="position-relative">
+        <img src="/uploads/{{../formulario.numero_historia}}/{{this}}" class="img-fluid rounded border" alt="Ecocardiografía">
+        <form method="POST" action="/eliminar-imagen/{{../formulario._id}}" onsubmit="return confirmarEliminacion()" style="position: absolute; top: 5px; right: 5px;">
+          <input type="hidden" name="imagen" value="{{this}}">
+          <input type="hidden" name="tipo" value="ecocardiografia">
+          <button type="submit" class="btn btn-sm btn-danger" title="Eliminar imagen">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  {{/each}}
+</div>
 
 </div>
 
@@ -915,25 +954,39 @@
 
 <h3 class="mt-4">Evaluación VExUS</h3>
 
-  {{#if formulario.gravedad_vexus_grados}} 
-    <p><strong>Grado VEXUS:</strong> {{formulario.gravedad_vexus_grados}}</p>
-  {{else}} 
-    <p><strong>Grado VEXUS:</strong> No evaluable</p>
-  {{/if}}
+{{#if formulario.grado_vexus}}
+  <p><strong>Grado VEXUS:</strong> {{formulario.grado_vexus}}</p>
+{{/if}}
 
-  {{#if formulario.gravedad_vexus_estadios}} 
-    <p><strong>Estadio VEXUS:</strong> {{formulario.gravedad_vexus_estadios}}</p>
-  {{else}} 
-    <p><strong>Estadio VEXUS:</strong> No evaluable</p>
-  {{/if}}
+{{#unless formulario.grado_vexus}}
+  <p><strong>Grado VEXUS:</strong> 0</p>
+{{/unless}}
 
-	 <h4>Imágenes de Vexus</h4>
-        {{#each formulario.vexus_imagenes}}
-            <img src="/uploads/{{../formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Vexus">
-        {{/each}}
+{{#if formulario.estadio_vexus}} 
+  <p><strong>Estadio VEXUS:</strong> {{formulario.estadio_vexus}}</p>
+{{else}}
+  <p><strong>Estadio VEXUS:</strong> No evaluable</p>
+{{/if}}
 
-	</div>
+<h4>Imágenes de Vexus</h4>
+<div class="row">
+  {{#each formulario.vexus_imagenes}}
+    <div class="col-md-4 mb-3">
+      <div class="position-relative">
+        <img src="/uploads/{{../formulario.numero_historia}}/{{this}}" class="img-fluid rounded border" alt="Vexus">
+        <form method="POST" action="/eliminar-imagen/{{../formulario._id}}" onsubmit="return confirmarEliminacion()" style="position: absolute; top: 5px; right: 5px;">
+          <input type="hidden" name="imagen" value="{{this}}">
+          <input type="hidden" name="tipo" value="vexus">
+          <button type="submit" class="btn btn-sm btn-danger" title="Eliminar imagen">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  {{/each}}
 
+</div>
+</div>
 <!-- 📌 Ecografía Pulmonar -->
 <h2 class="m-3">
   <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcografiaPulmonar" aria-expanded="false" aria-controls="collapseExample">
@@ -958,7 +1011,7 @@
     </p>
   {{/if}}
 
-
+{{#if (or formulario.volumenes_dcho.balik formulario.volumenes_dcho.eibenberger formulario.volumenes_dcho.goecke formulario.volumenes_dcho.promedio)}}
 <h4>Pulmón Derecho</h4>
 {{#if formulario.volumenes_dcho.balik}}
   <p>Volumen (Balik): {{formulario.volumenes_dcho.balik}} ml</p>
@@ -989,9 +1042,10 @@
     ⚠️ Algunos valores fueron descartados por ser inválidos. Revisa las medidas del pulmón derecho.
   </div>
 {{/if}}
-
+{{/if}}
 <hr>
 
+{{#if (or formulario.volumenes_izdo.balik formulario.volumenes_izdo.eibenberger formulario.volumenes_izdo.goecke formulario.volumenes_izdo.promedio)}}
 <h4>Pulmón Izquierdo</h4>
 {{#if formulario.volumenes_izdo.balik}}
   <p>Volumen (Balik): {{formulario.volumenes_izdo.balik}} ml</p>
@@ -1022,13 +1076,24 @@
     ⚠️ Algunos valores fueron descartados por ser inválidos. Revisa las medidas del pulmón izquierdo.
   </div>
 {{/if}}
-
-
-  <!-- Imágenes -->
-  <h4>Imágenes de Ecografía Pulmonar</h4>
+{{/if}}
+<h4>Imágenes de Ecografía Pulmonar</h4>
+<div class="row">
   {{#each formulario.ecografia_pulmonar_imagenes}}
-    <img src="/uploads/{{../formulario.numero_historia}}/{{this}}" class="img-fluid rounded my-2" alt="Ecografía Pulmonar">
+    <div class="col-md-4 mb-3">
+      <div class="position-relative">
+        <img src="/uploads/{{../formulario.numero_historia}}/{{this}}" class="img-fluid rounded border" alt="Ecografía Pulmonar">
+        <form method="POST" action="/eliminar-imagen/{{../formulario._id}}" onsubmit="return confirmarEliminacion()" style="position: absolute; top: 5px; right: 5px;">
+          <input type="hidden" name="imagen" value="{{this}}">
+          <input type="hidden" name="tipo" value="ecografia_pulmonar">
+          <button type="submit" class="btn btn-sm btn-danger" title="Eliminar imagen">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </form>
+      </div>
+    </div>
   {{/each}}
+</div>
 </div>
 
 <!-- Botones de navegación -->
@@ -1038,6 +1103,13 @@
 
 
     </div>
+
+
+<script>
+  function confirmarEliminacion() {
+    return confirm("¿Vas a eliminar esta imagen de la base de datos?");
+  }
+</script>
 
  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
